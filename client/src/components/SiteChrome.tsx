@@ -22,9 +22,6 @@ const menuItems: MenuItem[] = [
     { title: "服务介绍", href: "/services", description: "产品支持与项目协同入口" },
     { title: "行业资讯", href: "/news", description: "阅读矿山输送行业内容" },
     { title: "资质与专利", href: "/credentials", description: "查看经核实的企业资料" },
-    { title: "企业资质", href: "/credentials/company", description: "查看企业资质证书资料" },
-    { title: "产品检测报告", href: "/credentials/test-reports", description: "查看产品检测报告资料" },
-    { title: "质量体系认证证书", href: "/credentials/quality-system", description: "查看质量体系认证证书资料" },
   ]},
   { label: "关于我们", groups: [
     { title: "企业介绍", href: "/about", description: "了解企业与矿业服务方向" },
