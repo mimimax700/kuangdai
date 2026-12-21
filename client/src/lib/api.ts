@@ -64,7 +64,27 @@ export async function submitInquiry(input: InquiryInput): Promise<void> {
   });
 }
 
+// 一次性登录链接：#session=<令牌>&expires=<ISO时间>，页面写入会话后立即抹掉地址栏片段。
+function consumeSessionLink(): AdminSession | null {
+  try {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash.includes("session=")) return null;
+    const params = new URLSearchParams(hash);
+    const token = params.get("session") ?? "";
+    const expiresAt = params.get("expires") ?? "";
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    if (!/^[a-f0-9]{64}$/.test(token) || new Date(expiresAt).getTime() <= Date.now()) return null;
+    const session = { token, username: "admin", expiresAt };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+    return session;
+  } catch {
+    return null;
+  }
+}
+
 export function loadAdminSession(): AdminSession | null {
+  const linked = consumeSessionLink();
+  if (linked) return linked;
   try {
     const raw = localStorage.getItem(SESSION_KEY);
     if (!raw) return null;
