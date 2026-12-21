@@ -7,7 +7,7 @@ import NotFound from "@/pages/NotFound";
 import { TranslateTree } from "@/i18n";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
-const fallbackImage = "https://kuangdai-fgvmlzep.manus.space/manus-storage/public/async-images/YIoin58yfWo9p4OtydPgdu/image-1.webp";
+const fallbackImage = "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp";
 const legacyParagraphs = [
   "本文为企业网站的行业资讯示例结构，正式发布前应由企业技术人员根据实际规范、产品资料和专业意见审阅。",
   "在沟通输送方案时，可准备输送距离、带宽、带速、物料特性、倾角、环境条件及设备运行要求等信息。具体参数边界应以现场数据、适用标准和供需双方确认内容为准。",
