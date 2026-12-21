@@ -70,11 +70,12 @@ export function ProductDetailPage() {
 }
 
 export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" | "contact"> }) {
-  const { site, defaultSiteContent } = useSite();
+  // Hooks 必须无条件调用：站内跳转在 about/contact/factory 间切换时组件不重挂载，
+  // 条件内再调 useSite 会改变 hooks 数量并触发 ErrorBoundary 报错页。
+  const { site, defaultSiteContent, language } = useSite();
   const company = site.company ?? defaultSiteContent.company;
   if (kind === "about") return <PageFrame company={company} eyebrow="ABOUT THE COMPANY" title={company.name} intro={company.tagline}><section className="content-simple-panel"><Building2 /><p>{company.intro}</p><div className="content-contact-details"><span><MapPin />{company.location}</span><span><Phone />{company.phone}</span><span><Mail />{company.email}</span></div></section></PageFrame>;
   if (kind === "factory") {
-    const { language } = useSite();
     const factoryPage = site.factory ?? defaultSiteContent.factory;
     const galleryImages = Array.isArray(factoryPage.galleryImages) ? factoryPage.galleryImages.filter(Boolean) : [];
     return <PageFrame company={company} eyebrow="FACTORY & PEOPLE" title={factoryPage.title || defaultSiteContent.factory.title} intro={factoryPage.intro || defaultSiteContent.factory.intro}>

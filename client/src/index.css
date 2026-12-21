@@ -137,3 +137,8 @@
 .content-contact-details a{color:inherit;overflow-wrap:anywhere}
 .content-contact-details span{min-width:0;overflow-wrap:anywhere}
 @media(max-width:760px){.brand-copy small{display:none}.brand-copy b{max-width:46vw}.inquiry-form input,.inquiry-form textarea{font-size:16px}.header-actions .button{white-space:nowrap}}
+
+/* Overflow safeguards (long English names / small screens) */
+img,video{max-width:100%}
+.footer-brand{min-width:0}.footer-brand>span:last-child{min-width:0}.footer-brand b{overflow-wrap:anywhere}
+.content-card-copy{min-width:0}.content-card-copy h2,.content-card-copy p{overflow-wrap:anywhere}
