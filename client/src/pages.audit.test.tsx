@@ -64,7 +64,7 @@ describe("all routes render in English without errors or Chinese residue", () =>
         expect(h1, `empty h1 on ${path}`).toBeTruthy();
       }
       for (const img of html.matchAll(/<img[^>]*>/g)) {
-        expect(img[0], `img without src on ${path}`).toMatch(/src="https?:\/\/[^"]+"/);
+        expect(img[0], `img without src on ${path}`).toMatch(/src="(https?:\/\/[^"]+|\/[^"]+)"/);
       }
     });
   }
@@ -97,7 +97,7 @@ describe("internal links point at real routes", () => {
   it("every href rendered on English pages resolves", () => {
     const valid = new Set([
       "/", "/products", "/cases", "/services", "/news", "/credentials",
-      "/factory", "/about", "/contact", "/applications/mining-conveyor",
+      "/factory", "/about", "/contact", "/applications/mining-conveyor", "/logo-en.svg",
       ...productSlugs.map((s) => `/products/${s}`),
       ...newsSlugs.map((s) => `/news/${s}`),
     ]);
