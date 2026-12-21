@@ -34,6 +34,7 @@
       "@/*": [
         "./client/src/*"
       ]
-    }
+    },
+    "resolveJsonModule": true
   }
 }

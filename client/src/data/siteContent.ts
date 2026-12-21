@@ -1,3 +1,5 @@
+import seedContent from "./seedContent.json";
+
 export const company = {
   name: "矿用传输带制造商",
   englishName: "MINING CONVEYOR SYSTEMS",
@@ -50,5 +52,15 @@ export const factory: FactoryPageContent = {
   video: "",
   galleryImages: [],
 };
-export const defaultSiteContent = { company, homepage, factory, products, services, news, credentials, cases };
-export type SiteContent = typeof defaultSiteContent;
+export type SiteContent = {
+  company: typeof company;
+  homepage: HomepageMedia;
+  factory: FactoryPageContent;
+  products: ProductItem[];
+  services: typeof services;
+  news: NewsItem[];
+  credentials: CredentialItem[];
+  cases: CaseItem[];
+};
+// 真实内容快照作为首屏默认，避免占位内容闪现；后台保存后以数据库内容为准。
+export const defaultSiteContent = seedContent as unknown as SiteContent;
