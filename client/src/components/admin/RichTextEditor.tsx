@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Bold, Eraser, Heading2, Heading3, ImagePlus, Italic, Link2, List,
+  AlignCenter, AlignJustify, AlignLeft, AlignRight, Bold, Eraser,
+  Heading2, Heading3, ImagePlus, IndentIncrease, Italic, Link2, List,
   ListOrdered, LoaderCircle, Minus, Pilcrow, Quote, Redo2,
   Strikethrough, Underline, Undo2, Unlink, X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { adminUploadMedia } from "@/lib/api";
-import { bodyToHtml, htmlToPlainText, sanitizeHtml } from "@/lib/richText";
+import {
+  bodyToHtml, FONT_SIZE_OPTIONS, htmlToPlainText, LINE_HEIGHT_OPTIONS,
+  PARAGRAPH_GAP_OPTIONS, sanitizeHtml, TEXT_INDENT_VALUE,
+} from "@/lib/richText";
 
 // 现代简洁富文本编辑器：contentEditable + 一行工具栏。
 // 产出经白名单清洗的 HTML；粘贴外部内容自动清洗，粘贴图片自动上传。
@@ -21,12 +25,17 @@ type Props = {
 type ActiveState = {
   bold: boolean; italic: boolean; underline: boolean; strike: boolean;
   ul: boolean; ol: boolean; block: string;
+  align: string; indent: boolean;
+  fontSize: string; lineHeight: string; paragraphGap: string;
 };
 
 const emptyActive: ActiveState = {
   bold: false, italic: false, underline: false, strike: false,
   ul: false, ol: false, block: "p",
+  align: "left", indent: false, fontSize: "", lineHeight: "", paragraphGap: "",
 };
+
+const BLOCK_SELECTOR = "p,h2,h3,li,blockquote";
 
 export function RichTextEditor({ value, onChange, placeholder, onUploadingChange }: Props) {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -52,7 +61,9 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
   const emit = useCallback(() => {
     const editor = editorRef.current;
     if (!editor) return;
-    const html = sanitizeHtml(editor.innerHTML);
+    // 清掉光标处设字号留下的空 span（零宽字符已由清洗器去除）
+    const html = sanitizeHtml(editor.innerHTML)
+      .replace(/<span style="font-size:\d+px"><\/span>/g, "");
     const text = htmlToPlainText(html);
     setIsEmpty(!text && !html.includes("<img"));
     setWordCount(text.length);
@@ -65,6 +76,10 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
     if (!editor || !selection || selection.rangeCount === 0) return;
     if (!editor.contains(selection.anchorNode)) return;
     savedRange.current = selection.getRangeAt(0).cloneRange();
+    const anchor = selection.anchorNode instanceof Element
+      ? selection.anchorNode : selection.anchorNode?.parentElement;
+    const blockEl = anchor?.closest(BLOCK_SELECTOR) as HTMLElement | null;
+    const fontSpan = anchor?.closest("span") as HTMLElement | null;
     try {
       setActive({
         bold: document.queryCommandState("bold"),
@@ -73,7 +88,12 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
         strike: document.queryCommandState("strikeThrough"),
         ul: document.queryCommandState("insertUnorderedList"),
         ol: document.queryCommandState("insertOrderedList"),
-        block: (document.queryCommandValue("formatBlock") || "p").toLowerCase(),
+        block: (document.queryCommandValue("formatBlock") || blockEl?.tagName || "p").toLowerCase(),
+        align: blockEl?.style.textAlign || "left",
+        indent: blockEl?.style.textIndent === TEXT_INDENT_VALUE,
+        fontSize: fontSpan?.style.fontSize ?? "",
+        lineHeight: blockEl?.style.lineHeight ?? "",
+        paragraphGap: blockEl?.style.marginBottom ?? "",
       });
     } catch { /* 个别浏览器查询失败时保持原状态 */ }
   }, []);
@@ -104,6 +124,90 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
   const insertHtmlAtCursor = (html: string) => {
     restoreSelection();
     document.execCommand("insertHTML", false, html);
+    emit();
+    refreshActive();
+  };
+
+  /** 选区覆盖的全部段落块（p/h2/h3/li/blockquote）；无选区时取光标所在段落。 */
+  const selectedBlocks = (): HTMLElement[] => {
+    const editor = editorRef.current;
+    const range = savedRange.current;
+    if (!editor || !range) return [];
+    const blocks = Array.from(editor.querySelectorAll<HTMLElement>(BLOCK_SELECTOR))
+      .filter((block) => range.intersectsNode(block));
+    if (blocks.length) return blocks;
+    const anchor = range.startContainer instanceof Element
+      ? range.startContainer : range.startContainer.parentElement;
+    const block = anchor?.closest(BLOCK_SELECTOR) as HTMLElement | null;
+    return block && editor.contains(block) ? [block] : [];
+  };
+
+  const applyParagraphStyle = (property: "textAlign" | "lineHeight" | "marginBottom", value: string) => {
+    restoreSelection();
+    for (const block of selectedBlocks()) block.style[property] = value;
+    emit();
+    refreshActive();
+  };
+
+  const toggleIndent = (wholeArticle = false) => {
+    restoreSelection();
+    const editor = editorRef.current;
+    const blocks = wholeArticle && editor
+      ? Array.from(editor.querySelectorAll<HTMLElement>("p"))
+      : selectedBlocks();
+    if (!blocks.length) return;
+    const allIndented = blocks.every((block) => block.style.textIndent === TEXT_INDENT_VALUE);
+    for (const block of blocks) block.style.textIndent = allIndented ? "" : TEXT_INDENT_VALUE;
+    emit();
+    refreshActive();
+  };
+
+  const applyFontSize = (value: string) => {
+    if (!value) return;
+    restoreSelection();
+    const selection = window.getSelection();
+    if (!selection || selection.rangeCount === 0) return;
+    const range = selection.getRangeAt(0);
+    const span = document.createElement("span");
+    span.style.fontSize = value;
+    if (range.collapsed) {
+      // 无选区：在光标处插入带字号的空 span（零宽字符占位，保存时清洗掉），
+      // 后续输入继承该字号。
+      span.textContent = "\u200b";
+      range.insertNode(span);
+      range.setStart(span.firstChild!, 1);
+      range.collapse(true);
+    } else {
+      const fragment = range.extractContents();
+      // 去掉选区内旧的字号 span，避免内层小字号盖住新设置
+      fragment.querySelectorAll("span").forEach((inner) => {
+        if (inner.style.fontSize) inner.replaceWith(...Array.from(inner.childNodes));
+      });
+      span.appendChild(fragment);
+      range.insertNode(span);
+      range.selectNodeContents(span);
+    }
+    selection.removeAllRanges();
+    selection.addRange(range);
+    emit();
+    refreshActive();
+  };
+
+  const clearFormat = () => {
+    restoreSelection();
+    document.execCommand("removeFormat");
+    for (const block of selectedBlocks()) {
+      block.style.textAlign = "";
+      block.style.textIndent = "";
+      block.style.lineHeight = "";
+      block.style.marginBottom = "";
+    }
+    const range = savedRange.current;
+    editorRef.current?.querySelectorAll("span").forEach((span) => {
+      if (span.style.fontSize && range?.intersectsNode(span)) {
+        span.replaceWith(...Array.from(span.childNodes));
+      }
+    });
     emit();
     refreshActive();
   };
@@ -184,6 +288,27 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
     >{icon}</button>
   );
 
+  const selectTool = (
+    label: string,
+    value: string,
+    options: readonly { label: string; value: string }[],
+    onPick: (value: string) => void,
+  ) => (
+    <select
+      className="rte-select"
+      title={label}
+      aria-label={label}
+      value={value}
+      onMouseDown={refreshActive}
+      onChange={(event) => onPick(event.target.value)}
+    >
+      <option value="">{label}</option>
+      {options.map((option) => (
+        <option key={option.value} value={option.value}>{option.label}</option>
+      ))}
+    </select>
+  );
+
   return <div className="rte">
     <div className="rte-toolbar" role="toolbar" aria-label="正文编辑工具栏">
       {tool("撤销", <Undo2 size={16} />, () => exec("undo"))}
@@ -192,6 +317,7 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
       {tool("正文", <Pilcrow size={16} />, () => exec("formatBlock", "p"), active.block === "p")}
       {tool("二级标题", <Heading2 size={16} />, () => exec("formatBlock", "h2"), active.block === "h2")}
       {tool("三级标题", <Heading3 size={16} />, () => exec("formatBlock", "h3"), active.block === "h3")}
+      {selectTool("字号", active.fontSize, FONT_SIZE_OPTIONS, applyFontSize)}
       <span className="rte-divider" />
       {tool("加粗", <Bold size={16} />, () => exec("bold"), active.bold)}
       {tool("斜体", <Italic size={16} />, () => exec("italic"), active.italic)}
@@ -203,6 +329,24 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
       {tool("引用", <Quote size={16} />, () => exec("formatBlock", "blockquote"), active.block === "blockquote")}
       {tool("分隔线", <Minus size={16} />, () => exec("insertHorizontalRule"))}
       <span className="rte-divider" />
+      {tool("左对齐", <AlignLeft size={16} />, () => applyParagraphStyle("textAlign", "left"), active.align === "left")}
+      {tool("居中对齐", <AlignCenter size={16} />, () => applyParagraphStyle("textAlign", "center"), active.align === "center")}
+      {tool("右对齐", <AlignRight size={16} />, () => applyParagraphStyle("textAlign", "right"), active.align === "right")}
+      {tool("两端对齐", <AlignJustify size={16} />, () => applyParagraphStyle("textAlign", "justify"), active.align === "justify")}
+      {tool("首行缩进", <IndentIncrease size={16} />, () => toggleIndent(), active.indent)}
+      <button
+        type="button"
+        className="rte-tool rte-tool-text"
+        title="全文段落首行缩进（再点一次取消）"
+        aria-label="全文首行缩进"
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={() => toggleIndent(true)}
+      >全文缩进</button>
+      {selectTool("行距", active.lineHeight, LINE_HEIGHT_OPTIONS,
+        (value) => { if (value) applyParagraphStyle("lineHeight", value); })}
+      {selectTool("段距", active.paragraphGap, PARAGRAPH_GAP_OPTIONS,
+        (value) => { if (value) applyParagraphStyle("marginBottom", value); })}
+      <span className="rte-divider" />
       {tool("插入链接", <Link2 size={16} />, () => { refreshActive(); setLinkOpen((open) => !open); }, linkOpen)}
       {tool("取消链接", <Unlink size={16} />, () => exec("unlink"))}
       {tool(
@@ -213,7 +357,7 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
         uploading,
       )}
       <span className="rte-divider" />
-      {tool("清除格式", <Eraser size={16} />, () => exec("removeFormat"))}
+      {tool("清除格式", <Eraser size={16} />, clearFormat)}
       <input
         ref={fileRef}
         type="file"
@@ -254,7 +398,7 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
       onFocus={refreshActive}
     />
     <div className="rte-footer">
-      <span>选中文字后点工具栏排版；可直接粘贴图片自动上传</span>
+      <span>选中文字后点工具栏排版；段落设置作用于光标所在段或选中多段；可粘贴图片自动上传</span>
       <span>{wordCount} 字</span>
     </div>
   </div>;
