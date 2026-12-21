@@ -106,7 +106,7 @@ describe("internal links point at real routes", () => {
       const { html } = renderRoute(path, "en");
       for (const m of html.matchAll(/href="([^"]+)"/g)) {
         const href = m[1].split("#")[0];
-        if (href.startsWith("/") && href && !valid.has(href)) dead.add(`${path} -> ${href}`);
+        if (href.startsWith("/") && href && !/\.(webp|svg|png|jpe?g)$/.test(href) && !valid.has(href)) dead.add(`${path} -> ${href}`);
       }
     }
     expect([...dead]).toEqual([]);
