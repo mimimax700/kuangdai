@@ -9,8 +9,6 @@ type MenuItem = { label: string; groups: MenuGroup[] };
 const menuItems: MenuItem[] = [
   { label: "产品中心", groups: [
     { title: "输送带产品", href: "/products", description: "浏览矿用输送带系列与应用方向" },
-    { title: "钢丝绳芯输送带", href: "/products/steel-cord-belt", description: "查看长距离、高强度输送产品" },
-    { title: "耐热耐候系列", href: "/products/heat-weather-resistant", description: "面向多种物料与现场环境" },
     { title: "产品选型咨询", href: "/contact", description: "提交工况，联系业务团队" },
   ]},
   { label: "行业应用", groups: [
