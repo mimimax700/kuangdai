@@ -157,3 +157,44 @@ img,video{max-width:100%}
 .article-rich a{color:#b56819;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .article-rich img{display:block;max-width:100%;height:auto;margin:22px auto;border-radius:4px}
 .article-rich strong{color:#202426}
+
+/* 资质与专利：三栏目总览 / 栏目页 / 证书灯箱 */
+.credential-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.credential-category-card{display:flex;flex-direction:column;background:#fbfaf6;border:1px solid #e4e1d8;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.credential-category-card:hover{transform:translateY(-3px);border-color:#e2a04a;box-shadow:0 12px 28px #161a1c12}
+.credential-category-media{height:190px;background:#292d2e;overflow:hidden}
+.credential-category-media img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.credential-category-card:hover .credential-category-media img{transform:scale(1.03)}
+.credential-category-placeholder{display:grid;place-items:center;height:100%;color:var(--accent-color)}
+.credential-category-placeholder svg{width:40px;height:40px}
+.credential-category-copy{flex:1;padding:20px;display:flex;flex-direction:column;align-items:flex-start}
+.credential-category-copy small{font-size:9px;letter-spacing:.12em;color:#a76b28}
+.credential-category-copy h2{font-size:20px;line-height:1.4;margin:8px 0;color:#202426}
+.credential-category-copy p{font-size:12px;line-height:1.8;color:#707777;margin:0}
+.credential-category-meta{margin-top:auto;padding-top:16px;width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:#8a9090}
+.credential-category-meta .content-card-action{margin-top:0;padding-top:0}
+.credential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.credential-card{display:flex;flex-direction:column;background:#fbfaf6;border:1px solid #e4e1d8;overflow:hidden}
+.credential-card-media{display:block;width:100%;height:280px;padding:0;border:0;background:#efede6;overflow:hidden}
+button.credential-card-media{cursor:zoom-in}
+.credential-card-media img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+button.credential-card-media:hover img{transform:scale(1.02)}
+.credential-card-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#9aa09e;font-size:12px}
+.credential-card-empty svg{width:36px;height:36px;color:#c8a06a}
+.credential-card-copy{flex:1;padding:18px 20px;display:flex;flex-direction:column;align-items:flex-start}
+.credential-card-copy small{font-size:9px;letter-spacing:.1em;color:#a76b28}
+.credential-card-copy h2{font-size:17px;line-height:1.45;margin:7px 0;color:#202426;overflow-wrap:anywhere}
+.credential-card-copy p{font-size:12px;line-height:1.8;color:#707777;margin:0;overflow-wrap:anywhere}
+.credential-card-action{background:none;border:0;padding-left:0;cursor:pointer}
+.credential-empty{min-height:260px;border:1px dashed #cfccc0;background:#fbfaf6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#8c9699;padding:30px;text-align:center}
+.credential-empty svg{width:36px;height:36px;color:#c8a06a}
+.credential-empty b{font-size:16px;color:#424b4e}
+.credential-empty span{font-size:12px;line-height:1.8}
+.credential-lightbox{position:fixed;inset:0;z-index:120;background:#11191de0;display:flex;align-items:center;justify-content:center;padding:24px}
+.credential-lightbox figure{position:relative;margin:0;max-width:min(920px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+.credential-lightbox img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;background:#fff;box-shadow:0 24px 80px #0009}
+.credential-lightbox figcaption{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;color:#f3f1eb;font-size:13px;text-align:center}
+.credential-lightbox figcaption span{color:#b9bebc}
+.credential-lightbox-close{position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--accent-color);color:#171a1c;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px #0008}
+@media(max-width:900px){.credential-category-grid{grid-template-columns:1fr}.credential-category-media{height:170px}}
+@media(max-width:760px){.credential-grid{grid-template-columns:1fr}.credential-card-media{height:240px}.credential-lightbox{padding:14px}.credential-lightbox-close{top:6px;right:6px}}

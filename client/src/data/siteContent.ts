@@ -29,11 +29,11 @@ export const news: NewsItem[] = [
   { slug: "mine-safety", category: "安全与运维", date: "行业观察", title: "关注矿山连续输送系统的日常维护", excerpt: "从巡检、滚筒与托辊状态到清扫装置，梳理日常维护信息框架。请以适用规范和现场要求为准。", image: "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp", body: "连续输送系统的日常维护应以现场设备、运行环境和适用规程为依据。\n\n巡检中可关注输送带运行状态、滚筒与托辊、清扫装置及沿线安全设施，发现异常时按现场管理流程及时记录和处理。具体周期与检查项目应由企业专业人员结合实际工况确定。" },
   { slug: "belt-material", category: "材料技术", date: "技术资讯", title: "输送带覆盖层与骨架材料基础介绍", excerpt: "了解覆盖层和骨架层在产品结构中的作用，以及选型时需要核实的参数。", image: "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp", body: "输送带通常由覆盖层与骨架层等部分构成，不同材料与结构设计对应不同的使用条件。\n\n选型沟通时应核实物料、温度、环境、张力和设备条件等现场参数，并以实际产品检测资料及技术确认结果为准。" },
 ];
-export type CredentialItem = { title: string; type: string; code: string; image?: string };
+export type CredentialItem = { title: string; type: string; code: string; image?: string; category?: string };
 export const credentials: CredentialItem[] = [
-  { title: "企业资质证书", type: "证书展示位", code: "证书名称 / 编号待补充" },
-  { title: "产品检测报告", type: "检测资料位", code: "检测机构 / 报告信息待补充" },
-  { title: "发明专利", type: "知识产权展示位", code: "专利名称 / 专利号待补充" },
+  { title: "企业资质证书", type: "证书展示位", code: "证书名称 / 编号待补充", category: "company" },
+  { title: "产品检测报告", type: "检测资料位", code: "检测机构 / 报告信息待补充", category: "test-reports" },
+  { title: "质量体系认证证书", type: "证书展示位", code: "证书名称 / 编号待补充", category: "quality-system" },
 ];
 export type CaseItem = { title: string; customer: string; location: string; description: string; image: string; video?: string };
 export const cases: CaseItem[] = [

@@ -6,10 +6,11 @@ import { formatBytes } from "@/lib/imageCompress";
 import { productSlug } from "@/lib/contentRoutes";
 import { RichTextEditor } from "./RichTextEditor";
 import { htmlToPlainText } from "@/lib/richText";
+import { CREDENTIAL_CATEGORIES, credentialCategory } from "@/lib/credentials";
 
 export type ContentItem = Record<string, string>;
 export type ContentKey = "products" | "cases" | "news" | "credentials" | "services";
-type Field = { key: string; label: string; type?: "text" | "textarea" | "richtext" | "image" | "video"; placeholder?: string; required?: boolean };
+type Field = { key: string; label: string; type?: "text" | "textarea" | "richtext" | "image" | "video" | "select"; placeholder?: string; required?: boolean; options?: { value: string; label: string }[] };
 
 const fieldSets: Record<ContentKey, Field[]> = {
   news: [
@@ -39,6 +40,7 @@ const fieldSets: Record<ContentKey, Field[]> = {
     { key: "video", label: "案例视频（可选）", type: "video", placeholder: "选择视频上传" },
   ],
   credentials: [
+    { key: "category", label: "所属栏目", type: "select", required: true, options: CREDENTIAL_CATEGORIES.map((category) => ({ value: category.slug, label: category.title })) },
     { key: "title", label: "证书 / 专利名称", placeholder: "请输入名称", required: true },
     { key: "type", label: "资料类型", placeholder: "例如：质量体系证书", required: true },
     { key: "code", label: "编号或补充说明", placeholder: "可选" },
@@ -57,7 +59,7 @@ const beginnerTips: Record<ContentKey, string> = {
   news: "操作方法：点“新增行业资讯”，填写文章内容，按需上传封面图片或视频并预览，最后点“保存并发布”。发布后访客可立即查看。",
   products: "操作方法：点“新增产品”，填写名称和介绍；按需上传产品图片或视频并预览，最后保存。",
   cases: "操作方法：点“新增客户案例”，填写可公开的项目资料并按需上传案例图片或视频。请先确认客户名称及素材已获公开授权。",
-  credentials: "操作方法：点“新增资质与专利”，填写名称、类别和编号，再上传证书图片预览。请勿上传包含隐私或不可公开信息的文件。",
+  credentials: "操作方法：点“新增资质与专利”，先选所属栏目（企业资质 / 产品检测报告 / 质量体系认证证书），再填写名称、类别和编号，上传证书图片预览。证书会显示在官网对应栏目页。请勿上传包含隐私或不可公开信息的文件。",
   services: "操作方法：点“新增服务”，填写服务名称和介绍，再保存即可在网站同步更新。",
 };
 
@@ -157,7 +159,7 @@ function RecordForm({ module, initial, onClose, onSave, saving }: { module: Cont
       {module === "news" && <div className="admin-slug-note">文章链接由系统自动生成：<b>/news/{draft.slug}</b></div>}
       <div className="admin-record-fields">{fields.map((field) => <div className={`admin-field-wrap ${field.type === "image" || field.type === "video" || field.type === "richtext" ? "wide-field" : ""}`} key={field.key}>
         {field.type !== "image" && field.type !== "video" && <label htmlFor={`edit-${field.key}`}>{field.label}{field.required && <i>必填</i>}</label>}
-        {field.type === "image" ? <><label>{field.label}</label><ImageField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "video" ? <><label>{field.label}</label><VideoField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "richtext" ? <RichTextEditor value={draft[field.key] ?? ""} placeholder={field.placeholder} onUploadingChange={updateUploadCount} onChange={(html) => setDraft((current) => ({ ...current, [field.key]: html }))} /> : field.type === "textarea" ? <textarea id={`edit-${field.key}`} rows={field.key === "body" ? 10 : 4} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} /> : <input id={`edit-${field.key}`} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} />}
+        {field.type === "image" ? <><label>{field.label}</label><ImageField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "video" ? <><label>{field.label}</label><VideoField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "richtext" ? <RichTextEditor value={draft[field.key] ?? ""} placeholder={field.placeholder} onUploadingChange={updateUploadCount} onChange={(html) => setDraft((current) => ({ ...current, [field.key]: html }))} /> : field.type === "select" ? <select id={`edit-${field.key}`} value={draft[field.key] ?? ""} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))}>{(field.options ?? []).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select> : field.type === "textarea" ? <textarea id={`edit-${field.key}`} rows={field.key === "body" ? 10 : 4} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} /> : <input id={`edit-${field.key}`} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} />}
       </div>)}</div>
       {module === "news" && <p className="admin-publish-note">保存后文章会立即显示在官网资讯栏目。正文支持标题、加粗、列表、引用、链接和图片；英文版内容需另行同步翻译。</p>}
       <footer><button className="admin-secondary" type="button" onClick={onClose} disabled={activeUploads > 0}>取消</button><button className="admin-primary" type="submit" disabled={saving || activeUploads > 0}>{saving ? "正在保存…" : activeUploads > 0 ? "媒体上传中…" : "保存并发布"}</button></footer>
@@ -176,6 +178,7 @@ export function ContentModule({ module, records, onSave, saving }: { module: Con
     if (module === "news") { value.slug = `article-${Date.now()}`; value.category = "行业动态"; value.date = new Date().toISOString().slice(0, 10); }
     if (module === "products") value.slug = `product-${Date.now()}`;
     if (module === "services") value.number = String(records.length + 1).padStart(2, "0");
+    if (module === "credentials") value.category = "company";
     setForm({ value: { ...value, __new: "true" }, index: null });
   };
   const saveRecord = async (value: ContentItem) => {
@@ -200,12 +203,12 @@ export function ContentModule({ module, records, onSave, saving }: { module: Con
     <div className="admin-module-note">{beginnerTips[module]}</div>
     {filteredRecords.length ? <div className="admin-record-grid">{filteredRecords.map(({ item, index }) => <article className="admin-record-card" key={`${item.slug || item.title || item.name || "record"}-${index}`}>
       {item.image && <div className="admin-record-image"><img src={item.image} alt="内容缩略图" /></div>}
-      <div className="admin-record-info"><div className="admin-record-title-row"><h3>{item[titleKey[module]] || "未命名内容"}</h3>{module === "news" && <span className="admin-record-tag">{item.category || "未分类"}</span>}</div>
+      <div className="admin-record-info"><div className="admin-record-title-row"><h3>{item[titleKey[module]] || "未命名内容"}</h3>{module === "news" && <span className="admin-record-tag">{item.category || "未分类"}</span>}{module === "credentials" && <span className="admin-record-tag">{CREDENTIAL_CATEGORIES.find((category) => category.slug === credentialCategory(item))?.title}</span>}</div>
         <p>{module === "news" ? item.excerpt || "尚未填写文章摘要" : item.description || item.text || item.spec || item.type || item.customer || "点击编辑补充内容"}</p>
         {module === "news" && <small className="admin-record-meta">{item.date || "未设置日期"} · /news/{item.slug}</small>}
         {module === "products" && <small className="admin-record-meta">{item.spec || item.tag || "产品信息待补充"}</small>}
         {module === "cases" && <small className="admin-record-meta">{[item.customer, item.location].filter(Boolean).join(" · ")}</small>}
-      </div><div className="admin-record-actions"><button className="admin-secondary" onClick={() => setForm({ value: { ...item, ...(module === "products" && !item.slug ? { slug: productSlug(item, index) } : {}) }, index })}><Pencil size={14} />编辑</button><button className="admin-danger-button" onClick={() => void removeRecord(index)}><Trash2 size={14} />删除</button></div>
+      </div><div className="admin-record-actions"><button className="admin-secondary" onClick={() => setForm({ value: { ...item, ...(module === "products" && !item.slug ? { slug: productSlug(item, index) } : {}), ...(module === "credentials" ? { category: credentialCategory(item) } : {}) }, index })}><Pencil size={14} />编辑</button><button className="admin-danger-button" onClick={() => void removeRecord(index)}><Trash2 size={14} />删除</button></div>
     </article>)}</div> : <div className="admin-module-empty"><ImagePlus size={28} /><b>{search ? "没有找到相关内容" : `还没有${headings[module]}`}</b><span>{search ? "换个关键词试试" : `点击“新增${headings[module]}”，按提示填写即可`}</span></div>}
     {form && <RecordForm module={module} initial={form.value} onClose={() => setForm(null)} onSave={saveRecord} saving={saving} />}
   </section>;

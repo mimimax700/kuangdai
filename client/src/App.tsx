@@ -8,7 +8,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./i18n";
 import Home from "./pages/Home";
-import { ListingRoute, ProductDetailPage, ProductsPage, SimplePage } from "./pages/ContentPages";
+import { CredentialCategoryPage, CredentialsPage, ListingRoute, ProductDetailPage, ProductsPage, SimplePage } from "./pages/ContentPages";
 
 function Router() {
   return <Switch>
@@ -21,7 +21,8 @@ function Router() {
     <Route path="/services"><ListingRoute key="services" kind="services" /></Route>
     <Route path="/news/:slug" component={NewsArticle} />
     <Route path="/news"><ListingRoute key="news" kind="news" /></Route>
-    <Route path="/credentials"><ListingRoute key="credentials" kind="credentials" /></Route>
+    <Route path="/credentials/:slug" component={CredentialCategoryPage} />
+    <Route path="/credentials" component={CredentialsPage} />
     <Route path="/factory"><SimplePage key="factory" kind="factory" /></Route>
     <Route path="/about"><SimplePage key="about" kind="about" /></Route>
     <Route path="/contact"><SimplePage key="contact" kind="contact" /></Route>

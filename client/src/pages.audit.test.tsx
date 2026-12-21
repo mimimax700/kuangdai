@@ -16,7 +16,7 @@ const routes = [
   "/applications/mining-conveyor",
   "/cases", "/services", "/news",
   ...newsSlugs.map((s) => `/news/${s}`),
-  "/credentials", "/factory", "/about", "/contact",
+  "/credentials", "/credentials/company", "/credentials/test-reports", "/credentials/quality-system", "/factory", "/about", "/contact",
   "/404", "/no-such-page", "/admin",
 ];
 
@@ -96,7 +96,7 @@ describe("English content structure matches Chinese", () => {
 describe("internal links point at real routes", () => {
   it("every href rendered on English pages resolves", () => {
     const valid = new Set([
-      "/", "/products", "/cases", "/services", "/news", "/credentials",
+      "/", "/products", "/cases", "/services", "/news", "/credentials", "/credentials/company", "/credentials/test-reports", "/credentials/quality-system",
       "/factory", "/about", "/contact", "/applications/mining-conveyor", "/logo-en.svg",
       ...productSlugs.map((s) => `/products/${s}`),
       ...newsSlugs.map((s) => `/news/${s}`),

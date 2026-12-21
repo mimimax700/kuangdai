@@ -62,3 +62,6 @@
 .rte-select:hover{border-color:#c9d2d3}
 .rte-tool-text{width:auto;padding:0 8px;font-size:12px;white-space:nowrap;flex:none}
 @media(max-width:620px){.rte-select{height:36px;font-size:13px}}
+.admin-field-wrap select{width:100%;border:1px solid #dce1e3;padding:12px 14px;font-size:14px;line-height:1.7;color:#252d31;background:#fff;outline:none;cursor:pointer}
+.admin-field-wrap select:focus{border-color:#e68a27;box-shadow:0 0 0 2px #f28a241c}
+@media(max-width:620px){.admin-field-wrap select{font-size:16px}}

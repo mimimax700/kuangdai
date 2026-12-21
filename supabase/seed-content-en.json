@@ -225,24 +225,28 @@
       "title": "Company Certificate",
       "type": "Certificate",
       "code": "",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/56d07bec-0e03-4557-8c37-b3414caef13e_b0602b8e.webp"
+      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/56d07bec-0e03-4557-8c37-b3414caef13e_b0602b8e.webp",
+      "category": "company"
     },
     {
       "title": "Company Certificate",
       "type": "Certificate",
       "code": "Certificate name / number to be added",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/a29f624c-edb8-4027-8201-ae2a45f7c2f8_d5673d3f.webp"
+      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/a29f624c-edb8-4027-8201-ae2a45f7c2f8_d5673d3f.webp",
+      "category": "company"
     },
     {
       "title": "Product Test Report",
       "type": "Test Report",
-      "code": "Testing body / report details to be added"
+      "code": "Testing body / report details to be added",
+      "category": "test-reports"
     },
     {
       "title": "Quality Management System Certificate",
       "type": "Certification",
       "code": "",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/2d81be13-ba33-4948-b1d7-94f2de717e44_f82e9ae2.webp"
+      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/2d81be13-ba33-4948-b1d7-94f2de717e44_f82e9ae2.webp",
+      "category": "quality-system"
     }
   ],
   "cases": [
