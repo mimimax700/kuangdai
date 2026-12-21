@@ -89,3 +89,7 @@
 .admin-field-group b{font-size:14px;color:#20272a}
 .admin-field-group p{font-size:12px;line-height:1.7;color:#7a8487;margin:5px 0 0}
 @media(max-width:620px){.admin-field-wrap .rte-select{height:36px;font-size:13px}.admin-field-group{grid-column:auto}}
+.admin-translate-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid #dfe3e4;background:#fff;padding:12px 15px;margin:0 0 16px}
+.admin-translate-toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#333c40;cursor:pointer}
+.admin-translate-toggle input{width:16px;height:16px;accent-color:#e68a27;cursor:pointer}
+.admin-translate-bar small{font-size:11px;color:#7f898c;line-height:1.7}

@@ -9,6 +9,8 @@ import {
 } from "@/lib/api";
 import { defaultSiteContent, defaultSiteContentEn, type SiteContent } from "@/data/siteContent";
 import { ContentModule, type ContentItem, type ContentKey } from "@/components/admin/ContentModule";
+import { loadAutoTranslate, storeAutoTranslate, syncArticleToEnglish, TranslateSyncError } from "@/lib/translateSync";
+import type { NewsItem } from "@/data/siteContent";
 import { BrandHomeModule } from "@/components/admin/BrandHomeModule";
 import { FactoryPageModule } from "@/components/admin/FactoryPageModule";
 import { PageTextModule } from "@/components/admin/PageTextModule";
@@ -65,7 +67,7 @@ export default function Admin() {
   const saveContent = useMutation({
     mutationFn: (next: SiteContent) => adminSaveContent(session!.token, next, editLanguage),
     onSuccess: () => {
-      toast.success(editLanguage === "en" ? "已保存，英文官网已同步更新（中文站不受影响）" : "已保存，中文官网已同步更新（英文站请切到英文版同步）");
+      toast.success(editLanguage === "en" ? "已保存，英文官网已同步更新（中文站不受影响）" : "已保存，中文官网已同步更新");
       void queryClient.invalidateQueries({ queryKey: ["siteContent", editLanguage] });
     },
     onError: (error) => toast.error(error.message || "保存失败，请稍后重试"),
@@ -83,6 +85,28 @@ export default function Admin() {
     setSession(null);
   };
   const [tab, setTab] = useState<Tab>("overview");
+  const [autoTranslate, setAutoTranslate] = useState<boolean>(() => loadAutoTranslate());
+  const [syncingSlug, setSyncingSlug] = useState<string | null>(null);
+  const syncNewsArticle = async (article: ContentItem, index: number): Promise<void> => {
+    if (!session || syncingSlug) return;
+    setSyncingSlug(article.slug);
+    const toastId = toast.loading("正在翻译并同步英文版…");
+    try {
+      await syncArticleToEnglish(session.token, article as unknown as NewsItem, index);
+      toast.success("英文版已同步更新", { id: toastId });
+      void queryClient.invalidateQueries({ queryKey: ["siteContent", "en"] });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "翻译同步失败，请稍后重试";
+      const notConfigured = error instanceof TranslateSyncError && error.code === "not_configured";
+      toast.error(notConfigured ? message : `英文版同步失败：${message}（中文文章已保存，不受影响）`, {
+        id: toastId,
+        duration: 12000,
+        action: { label: "重试", onClick: () => void syncNewsArticle(article, index) },
+      });
+    } finally {
+      setSyncingSlug(null);
+    }
+  };
   const fallbackContent = editLanguage === "en" ? defaultSiteContentEn : defaultSiteContent;
   const [content, setContent] = useState<SiteContent>(defaultSiteContent);
   const [companyDraft, setCompanyDraft] = useState(defaultSiteContent.company);
@@ -122,7 +146,7 @@ export default function Admin() {
       <div className="admin-sidebar-bottom"><span className="admin-avatar">{(currentUser.name || "管").slice(0, 1)}</span><span><b>{currentUser.name || "管理员"}</b><small>项目管理员</small></span><button title="退出登录" onClick={() => void logout()}><LogOut size={16} /></button></div>
     </aside>
     <main className="admin-main"><header className="admin-topbar"><div><span>矿用传输带制造商</span><b>/</b><span>{activeSection?.label}</span></div><div className="admin-lang-switch" role="group" aria-label="编辑语言"><Globe2 size={15} /><button type="button" className={editLanguage === "zh" ? "active" : ""} onClick={() => setEditLanguage("zh")}>中文版</button><button type="button" className={editLanguage === "en" ? "active" : ""} onClick={() => setEditLanguage("en")}>英文版 EN</button></div><a href="/" target="_blank" rel="noreferrer">访问官网 ↗</a></header><div className="admin-content">
-      {tab === "overview" && <><div className="admin-page-head"><div><p className="admin-eyebrow">CONTENT WORKSPACE</p><h1>网站内容管理</h1><p>选择左侧模块，按表单提示填写即可，不需要接触代码或 JSON。</p></div></div><div className="admin-welcome"><div><span>当前站点</span><h2>{content.company.name}</h2><p>新增或编辑内容，选择本机图片或视频并预览；点保存后，官网会自动同步更新。</p></div><ShieldCheck /></div><div className="admin-quick-start"><div><b>1</b><span><strong>选择栏目</strong><small>左侧点产品、资讯等模块</small></span></div><div><b>2</b><span><strong>填写内容</strong><small>点新增，按中文提示填写</small></span></div><div><b>3</b><span><strong>上传媒体</strong><small>选本机图片或视频并预览</small></span></div><div><b>4</b><span><strong>保存发布</strong><small>官网内容随即更新</small></span></div></div><div className="admin-stats"><button onClick={() => setTab("news")}><small>行业资讯</small><b>{content.news.length}</b><span>管理文章、图片与视频 →</span></button><button onClick={() => setTab("products")}><small>产品资料</small><b>{content.products.length}</b><span>维护产品图片与视频 →</span></button><button onClick={() => setTab("cases")}><small>客户案例</small><b>{content.cases.length}</b><span>维护项目案例 →</span></button><button onClick={() => setTab("company")}><small>全部内容条目</small><b>{recordCount}</b><span>更新企业资料 →</span></button></div><div className="admin-notice"><b>中英文怎么改</b><p>顶部可切换「中文版 / 英文版 EN」分别编辑，保存只更新对应语言的官网，互不覆盖。图片可点击选择、拖拽或粘贴上传，大图自动压缩；视频最大 32 MiB。删除内容不会自动删除已上传的媒体文件。当前正在编辑：{editLanguage === "en" ? "英文版" : "中文版"}。</p></div></>}
+      {tab === "overview" && <><div className="admin-page-head"><div><p className="admin-eyebrow">CONTENT WORKSPACE</p><h1>网站内容管理</h1><p>选择左侧模块，按表单提示填写即可，不需要接触代码或 JSON。</p></div></div><div className="admin-welcome"><div><span>当前站点</span><h2>{content.company.name}</h2><p>新增或编辑内容，选择本机图片或视频并预览；点保存后，官网会自动同步更新。</p></div><ShieldCheck /></div><div className="admin-quick-start"><div><b>1</b><span><strong>选择栏目</strong><small>左侧点产品、资讯等模块</small></span></div><div><b>2</b><span><strong>填写内容</strong><small>点新增，按中文提示填写</small></span></div><div><b>3</b><span><strong>上传媒体</strong><small>选本机图片或视频并预览</small></span></div><div><b>4</b><span><strong>保存发布</strong><small>官网内容随即更新</small></span></div></div><div className="admin-stats"><button onClick={() => setTab("news")}><small>行业资讯</small><b>{content.news.length}</b><span>管理文章、图片与视频 →</span></button><button onClick={() => setTab("products")}><small>产品资料</small><b>{content.products.length}</b><span>维护产品图片与视频 →</span></button><button onClick={() => setTab("cases")}><small>客户案例</small><b>{content.cases.length}</b><span>维护项目案例 →</span></button><button onClick={() => setTab("company")}><small>全部内容条目</small><b>{recordCount}</b><span>更新企业资料 →</span></button></div><div className="admin-notice"><b>中英文怎么改</b><p>顶部可切换「中文版 / 英文版 EN」分别编辑，互不覆盖；行业资讯保存中文文章后会自动翻译同步英文版（可在资讯页关闭或手动同步）。图片可点击选择、拖拽或粘贴上传，大图自动压缩；视频最大 32 MiB。删除内容不会自动删除已上传的媒体文件。当前正在编辑：{editLanguage === "en" ? "英文版" : "中文版"}。</p></div></>}
       {tab === "company" && <><div className="admin-page-head"><div><p className="admin-eyebrow">SITE PROFILE</p><h1>企业信息</h1><p>企业名称、简介、联系方式、页脚文案和搜索标题都在这里改（当前编辑{editLanguage === "en" ? "英文版" : "中文版"}）。<a href="/about" target="_blank" rel="noreferrer">预览企业介绍页 ↗</a></p></div><button className="admin-primary" onClick={() => {
         const errors: Record<string, string> = {};
         if (!companyDraft.name.trim()) errors.name = "请填写企业名称";
@@ -138,7 +162,7 @@ export default function Admin() {
       {tab === "brandHome" && <BrandHomeModule key={editLanguage} company={content.company} homepage={content.homepage ?? fallbackContent.homepage} onSave={(company, homepage) => save({ ...content, company, homepage })} saving={saveContent.isPending} language={editLanguage} />}
       {tab === "factory" && <FactoryPageModule key={editLanguage} factory={content.factory ?? fallbackContent.factory} onSave={(factory) => save({ ...content, factory })} saving={saveContent.isPending} language={editLanguage} />}
       {tab === "pages" && <PageTextModule key={editLanguage} pages={content.pages ?? fallbackContent.pages} onSave={(pages) => save({ ...content, pages })} saving={saveContent.isPending} language={editLanguage} />}
-      {["products", "cases", "news", "credentials", "services"].includes(tab) && <ContentModule key={`${tab}-${editLanguage}`} module={tab as ContentKey} records={(content[tab as ContentKey] as unknown as ContentItem[]) ?? []} onSave={(records) => save({ ...content, [tab]: records } as SiteContent)} saving={saveContent.isPending} language={editLanguage} featuredCount={content.homepage?.featuredCount ?? 2} />}
+      {["products", "cases", "news", "credentials", "services"].includes(tab) && <ContentModule key={`${tab}-${editLanguage}`} module={tab as ContentKey} records={(content[tab as ContentKey] as unknown as ContentItem[]) ?? []} onSave={(records) => save({ ...content, [tab]: records } as SiteContent)} saving={saveContent.isPending} language={editLanguage} featuredCount={content.homepage?.featuredCount ?? 2} newsSync={tab === "news" ? { autoTranslate, onToggleAutoTranslate: (enabled) => { setAutoTranslate(enabled); storeAutoTranslate(enabled); toast.success(enabled ? "已开启：保存中文文章后自动翻译同步英文版" : "已关闭自动翻译，英文版需手动同步"); }, onSyncArticle: syncNewsArticle, syncingSlug } : undefined} />}
       {tab === "inquiries" && <><div className="admin-page-head"><div><p className="admin-eyebrow">PRIVATE BUSINESS LEADS</p><h1>客户留言</h1><p>仅项目管理员可读取；最多显示最近 200 条。请妥善保护访客联系信息。</p></div><button className="admin-secondary" onClick={() => void inquiries.refetch()}>刷新</button></div>{inquiries.isLoading ? <div className="admin-loading"><LoaderCircle className="spin" />正在读取…</div> : inquiries.error ? <div className="admin-notice"><b>读取失败</b><p>{inquiries.error.message}</p></div> : inquiries.data?.length ? <div className="inquiry-table-wrap"><table className="inquiry-table"><thead><tr><th>提交时间</th><th>姓名 / 单位</th><th>联系方式</th><th>需求内容</th></tr></thead><tbody>{inquiries.data.map((item) => <tr key={item.id}><td>{new Date(item.createdAt).toLocaleString("zh-CN")}</td><td><b>{item.name}</b><small>{item.companyName || "单位未填写"}</small></td><td><a href={`mailto:${item.email}`}>{item.email}</a><small>{item.phone || "电话未填写"}</small></td><td className="inquiry-message">{item.message}</td></tr>)}</tbody></table></div> : <div className="admin-empty"><ClipboardList /><b>暂时没有客户留言</b><span>访客提交的咨询将显示在这里。</span></div>}</>}
       {tab === "permissions" && <><div className="admin-page-head"><div><p className="admin-eyebrow">ACCESS CONTROL</p><h1>账号与权限</h1><p>本站只有一个管理员账号；密码以哈希形式存放在数据库中，登录会话 12 小时过期。</p></div></div><div className="admin-permission-grid"><article><ShieldCheck /><h2>管理员账号</h2><p>可编辑官网内容、上传公开图片和视频并读取客户留言。公众只能浏览内容和提交咨询，无法读取留言或修改内容。</p><span>当前账号：{currentUser.name} · 管理员</span></article><article><Users /><h2>修改密码</h2><form className="admin-password-form" onSubmit={(event) => { event.preventDefault(); if (passwordForm.newPassword !== passwordForm.confirm) { toast.error("两次输入的新密码不一致"); return; } changePassword.mutate(); }}><label>当前密码<input type="password" autoComplete="current-password" value={passwordForm.oldPassword} onChange={(e) => setPasswordForm({ ...passwordForm, oldPassword: e.target.value })} required /></label><label>新密码（至少 10 位）<input type="password" autoComplete="new-password" value={passwordForm.newPassword} onChange={(e) => setPasswordForm({ ...passwordForm, newPassword: e.target.value })} required minLength={10} /></label><label>再次输入新密码<input type="password" autoComplete="new-password" value={passwordForm.confirm} onChange={(e) => setPasswordForm({ ...passwordForm, confirm: e.target.value })} required /></label><button className="admin-primary" type="submit" disabled={changePassword.isPending}>{changePassword.isPending ? "正在修改…" : "修改密码"}</button></form></article><article className="admin-permission-note"><b>忘记密码怎么办</b><p>后台没有自助找回功能。忘记密码时联系网站维护者，在 Supabase 数据库中重置管理员密码哈希即可，内容和留言不受影响。</p></article></div></>}
     </div></main>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowUp, ImagePlus, LoaderCircle, Pencil, Pin, Plus, Search, Trash2, Video, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Globe2, ImagePlus, LoaderCircle, Pencil, Pin, Plus, Search, Trash2, Video, X } from "lucide-react";
 import { toast } from "sonner";
 import { adminUploadMedia, adminUploadMediaWithInfo, type UploadStatus } from "@/lib/api";
 import { formatBytes } from "@/lib/imageCompress";
@@ -201,13 +201,20 @@ function RecordForm({ module, initial, onClose, onSave, saving }: { module: Cont
         {field.key === "seoDescription" && <small className="admin-field-hint">当前 {(draft.seoDescription ?? "").trim().length} 字{(draft.seoDescription ?? "").trim() ? "" : "（留空将使用文章摘要）"}</small>}
         {errors[field.key] && <small className="admin-field-error">{errors[field.key]}</small>}
       </div></>)}</div>
-      {module === "news" && <p className="admin-publish-note">保存后文章会立即显示在官网资讯栏目。正文支持标题、加粗、列表、引用、链接和图片；英文版内容需另行同步翻译。</p>}
+      {module === "news" && <p className="admin-publish-note">保存后文章会立即显示在官网资讯栏目。正文支持标题、加粗、列表、引用、链接和图片；保存中文文章后会自动翻译同步到英文版（可在资讯列表上方关闭）。</p>}
       <footer><button className="admin-secondary" type="button" onClick={requestClose} disabled={activeUploads > 0}>取消</button><button className="admin-primary" type="submit" disabled={saving || activeUploads > 0}>{saving ? "正在保存…" : activeUploads > 0 ? "媒体上传中…" : "保存并发布"}</button></footer>
     </form>
   </div>;
 }
 
-export function ContentModule({ module, records, onSave, saving, language = "zh", featuredCount = 2 }: { module: ContentKey; records: ContentItem[]; onSave: (records: ContentItem[]) => Promise<void>; saving: boolean; language?: "zh" | "en"; featuredCount?: number }) {
+export type NewsSyncControls = {
+  autoTranslate: boolean;
+  onToggleAutoTranslate: (enabled: boolean) => void;
+  onSyncArticle: (article: ContentItem, index: number) => Promise<void>;
+  syncingSlug: string | null;
+};
+
+export function ContentModule({ module, records, onSave, saving, language = "zh", featuredCount = 2, newsSync }: { module: ContentKey; records: ContentItem[]; onSave: (records: ContentItem[]) => Promise<void>; saving: boolean; language?: "zh" | "en"; featuredCount?: number; newsSync?: NewsSyncControls }) {
   const [search, setSearch] = useState("");
   const [form, setForm] = useState<{ value: ContentItem; index: number | null } | null>(null);
   const filteredRecords = useMemo(() => records.map((item, index) => ({ item, index })).filter(({ item }) => Object.values(item).some((value) => String(value ?? "").toLowerCase().includes(search.toLowerCase()))), [records, search]);
@@ -231,6 +238,10 @@ export function ContentModule({ module, records, onSave, saving, language = "zh"
     if (form?.index === null) next.unshift(cleanValue); else if (form?.index !== undefined) next[form.index] = cleanValue;
     await onSave(next);
     setForm(null);
+    if (module === "news" && language === "zh" && newsSync?.autoTranslate) {
+      const savedIndex = form?.index === null ? 0 : form?.index ?? 0;
+      void newsSync.onSyncArticle(cleanValue, savedIndex);
+    }
   };
   const removeRecord = async (index: number) => {
     const name = records[index]?.[titleKey[module]] || "这条内容";
@@ -258,6 +269,7 @@ export function ContentModule({ module, records, onSave, saving, language = "zh"
   return <section className="admin-module">
     <div className="admin-module-toolbar"><div><span>当前模块</span><b>{headings[module]} <small>{records.length} 条内容</small></b></div><div className="admin-module-actions"><label className="admin-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`搜索${headings[module]}`} /></label><button type="button" className="admin-primary" onClick={startNew}><Plus size={16} />新增{headings[module]}</button></div></div>
     <div className="admin-module-note">{beginnerTips[module]}{module === "news" && " 列表第一篇是资讯页的大卡片，用「置顶」或上移/下移调整顺序。"}{module === "products" && ` 列表前 ${featuredCount} 件显示在首页「核心产品」，用上移/下移调整。`}{language === "en" && " 当前编辑的是英文版内容，保存只更新英文站，不影响中文站。"}</div>
+    {module === "news" && language === "zh" && newsSync && <div className="admin-translate-bar"><label className="admin-translate-toggle"><input type="checkbox" checked={newsSync.autoTranslate} onChange={(event) => newsSync.onToggleAutoTranslate(event.target.checked)} />保存中文文章后自动翻译同步英文版</label><small>标题、摘要、正文和 SEO 会自动译成英文写入英文站，图片和排版保持不变；也可以点每篇文章的「同步英文」手动补译或重译。</small></div>}
     {filteredRecords.length ? <div className="admin-record-grid">{filteredRecords.map(({ item, index }) => <article className="admin-record-card" key={`${item.slug || item.title || item.name || "record"}-${index}`}>
       {item.image && <div className="admin-record-image"><img src={item.image} alt="内容缩略图" /></div>}
       <div className="admin-record-info"><div className="admin-record-title-row"><h3>{item[titleKey[module]] || "未命名内容"}</h3>{module === "news" && <span className="admin-record-tag">{item.category || "未分类"}</span>}{module === "news" && index === 0 && <span className="admin-record-tag admin-record-tag-hot">大卡片展示</span>}{module === "products" && index < featuredCount && <span className="admin-record-tag admin-record-tag-hot">首页核心产品</span>}{module === "credentials" && <span className="admin-record-tag">{CREDENTIAL_CATEGORIES.find((category) => category.slug === credentialCategory(item))?.title}</span>}</div>
@@ -265,7 +277,7 @@ export function ContentModule({ module, records, onSave, saving, language = "zh"
         {module === "news" && <small className="admin-record-meta">{item.date || "未设置日期"} · /news/{item.slug}</small>}
         {module === "products" && <small className="admin-record-meta">{item.spec || item.tag || "产品信息待补充"}</small>}
         {module === "cases" && <small className="admin-record-meta">{[item.customer, item.location].filter(Boolean).join(" · ")}</small>}
-      </div><div className="admin-record-actions"><button className="admin-quiet-button" title="上移" disabled={index === 0 || saving} onClick={() => void moveRecord(index, -1)}><ArrowUp size={14} />上移</button><button className="admin-quiet-button" title="下移" disabled={index === records.length - 1 || saving} onClick={() => void moveRecord(index, 1)}><ArrowDown size={14} />下移</button>{(module === "news" || module === "products") && index > 0 && <button className="admin-quiet-button" title="移到最前" disabled={saving} onClick={() => void pinRecord(index)}><Pin size={14} />置顶</button>}<button className="admin-secondary" onClick={() => setForm({ value: { ...item, ...(module === "products" && !item.slug ? { slug: productSlug(item, index) } : {}), ...(module === "credentials" ? { category: credentialCategory(item) } : {}) }, index })}><Pencil size={14} />编辑</button><button className="admin-danger-button" onClick={() => void removeRecord(index)}><Trash2 size={14} />删除</button></div>
+      </div><div className="admin-record-actions"><button className="admin-quiet-button" title="上移" disabled={index === 0 || saving} onClick={() => void moveRecord(index, -1)}><ArrowUp size={14} />上移</button><button className="admin-quiet-button" title="下移" disabled={index === records.length - 1 || saving} onClick={() => void moveRecord(index, 1)}><ArrowDown size={14} />下移</button>{(module === "news" || module === "products") && index > 0 && <button className="admin-quiet-button" title="移到最前" disabled={saving} onClick={() => void pinRecord(index)}><Pin size={14} />置顶</button>}{module === "news" && language === "zh" && newsSync && <button className="admin-quiet-button" title="翻译这篇文章并同步到英文版" disabled={newsSync.syncingSlug !== null} onClick={() => { if (window.confirm("把这篇文章翻译并同步到英文版吗？英文版里对这篇的手动修改会被覆盖。")) void newsSync.onSyncArticle(item, index); }}>{newsSync.syncingSlug === item.slug ? <LoaderCircle size={14} className="spin" /> : <Globe2 size={14} />}{newsSync.syncingSlug === item.slug ? "翻译中…" : "同步英文"}</button>}<button className="admin-secondary" onClick={() => setForm({ value: { ...item, ...(module === "products" && !item.slug ? { slug: productSlug(item, index) } : {}), ...(module === "credentials" ? { category: credentialCategory(item) } : {}) }, index })}><Pencil size={14} />编辑</button><button className="admin-danger-button" onClick={() => void removeRecord(index)}><Trash2 size={14} />删除</button></div>
     </article>)}</div> : <div className="admin-module-empty"><ImagePlus size={28} /><b>{search ? "没有找到相关内容" : `还没有${headings[module]}`}</b><span>{search ? "换个关键词试试" : `点击“新增${headings[module]}”，按提示填写即可`}</span></div>}
     {form && <RecordForm module={module} initial={form.value} onClose={() => setForm(null)} onSave={saveRecord} saving={saving} />}
   </section>;
