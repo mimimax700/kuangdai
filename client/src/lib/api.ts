@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/data/siteContent";
+import { classifyImage, compressImageFile } from "@/lib/imageCompress";
 
 // 公开配置：publishable key 本就是给浏览器用的，权限由 RLS / RPC 控制。
 export const SUPABASE_URL = "https://qajucspmxnbitsfvnpzy.supabase.co";
@@ -147,35 +148,85 @@ export async function adminChangePassword(
   });
 }
 
-const EXTENSIONS: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
+const VIDEO_EXTENSIONS: Record<string, string> = {
   "video/mp4": "mp4",
   "video/quicktime": "mov",
   "video/webm": "webm",
 };
+const VIDEO_MAX_BYTES = 32 * 1024 * 1024;
 
-export async function adminUploadMedia(file: File): Promise<string> {
+export type UploadStatus = "compressing" | "uploading";
+export type UploadResult = {
+  url: string;
+  originalSize: number;
+  finalSize: number;
+  compressed: boolean;
+};
+
+/**
+ * 上传媒体：图片先在本地自动压缩（缩放 + WebP，目标 ≤600 KB）再上传，
+ * 所有后台入口（封面、图库、Logo、正文插图、粘贴）统一受益；视频原样上传。
+ */
+export async function adminUploadMediaWithInfo(
+  file: File,
+  onStatus?: (status: UploadStatus) => void,
+): Promise<UploadResult> {
   const session = loadAdminSession();
   if (!session) throw new Error("管理员登录已过期，请重新登录");
-  const extension = EXTENSIONS[file.type];
-  if (!extension) throw new Error("不支持的文件类型");
+
+  let body: Blob = file;
+  let extension: string;
+  let contentType: string;
+  let originalSize = file.size;
+  let finalSize = file.size;
+  let compressed = false;
+
+  if (file.type.startsWith("video/") || VIDEO_EXTENSIONS[file.type]) {
+    extension = VIDEO_EXTENSIONS[file.type];
+    if (!extension) throw new Error("请上传 MP4、MOV 或 WebM 视频");
+    if (file.size > VIDEO_MAX_BYTES) throw new Error("单个视频不能超过 32 MiB");
+    contentType = file.type;
+  } else if (classifyImage(file) !== "unsupported" || file.type.startsWith("image/")) {
+    onStatus?.("compressing");
+    const result = await compressImageFile(file);
+    body = result.blob;
+    extension = result.extension;
+    contentType = result.contentType;
+    originalSize = result.originalSize;
+    finalSize = result.finalSize;
+    compressed = result.compressed;
+  } else {
+    throw new Error("不支持的文件类型，请上传图片或视频");
+  }
+
+  onStatus?.("uploading");
   const path = `cms/${crypto.randomUUID()}.${extension}`;
   const response = await fetch(`${SUPABASE_URL}/storage/v1/object/kuangdai-media/${path}`, {
     method: "POST",
     headers: {
       apikey: SUPABASE_PUBLISHABLE_KEY,
       Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
-      "Content-Type": file.type,
+      "Content-Type": contentType,
       "x-kuangdai-admin-token": session.token,
       "x-upsert": "false",
     },
-    body: file,
+    body,
   });
   if (!response.ok) {
     const data = (await response.json().catch(() => null)) as { message?: string } | null;
     throw new Error(data?.message || `上传失败（${response.status}）`);
   }
-  return `${SUPABASE_URL}/storage/v1/object/public/kuangdai-media/${path}`;
+  return {
+    url: `${SUPABASE_URL}/storage/v1/object/public/kuangdai-media/${path}`,
+    originalSize,
+    finalSize,
+    compressed,
+  };
+}
+
+export async function adminUploadMedia(
+  file: File,
+  onStatus?: (status: UploadStatus) => void,
+): Promise<string> {
+  return (await adminUploadMediaWithInfo(file, onStatus)).url;
 }

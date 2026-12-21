@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { ImagePlus, LoaderCircle, Pencil, Plus, Search, Trash2, Video, X } from "lucide-react";
 import { toast } from "sonner";
-import { adminUploadMedia } from "@/lib/api";
+import { adminUploadMedia, adminUploadMediaWithInfo, type UploadStatus } from "@/lib/api";
+import { formatBytes } from "@/lib/imageCompress";
 import { productSlug } from "@/lib/contentRoutes";
 import { RichTextEditor } from "./RichTextEditor";
 import { htmlToPlainText } from "@/lib/richText";
@@ -63,28 +64,23 @@ const beginnerTips: Record<ContentKey, string> = {
 export function ImageField({ value, onChange, label, onUploadingChange, fit = "cover" }: { value: string; onChange: (value: string) => void; label: string; onUploadingChange: (uploading: boolean) => void; fit?: "cover" | "contain" }) {
   const [preview, setPreview] = useState("");
   const [isUploading, setIsUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState<UploadStatus>("uploading");
 
   const chooseImage = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = "";
     if (!file) return;
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      toast.error("请上传 JPG、PNG 或 WebP 图片");
-      return;
-    }
-    if (file.size > 4 * 1024 * 1024) {
-      toast.error("单张图片不能超过 4 MB");
-      return;
-    }
     const objectUrl = URL.createObjectURL(file);
     setPreview(objectUrl);
     setIsUploading(true);
     onUploadingChange(true);
     try {
-      const url = await adminUploadMedia(file);
-      onChange(url);
+      const result = await adminUploadMediaWithInfo(file, setUploadStatus);
+      onChange(result.url);
       setPreview("");
-      toast.success("图片已上传");
+      toast.success(result.compressed
+        ? `图片已自动压缩并上传（${formatBytes(result.originalSize)} → ${formatBytes(result.finalSize)}）`
+        : "图片已上传");
     } catch (error) {
       setPreview("");
       toast.error(error instanceof Error ? error.message : "图片上传失败，请稍后重试");
@@ -97,8 +93,8 @@ export function ImageField({ value, onChange, label, onUploadingChange, fit = "c
 
   const shownImage = preview || value;
   return <div className="admin-image-field">
-    <div className={`admin-image-preview${fit === "contain" ? " contain-image" : ""}`}>{shownImage ? <img src={shownImage} alt={`${label}预览`} /> : <div className="admin-image-empty"><ImagePlus size={24} /><span>尚未选择图片</span></div>}{isUploading && <div className="admin-image-uploading"><LoaderCircle className="spin" />正在上传</div>}</div>
-    <div className="admin-image-controls"><label className="admin-secondary admin-file-button"><ImagePlus size={15} />{value ? "更换图片" : "选择图片"}<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => void chooseImage(event)} disabled={isUploading} /></label>{value && <button className="admin-quiet-button" type="button" onClick={() => { onChange(""); setPreview(""); }}>移除图片</button>}<small>支持 JPG、PNG、WebP，最大 4 MB。上传后会公开显示在网站上。</small></div>
+    <div className={`admin-image-preview${fit === "contain" ? " contain-image" : ""}`}>{shownImage ? <img src={shownImage} alt={`${label}预览`} /> : <div className="admin-image-empty"><ImagePlus size={24} /><span>尚未选择图片</span></div>}{isUploading && <div className="admin-image-uploading"><LoaderCircle className="spin" />{uploadStatus === "compressing" ? "正在压缩…" : "正在上传…"}</div>}</div>
+    <div className="admin-image-controls"><label className="admin-secondary admin-file-button"><ImagePlus size={15} />{value ? "更换图片" : "选择图片"}<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.heic,.heif" onChange={(event) => void chooseImage(event)} disabled={isUploading} /></label>{value && <button className="admin-quiet-button" type="button" onClick={() => { onChange(""); setPreview(""); }}>移除图片</button>}<small>支持 JPG、PNG、WebP、HEIC、GIF，大图会自动压缩后上传。上传后会公开显示在网站上。</small></div>
   </div>;
 }
 

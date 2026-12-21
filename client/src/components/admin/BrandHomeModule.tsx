@@ -38,7 +38,7 @@ export function BrandHomeModule({ company, homepage, onSave, saving }: {
       <div><p className="admin-eyebrow">BRAND & HOMEPAGE</p><h1>品牌与首页</h1><p>上传企业 Logo 与首页主视觉图片/视频；保存后官网内容立即更新。</p></div>
       <button className="admin-primary" type="button" onClick={() => void save()} disabled={saving || activeUploads > 0}><Save size={16} />{saving ? "保存中…" : activeUploads ? "媒体上传中…" : "保存设置"}</button>
     </div>
-    <div className="admin-notice brand-home-notice"><b>公开素材提醒</b><p>Logo、首页图片和视频会公开显示在官网。请仅上传企业拥有权利或已获授权、适合公开的素材；图片支持 JPG、PNG、WebP（最大 4 MB），视频支持 MP4、MOV、WebM（最大 32 MiB）。</p></div>
+    <div className="admin-notice brand-home-notice"><b>公开素材提醒</b><p>Logo、首页图片和视频会公开显示在官网。请仅上传企业拥有权利或已获授权、适合公开的素材；图片支持 JPG、PNG、WebP、HEIC、GIF，大图会自动压缩后上传，视频支持 MP4、MOV、WebM（最大 32 MiB）。</p></div>
     <article className="admin-brand-card">
       <header><span className="admin-brand-icon"><Image size={18} /></span><div><h2>企业 Logo</h2><p>显示在官网顶部导航和页面底部。移除后会恢复原有文字标志。</p></div></header>
       <ImageField label="企业 Logo" value={brandDraft.logo ?? ""} fit="contain" onChange={(logo) => setBrandDraft((current) => ({ ...current, logo }))} onUploadingChange={updateUploadCount} />

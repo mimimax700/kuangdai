@@ -6,7 +6,8 @@ import {
   Strikethrough, Underline, Undo2, Unlink, X,
 } from "lucide-react";
 import { toast } from "sonner";
-import { adminUploadMedia } from "@/lib/api";
+import { adminUploadMediaWithInfo, type UploadStatus } from "@/lib/api";
+import { formatBytes } from "@/lib/imageCompress";
 import {
   bodyToHtml, FONT_SIZE_OPTIONS, htmlToPlainText, LINE_HEIGHT_OPTIONS,
   PARAGRAPH_GAP_OPTIONS, sanitizeHtml, TEXT_INDENT_VALUE,
@@ -45,6 +46,7 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
   const [isEmpty, setIsEmpty] = useState(() => !htmlToPlainText(value));
   const [wordCount, setWordCount] = useState(() => htmlToPlainText(value).length);
   const [uploading, setUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState<UploadStatus>("uploading");
   const [linkOpen, setLinkOpen] = useState(false);
   const [linkUrl, setLinkUrl] = useState("");
 
@@ -213,20 +215,14 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
   };
 
   const uploadAndInsert = async (file: File) => {
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-      toast.error("请上传 JPG、PNG 或 WebP 图片");
-      return;
-    }
-    if (file.size > 4 * 1024 * 1024) {
-      toast.error("单张图片不能超过 4 MB");
-      return;
-    }
     setUploading(true);
     onUploadingChange?.(true);
     try {
-      const url = await adminUploadMedia(file);
-      insertHtmlAtCursor(`<p><img src="${url}" alt=""></p><p><br></p>`);
-      toast.success("图片已插入正文");
+      const result = await adminUploadMediaWithInfo(file, setUploadStatus);
+      insertHtmlAtCursor(`<p><img src="${result.url}" alt=""></p><p><br></p>`);
+      toast.success(result.compressed
+        ? `图片已自动压缩并插入正文（${formatBytes(result.originalSize)} → ${formatBytes(result.finalSize)}）`
+        : "图片已插入正文");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "图片上传失败，请稍后重试");
     } finally {
@@ -350,7 +346,7 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
       {tool("插入链接", <Link2 size={16} />, () => { refreshActive(); setLinkOpen((open) => !open); }, linkOpen)}
       {tool("取消链接", <Unlink size={16} />, () => exec("unlink"))}
       {tool(
-        uploading ? "图片上传中…" : "插入图片",
+        uploading ? (uploadStatus === "compressing" ? "图片压缩中…" : "图片上传中…") : "插入图片",
         uploading ? <LoaderCircle size={16} className="spin" /> : <ImagePlus size={16} />,
         () => { refreshActive(); fileRef.current?.click(); },
         false,
@@ -361,7 +357,7 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
       <input
         ref={fileRef}
         type="file"
-        accept="image/jpeg,image/png,image/webp"
+        accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.heic,.heif"
         hidden
         onChange={(event) => {
           const file = event.currentTarget.files?.[0];
