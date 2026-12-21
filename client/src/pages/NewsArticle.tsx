@@ -4,6 +4,7 @@ import { useSiteContent } from "@/lib/useSiteContent";
 import NotFound from "@/pages/NotFound";
 import { TranslateTree } from "@/i18n";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { isHtmlBody, sanitizeHtml } from "@/lib/richText";
 
 const fallbackImage = "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp";
 const legacyParagraphs = [
@@ -20,7 +21,8 @@ export default function NewsArticle() {
   if (!article && isLoading) return <TranslateTree><div className="article-shell"><SiteHeader company={activeCompany} /><main className="article-main"><p className="article-lead">正在加载…</p></main><SiteFooter company={activeCompany} /></div></TranslateTree>;
   if (!article) return <NotFound />;
   const body = "body" in article && typeof article.body === "string" ? article.body.trim() : "";
-  const paragraphs = body ? body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean) : language === "en" ? [] : legacyParagraphs;
+  const richHtml = body && isHtmlBody(body) ? sanitizeHtml(body) : "";
+  const paragraphs = body && !richHtml ? body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean) : language === "en" ? [] : legacyParagraphs;
   const image = "image" in article && typeof article.image === "string" && article.image ? article.image : fallbackImage;
 
   return <TranslateTree><div className="article-shell">
@@ -32,7 +34,7 @@ export default function NewsArticle() {
       <div className="article-image"><img src={image} alt={language === "en" ? `${article.title} cover image` : `${article.title}封面图`} /></div>
       {"video" in article && typeof article.video === "string" && article.video && <div className="article-video"><video src={article.video} controls preload="metadata" playsInline aria-label={language === "en" ? `${article.title} video` : `${article.title}视频`} /></div>}
       <div className="article-body">
-        {paragraphs.map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>)}
+        {richHtml ? <div className="article-rich" dangerouslySetInnerHTML={{ __html: richHtml }} /> : paragraphs.map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>)}
         {!body && <div className="article-notice">正文内容待补充 · 请联系业务团队了解更多信息</div>}
         <a className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={17} /></a>
       </div>

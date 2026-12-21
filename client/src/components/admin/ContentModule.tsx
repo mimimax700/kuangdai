@@ -3,10 +3,12 @@ import { ImagePlus, LoaderCircle, Pencil, Plus, Search, Trash2, Video, X } from 
 import { toast } from "sonner";
 import { adminUploadMedia } from "@/lib/api";
 import { productSlug } from "@/lib/contentRoutes";
+import { RichTextEditor } from "./RichTextEditor";
+import { htmlToPlainText } from "@/lib/richText";
 
 export type ContentItem = Record<string, string>;
 export type ContentKey = "products" | "cases" | "news" | "credentials" | "services";
-type Field = { key: string; label: string; type?: "text" | "textarea" | "image" | "video"; placeholder?: string; required?: boolean };
+type Field = { key: string; label: string; type?: "text" | "textarea" | "richtext" | "image" | "video"; placeholder?: string; required?: boolean };
 
 const fieldSets: Record<ContentKey, Field[]> = {
   news: [
@@ -14,7 +16,7 @@ const fieldSets: Record<ContentKey, Field[]> = {
     { key: "category", label: "文章分类", placeholder: "例如：行业动态", required: true },
     { key: "date", label: "发布日期", placeholder: "例如：2026-12-03", required: true },
     { key: "excerpt", label: "文章摘要", type: "textarea", placeholder: "简要介绍文章内容，显示在资讯列表中", required: true },
-    { key: "body", label: "文章正文", type: "textarea", placeholder: "直接输入正文。分段请在段落之间空一行。", required: true },
+    { key: "body", label: "文章正文", type: "richtext", placeholder: "在这里输入正文，可插入标题、列表、链接和图片…", required: true },
     { key: "image", label: "文章封面图", type: "image", placeholder: "选择本地图片上传" },
     { key: "video", label: "文章视频（可选）", type: "video", placeholder: "选择视频上传" },
   ],
@@ -150,18 +152,18 @@ function RecordForm({ module, initial, onClose, onSave, saving }: { module: Cont
   const fields = fieldSets[module];
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    for (const field of fields) if (field.required && !draft[field.key]?.trim()) { toast.error(`请填写${field.label}`); return; }
+    for (const field of fields) if (field.required && !(field.type === "richtext" ? htmlToPlainText(draft[field.key] ?? "") : draft[field.key]?.trim())) { toast.error(`请填写${field.label}`); return; }
     try { await onSave(draft); } catch { /* The parent mutation presents its own error message. */ }
   };
   return <div className="admin-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && activeUploads === 0) onClose(); }}>
     <form className="admin-record-modal" onSubmit={(event) => void submit(event)} role="dialog" aria-modal="true" aria-labelledby="record-editor-title">
       <header><div><span className="admin-eyebrow">内容管理 / {headings[module]}</span><h2 id="record-editor-title">{initial.__new ? `新增${headings[module]}` : `编辑${headings[module]}`}</h2></div><button className="admin-icon-button" type="button" aria-label="关闭编辑窗口" onClick={onClose} disabled={activeUploads > 0}><X size={19} /></button></header>
       {module === "news" && <div className="admin-slug-note">文章链接由系统自动生成：<b>/news/{draft.slug}</b></div>}
-      <div className="admin-record-fields">{fields.map((field) => <div className={`admin-field-wrap ${field.type === "image" || field.type === "video" ? "wide-field" : ""}`} key={field.key}>
+      <div className="admin-record-fields">{fields.map((field) => <div className={`admin-field-wrap ${field.type === "image" || field.type === "video" || field.type === "richtext" ? "wide-field" : ""}`} key={field.key}>
         {field.type !== "image" && field.type !== "video" && <label htmlFor={`edit-${field.key}`}>{field.label}{field.required && <i>必填</i>}</label>}
-        {field.type === "image" ? <><label>{field.label}</label><ImageField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "video" ? <><label>{field.label}</label><VideoField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "textarea" ? <textarea id={`edit-${field.key}`} rows={field.key === "body" ? 10 : 4} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} /> : <input id={`edit-${field.key}`} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} />}
+        {field.type === "image" ? <><label>{field.label}</label><ImageField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "video" ? <><label>{field.label}</label><VideoField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "richtext" ? <RichTextEditor value={draft[field.key] ?? ""} placeholder={field.placeholder} onUploadingChange={updateUploadCount} onChange={(html) => setDraft((current) => ({ ...current, [field.key]: html }))} /> : field.type === "textarea" ? <textarea id={`edit-${field.key}`} rows={field.key === "body" ? 10 : 4} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} /> : <input id={`edit-${field.key}`} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} />}
       </div>)}</div>
-      {module === "news" && <p className="admin-publish-note">保存后文章会立即显示在官网资讯栏目。正文按纯文本保存，段落之间空一行即可。</p>}
+      {module === "news" && <p className="admin-publish-note">保存后文章会立即显示在官网资讯栏目。正文支持标题、加粗、列表、引用、链接和图片；英文版内容需另行同步翻译。</p>}
       <footer><button className="admin-secondary" type="button" onClick={onClose} disabled={activeUploads > 0}>取消</button><button className="admin-primary" type="submit" disabled={saving || activeUploads > 0}>{saving ? "正在保存…" : activeUploads > 0 ? "媒体上传中…" : "保存并发布"}</button></footer>
     </form>
   </div>;
