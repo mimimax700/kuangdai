@@ -29,6 +29,36 @@ function ContentCard({ image, video, eyebrow, title, description, href, action }
   return <TranslateTree>{href && !video ? <a className="content-card" href={href}>{content}</a> : <article className="content-card">{content}</article>}</TranslateTree>;
 }
 
+type NewsItem = SiteContent["news"][number];
+
+function formatNewsDate(date: string, language: string) {
+  const match = date?.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return "";
+  const [, year, month, day] = match;
+  if (language === "en") {
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return `${months[Number(month) - 1]} ${Number(day)}, ${year}`;
+  }
+  return `${year}年${Number(month)}月${Number(day)}日`;
+}
+
+function NewsCard({ item, featured = false }: { item: NewsItem; featured?: boolean }) {
+  const { language } = useLanguage();
+  const date = formatNewsDate(item.date, language);
+  return <TranslateTree><a className={featured ? "news-card news-card-featured" : "news-card"} href={`/news/${item.slug}`}>
+    <div className="news-card-media">
+      {item.image ? <img src={item.image} alt={language === "en" ? `${item.title} image` : `${item.title}图片`} loading="lazy" /> : <span className="news-card-placeholder"><Building2 /></span>}
+      {featured && <span className="news-card-badge">最新资讯</span>}
+    </div>
+    <div className="news-card-copy">
+      <div className="news-card-meta"><span className="news-card-category">{item.category}</span>{date && <time>{date}</time>}</div>
+      <h2>{item.title.trim()}</h2>
+      <p>{item.excerpt}</p>
+      <span className="news-card-action">阅读文章<ArrowUpRight size={15} /></span>
+    </div>
+  </a></TranslateTree>;
+}
+
 function ListingPage({ kind }: { kind: Exclude<Kind, "factory" | "about" | "contact"> }) {
   const { site, defaultSiteContent } = useSite();
   const company = site.company ?? defaultSiteContent.company;
@@ -45,7 +75,7 @@ function ListingPage({ kind }: { kind: Exclude<Kind, "factory" | "about" | "cont
   if (kind === "applications") cards = <div className="content-card-grid"><ContentCard eyebrow="01 / 产品目录" title="矿用输送带产品" description="根据物料、运距、环境等工况了解产品信息。" href="/products" action="浏览产品" /><ContentCard eyebrow="02 / 服务支持" title="工况与选型沟通" description="准备现场参数，与业务和技术团队沟通选型需求。" href="/services" action="了解服务" /><ContentCard eyebrow="03 / 项目参考" title="应用案例" description="查看可公开的矿山连续输送项目资料。" href="/cases" action="查看案例" /></div>;
   if (kind === "cases") cards = <div className="content-card-grid">{cases.map((item) => <ContentCard key={item.title} image={item.image} video={item.video} eyebrow={[item.customer, item.location].filter(Boolean).join(" · ")} title={item.title} description={item.description} />)}</div>;
   if (kind === "services") cards = <div className="content-service-list">{services.map((item) => <article key={item.number}><span>{item.number}</span><div><h2>{item.title}</h2><p>{item.text}</p></div><Truck /></article>)}</div>;
-  if (kind === "news") cards = <div className="content-card-grid">{news.map((item) => <ContentCard key={item.slug} image={item.image} video={item.video} eyebrow={`${item.category} · ${item.date}`} title={item.title} description={item.excerpt} href={`/news/${item.slug}`} action="阅读文章" />)}</div>;
+  if (kind === "news") cards = <div className="news-grid">{news.map((item, index) => <NewsCard key={item.slug} item={item} featured={index === 0} />)}</div>;
   return <PageFrame company={company} {...config}><section className="content-page-section">{cards}</section></PageFrame>;
 }
 

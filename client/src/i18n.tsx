@@ -46,7 +46,7 @@ const translations: Record<string, string> = {
   "01 / 产品目录": "01 / Product Catalog", "矿用输送带产品": "Mining Conveyor Belt Products", "根据物料、运距、环境等工况了解产品信息。": "Explore products by material, conveying distance, environment and other site conditions.", "浏览产品": "Browse products",
   "02 / 服务支持": "02 / Service Support", "准备现场参数，与业务和技术团队沟通选型需求。": "Prepare your site parameters and discuss selection with our sales and technical teams.", "了解服务": "Explore services",
   "03 / 项目参考": "03 / Project References", "应用案例": "Application Cases", "查看可公开的矿山连续输送项目资料。": "View published continuous mine conveying projects.", "查看案例": "View cases",
-  "阅读文章": "Read article", "查看产品详情": "View product details", "资料信息待补充": "Details to be added",
+  "阅读文章": "Read article", "最新资讯": "Latest", "查看产品详情": "View product details", "资料信息待补充": "Details to be added",
   "按产品特点浏览矿山连续输送解决方案。技术参数和适用范围请以企业正式资料及工况沟通为准。": "Browse continuous mine conveying solutions by product features. Technical parameters and application ranges are subject to official company documentation and site consultation.",
   "联系业务团队": "Contact our team", "请简要填写工况或采购需求，提交后由业务团队跟进。": "Briefly describe your site conditions or procurement needs and our team will follow up.",
   "生产现场照片": "Production floor photos", "生产现场视频": "Production floor video", "生产现场图片或视频待上传": "Production photo or video to be uploaded",
