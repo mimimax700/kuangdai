@@ -87,7 +87,7 @@ export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" |
       </section>
     </PageFrame>;
   }
-  return <PageFrame company={company} eyebrow="CONTACT & INQUIRY" title="联系业务团队" intro="请简要填写工况或采购需求，提交后由业务团队跟进。"><section className="content-contact-layout"><div className="content-contact-details"><span><MapPin />{company.location}</span><span><Phone />{company.phone}</span><span><Mail />{company.email}</span></div><div className="contact-form-panel"><InquiryForm /></div></section></PageFrame>;
+  return <PageFrame company={company} eyebrow="CONTACT & INQUIRY" title="联系业务团队" intro="请简要填写工况或采购需求，提交后由业务团队跟进。"><section className="content-contact-layout"><div className="content-contact-details"><h2>业务咨询</h2><p>提交后业务团队将尽快与您联系。</p><span><MapPin />{company.location}</span><span><Phone /><a href={`tel:${company.phone}`}>{company.phone}</a></span><span><Mail /><a href={`mailto:${company.email}`}>{company.email}</a></span></div><div className="contact-form-panel"><InquiryForm /></div></section></PageFrame>;
 }
 
 export function ListingRoute({ kind }: { kind: Exclude<Kind, "factory" | "about" | "contact"> }) { return <ListingPage kind={kind} />; }

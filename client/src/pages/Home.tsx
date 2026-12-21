@@ -13,12 +13,12 @@ type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; 
 
 export function InquiryForm() {
   const { language } = useLanguage();
-  const submitInquiry = useMutation({ mutationFn: submitInquiryRequest, onSuccess: () => { toast.success(translateText("留言已提交，我们会尽快与您联系。", language)); }, onError: (error) => toast.error(translateText(error.message || "提交未成功，请稍后重试。", language)) });
   const [form, setForm] = useState({ name: "", companyName: "", email: "", phone: "", message: "" });
+  const submitInquiry = useMutation({ mutationFn: submitInquiryRequest, onSuccess: () => { setForm({ name: "", companyName: "", email: "", phone: "", message: "" }); toast.success(translateText("留言已提交，我们会尽快与您联系。", language)); }, onError: (error) => toast.error(translateText(error.message || "提交未成功，请稍后重试。", language)) });
   const set = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
   return <TranslateTree><form className="inquiry-form" onSubmit={(event) => { event.preventDefault(); submitInquiry.mutate(form); }}>
-    <div className="form-grid"><label>您的姓名<input required maxLength={80} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="怎么称呼您" /></label><label>公司 / 单位<input maxLength={180} value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder="单位名称" /></label><label>电子邮箱<input required type="email" maxLength={254} value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@company.com" /></label><label>联系电话<input maxLength={40} value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="便于业务联系" /></label></div>
-    <label>需求简述<textarea required maxLength={3000} rows={4} value={form.message} onChange={(e) => set("message", e.target.value)} placeholder="请简要说明矿山工况、产品需求或希望沟通的事项" /></label>
+    <div className="form-grid"><label><span>您的姓名 <i className="required-mark" aria-hidden="true">*</i></span><input required maxLength={80} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="怎么称呼您" /></label><label>公司 / 单位<input maxLength={180} value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder="单位名称" /></label><label><span>电子邮箱 <i className="required-mark" aria-hidden="true">*</i></span><input required type="email" maxLength={254} value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@company.com" /></label><label>联系电话<input maxLength={40} value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="便于业务联系" /></label></div>
+    <label><span>需求简述 <i className="required-mark" aria-hidden="true">*</i></span><textarea required maxLength={3000} rows={4} value={form.message} onChange={(e) => set("message", e.target.value)} placeholder="请简要说明矿山工况、产品需求或希望沟通的事项" /></label>
     <div className="form-submit"><p>提交的信息仅用于回复本次咨询。请勿在留言中填写敏感或机密信息。</p><button className="button button-orange" type="submit" disabled={submitInquiry.isPending}>{submitInquiry.isPending ? "正在提交…" : "提交咨询"}<ArrowUpRight size={17} /></button></div>
   </form></TranslateTree>;
 }
