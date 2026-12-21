@@ -51,7 +51,7 @@ export default function Admin() {
     onError: (error) => toast.error(error.message || "登录失败，请稍后重试"),
   });
   const savedContent = useQuery({
-    queryKey: ["siteContent"], queryFn: fetchSiteContent, enabled: session !== null,
+    queryKey: ["siteContent", "zh"], queryFn: () => fetchSiteContent("zh"), enabled: session !== null,
   });
   const inquiries = useQuery({
     queryKey: ["adminInquiries", session?.token],
@@ -61,8 +61,8 @@ export default function Admin() {
   const saveContent = useMutation({
     mutationFn: (next: SiteContent) => adminSaveContent(session!.token, next),
     onSuccess: () => {
-      toast.success("已保存，官网内容已同步更新");
-      void queryClient.invalidateQueries({ queryKey: ["siteContent"] });
+      toast.success("已保存，中文官网已同步更新；英文内容需同步翻译（见 ADMIN_GUIDE）");
+      void queryClient.invalidateQueries({ queryKey: ["siteContent", "zh"] });
     },
     onError: (error) => toast.error(error.message || "保存失败，请稍后重试"),
   });

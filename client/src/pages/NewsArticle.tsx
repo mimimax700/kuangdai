@@ -1,8 +1,6 @@
 import { useRoute } from "wouter";
 import { ArrowUpRight } from "lucide-react";
-import { defaultSiteContent, type SiteContent } from "@/data/siteContent";
-import { useQuery } from "@tanstack/react-query";
-import { fetchSiteContent } from "@/lib/api";
+import { useSiteContent } from "@/lib/useSiteContent";
 import NotFound from "@/pages/NotFound";
 import { TranslateTree } from "@/i18n";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -16,14 +14,13 @@ const legacyParagraphs = [
 
 export default function NewsArticle() {
   const [, params] = useRoute("/news/:slug");
-  const contentQuery = useQuery({ queryKey: ["siteContent"], queryFn: fetchSiteContent });
-  const site = (contentQuery.data as SiteContent | null | undefined) ?? defaultSiteContent;
+  const { site, fallback: defaultSiteContent, language, isLoading } = useSiteContent();
   const activeCompany = site.company ?? defaultSiteContent.company;
   const article = (site.news ?? defaultSiteContent.news).find((item) => item.slug === params?.slug);
-  if (!article && contentQuery.isLoading) return <TranslateTree><div className="article-shell"><SiteHeader company={activeCompany} /><main className="article-main"><p className="article-lead">正在加载…</p></main><SiteFooter company={activeCompany} /></div></TranslateTree>;
+  if (!article && isLoading) return <TranslateTree><div className="article-shell"><SiteHeader company={activeCompany} /><main className="article-main"><p className="article-lead">正在加载…</p></main><SiteFooter company={activeCompany} /></div></TranslateTree>;
   if (!article) return <NotFound />;
   const body = "body" in article && typeof article.body === "string" ? article.body.trim() : "";
-  const paragraphs = body ? body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean) : legacyParagraphs;
+  const paragraphs = body ? body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean) : language === "en" ? [] : legacyParagraphs;
   const image = "image" in article && typeof article.image === "string" && article.image ? article.image : fallbackImage;
 
   return <TranslateTree><div className="article-shell">
@@ -32,8 +29,8 @@ export default function NewsArticle() {
       <div className="article-kicker"><span className="eyebrow">INDUSTRY INSIGHTS</span><span className="article-meta">{article.category} <span aria-hidden="true">/</span> {article.date}</span></div>
       <h1>{article.title}</h1>
       <p className="article-lead">{article.excerpt}</p>
-      <div className="article-image"><img src={image} alt={`${article.title}封面图`} /></div>
-      {"video" in article && typeof article.video === "string" && article.video && <div className="article-video"><video src={article.video} controls preload="metadata" playsInline aria-label={`${article.title}视频`} /></div>}
+      <div className="article-image"><img src={image} alt={language === "en" ? `${article.title} cover image` : `${article.title}封面图`} /></div>
+      {"video" in article && typeof article.video === "string" && article.video && <div className="article-video"><video src={article.video} controls preload="metadata" playsInline aria-label={language === "en" ? `${article.title} video` : `${article.title}视频`} /></div>}
       <div className="article-body">
         {paragraphs.map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>)}
         {!body && <div className="article-notice">正文内容待补充 · 请联系业务团队了解更多信息</div>}

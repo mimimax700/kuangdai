@@ -4,7 +4,7 @@
 create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.kuangdai_site_content (
-  id text primary key check (id = 'main'),
+  id text primary key check (id in ('main', 'en')), -- main=中文内容，en=英文内容
   content jsonb not null check (jsonb_typeof(content) = 'object'),
   updated_at timestamptz not null default now()
 );

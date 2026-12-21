@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { Link } from "wouter";
-import { LanguageSwitcher, TranslateTree } from "@/i18n";
+import { LanguageSwitcher, TranslateTree, useLanguage } from "@/i18n";
 
 type MenuGroup = { title: string; href: string; description: string };
 type MenuItem = { label: string; groups: MenuGroup[] };
@@ -33,6 +33,7 @@ const menuItems: MenuItem[] = [
 type CompanyBrand = { name: string; englishName?: string; logo?: string };
 
 export function SiteHeader({ company }: { company: CompanyBrand }) {
+  const { language } = useLanguage();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const closeMenus = () => { setMobileOpen(false); setOpenMenu(null); };
@@ -42,7 +43,7 @@ export function SiteHeader({ company }: { company: CompanyBrand }) {
   </>;
 
   return <TranslateTree><header className="site-header">
-    <Link className="brand" href="/" aria-label={`${company.name}首页`} onClick={closeMenus}>{brand}</Link>
+    <Link className="brand" href="/" aria-label={language === "en" ? `${company.name} home` : `${company.name}首页`} onClick={closeMenus}>{brand}</Link>
     <nav className={mobileOpen ? "nav-links is-open" : "nav-links"} aria-label="主导航">
       {menuItems.map((item) => {
         const expanded = openMenu === item.label;

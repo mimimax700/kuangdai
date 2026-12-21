@@ -1,4 +1,5 @@
 import seedContent from "./seedContent.json";
+import seedContentEn from "./seedContentEn.json";
 
 export const company = {
   name: "矿用传输带制造商",
@@ -64,3 +65,7 @@ export type SiteContent = {
 };
 // 真实内容快照作为首屏默认，避免占位内容闪现；后台保存后以数据库内容为准。
 export const defaultSiteContent = seedContent as unknown as SiteContent;
+export const defaultSiteContentEn = seedContentEn as unknown as SiteContent;
+export function getDefaultSiteContent(language: "zh" | "en"): SiteContent {
+  return language === "en" ? defaultSiteContentEn : defaultSiteContent;
+}

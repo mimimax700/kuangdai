@@ -43,9 +43,10 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 const rpc = <T>(name: string, body: Record<string, unknown>) =>
   request<T>(`/rest/v1/rpc/${name}`, { method: "POST", body: JSON.stringify(body) });
 
-export async function fetchSiteContent(): Promise<SiteContent | null> {
+export async function fetchSiteContent(language: "zh" | "en" = "zh"): Promise<SiteContent | null> {
+  const id = language === "en" ? "en" : "main";
   const rows = await request<{ content: SiteContent }[]>(
-    "/rest/v1/kuangdai_site_content?id=eq.main&select=content",
+    `/rest/v1/kuangdai_site_content?id=eq.${id}&select=content`,
   );
   return rows[0]?.content ?? null;
 }

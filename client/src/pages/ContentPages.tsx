@@ -1,23 +1,19 @@
 import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Building2, Factory, Mail, MapPin, Phone, Truck } from "lucide-react";
 import { useRoute } from "wouter";
-import { defaultSiteContent, type SiteContent } from "@/data/siteContent";
+import { type SiteContent } from "@/data/siteContent";
 import { productSlug } from "@/lib/contentRoutes";
 import NotFound from "@/pages/NotFound";
-import { TranslateTree } from "@/i18n";
-import { useQuery } from "@tanstack/react-query";
-import { fetchSiteContent } from "@/lib/api";
+import { TranslateTree, useLanguage } from "@/i18n";
+import { useSiteContent } from "@/lib/useSiteContent";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { InquiryForm } from "@/pages/Home";
 
 type Kind = "applications" | "cases" | "factory" | "services" | "news" | "credentials" | "about" | "contact";
 
 function useSite() {
-  const query = useQuery({ queryKey: ["siteContent"], queryFn: fetchSiteContent });
-  return {
-    site: (query.data as SiteContent | null | undefined) ?? defaultSiteContent,
-    isLoading: query.isLoading,
-  };
+  const { site, fallback, language, isLoading } = useSiteContent();
+  return { site, defaultSiteContent: fallback, language, isLoading };
 }
 
 function PageFrame({ company, eyebrow, title, intro, children }: { company: SiteContent["company"]; eyebrow: string; title: string; intro: string; children: ReactNode }) {
@@ -25,14 +21,15 @@ function PageFrame({ company, eyebrow, title, intro, children }: { company: Site
 }
 
 function ContentCard({ image, video, eyebrow, title, description, href, action }: { image?: string; video?: string; eyebrow?: string; title: string; description: string; href?: string; action?: string }) {
-  const media = video ? <div className="content-card-video"><video src={video} controls preload={href ? "none" : "metadata"} playsInline aria-label={`${title}视频`} /></div> : image ? <div className="content-card-image"><img src={image} alt={`${title}图片`} loading="lazy" /></div> : <div className="content-card-placeholder"><Building2 /></div>;
+  const { language } = useLanguage();
+  const media = video ? <div className="content-card-video"><video src={video} controls preload={href ? "none" : "metadata"} playsInline aria-label={language === "en" ? `${title} video` : `${title}视频`} /></div> : image ? <div className="content-card-image"><img src={image} alt={language === "en" ? `${title} image` : `${title}图片`} loading="lazy" /></div> : <div className="content-card-placeholder"><Building2 /></div>;
   const cardAction = action && (href && video ? <a className="content-card-action" href={href}>{action}<ArrowUpRight size={15} /></a> : <span className="content-card-action">{action}<ArrowUpRight size={15} /></span>);
   const content = <>{media}<div className="content-card-copy">{eyebrow && <small>{eyebrow}</small>}<h2>{title}</h2><p>{description}</p>{cardAction}</div></>;
-  return href && !video ? <a className="content-card" href={href}>{content}</a> : <article className="content-card">{content}</article>;
+  return <TranslateTree>{href && !video ? <a className="content-card" href={href}>{content}</a> : <article className="content-card">{content}</article>}</TranslateTree>;
 }
 
 function ListingPage({ kind }: { kind: Exclude<Kind, "factory" | "about" | "contact"> }) {
-  const { site } = useSite();
+  const { site, defaultSiteContent } = useSite();
   const company = site.company ?? defaultSiteContent.company;
   const cases = site.cases ?? defaultSiteContent.cases;
   const services = site.services ?? defaultSiteContent.services;
@@ -55,37 +52,38 @@ function ListingPage({ kind }: { kind: Exclude<Kind, "factory" | "about" | "cont
 }
 
 export function ProductsPage() {
-  const { site } = useSite();
+  const { site, defaultSiteContent, language } = useSite();
   const company = site.company ?? defaultSiteContent.company;
   const products = site.products?.length ? site.products : defaultSiteContent.products;
-  return <PageFrame company={company} eyebrow="PRODUCT CENTER" title="矿用输送带产品" intro="按产品特点浏览矿山连续输送解决方案。技术参数和适用范围请以企业正式资料及工况沟通为准。"><section className="content-page-section"><div className="content-card-grid">{products.map((item, index) => <ContentCard key={`${item.name}-${index}`} image={item.image} video={item.video} eyebrow={item.tag || item.english} title={item.name} description={`${item.spec}。${item.description}`} href={`/products/${productSlug(item, index)}`} action="查看产品详情" />)}</div></section></PageFrame>;
+  return <PageFrame company={company} eyebrow="PRODUCT CENTER" title="矿用输送带产品" intro="按产品特点浏览矿山连续输送解决方案。技术参数和适用范围请以企业正式资料及工况沟通为准。"><section className="content-page-section"><div className="content-card-grid">{products.map((item, index) => <ContentCard key={`${item.name}-${index}`} image={item.image} video={item.video} eyebrow={item.tag || item.english} title={item.name} description={language === "en" ? `${item.spec} ${item.description}` : `${item.spec}。${item.description}`} href={`/products/${productSlug(item, index)}`} action="查看产品详情" />)}</div></section></PageFrame>;
 }
 
 export function ProductDetailPage() {
   const [, params] = useRoute("/products/:slug");
-  const { site, isLoading } = useSite();
+  const { site, defaultSiteContent, language, isLoading } = useSite();
   const company = site.company ?? defaultSiteContent.company;
   const products = site.products?.length ? site.products : defaultSiteContent.products;
   const product = products.find((item, index) => productSlug(item, index) === params?.slug);
   if (!product && isLoading) return <PageFrame company={company} eyebrow="PRODUCT DETAIL" title="正在加载…" intro=""><section className="content-page-section" /></PageFrame>;
   if (!product) return <NotFound />;
-  return <PageFrame company={company} eyebrow={product.tag || "PRODUCT DETAIL"} title={product.name} intro={product.spec}><section className="product-detail-layout">{(product.image || product.video) && <div className="product-detail-media">{product.image && <img src={product.image} alt={`${product.name}产品图片`} />}{product.video && <video src={product.video} controls preload="metadata" playsInline aria-label={`${product.name}产品视频`} />}</div>}<div><p className="product-detail-english">{product.english}</p><p>{product.description}</p><a className="button button-orange" href="/contact">咨询产品详情 <ArrowUpRight size={16} /></a></div></section><a className="content-page-back bottom-back" href="/products"><ArrowLeft size={15} /> 返回产品列表</a></PageFrame>;
+  return <PageFrame company={company} eyebrow={product.tag || "PRODUCT DETAIL"} title={product.name} intro={product.spec}><section className="product-detail-layout">{(product.image || product.video) && <div className="product-detail-media">{product.image && <img src={product.image} alt={language === "en" ? `${product.name} product image` : `${product.name}产品图片`} />}{product.video && <video src={product.video} controls preload="metadata" playsInline aria-label={language === "en" ? `${product.name} product video` : `${product.name}产品视频`} />}</div>}<div><p className="product-detail-english">{product.english}</p><p>{product.description}</p><a className="button button-orange" href="/contact">咨询产品详情 <ArrowUpRight size={16} /></a></div></section><a className="content-page-back bottom-back" href="/products"><ArrowLeft size={15} /> 返回产品列表</a></PageFrame>;
 }
 
 export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" | "contact"> }) {
-  const { site } = useSite();
+  const { site, defaultSiteContent } = useSite();
   const company = site.company ?? defaultSiteContent.company;
   if (kind === "about") return <PageFrame company={company} eyebrow="ABOUT THE COMPANY" title={company.name} intro={company.tagline}><section className="content-simple-panel"><Building2 /><p>{company.intro}</p><div className="content-contact-details"><span><MapPin />{company.location}</span><span><Phone />{company.phone}</span><span><Mail />{company.email}</span></div></section></PageFrame>;
   if (kind === "factory") {
+    const { language } = useSite();
     const factoryPage = site.factory ?? defaultSiteContent.factory;
     const galleryImages = Array.isArray(factoryPage.galleryImages) ? factoryPage.galleryImages.filter(Boolean) : [];
     return <PageFrame company={company} eyebrow="FACTORY & PEOPLE" title={factoryPage.title || defaultSiteContent.factory.title} intro={factoryPage.intro || defaultSiteContent.factory.intro}>
       <section className="factory-page-content">
         <div className="factory-page-overview">
           <div className="factory-page-copy"><Factory /><h2>{factoryPage.heading || defaultSiteContent.factory.heading}</h2><p>{factoryPage.description || defaultSiteContent.factory.description}</p><a className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={16} /></a></div>
-          <div className="factory-page-feature-media">{factoryPage.video ? <video src={factoryPage.video} poster={factoryPage.image || undefined} controls preload="metadata" playsInline aria-label="生产现场视频" /> : factoryPage.image ? <img src={factoryPage.image} alt="生产现场与制造" /> : <div className="factory-page-media-placeholder"><Factory /><span>生产现场图片或视频待上传</span></div>}</div>
+          <div className="factory-page-feature-media">{factoryPage.video ? <video src={factoryPage.video} poster={factoryPage.image || undefined} controls preload="metadata" playsInline aria-label="生产现场视频" /> : factoryPage.image ? <img src={factoryPage.image} alt={language === "en" ? "Production and manufacturing" : "生产现场与制造"} /> : <div className="factory-page-media-placeholder"><Factory /><span>生产现场图片或视频待上传</span></div>}</div>
         </div>
-        {galleryImages.length > 0 && <div className="factory-page-gallery" aria-label="生产现场照片"><h2>生产现场照片</h2><div>{galleryImages.map((image, index) => <figure key={`${image}-${index}`}><img src={image} alt={`生产现场照片 ${index + 1}`} loading="lazy" /></figure>)}</div></div>}
+        {galleryImages.length > 0 && <div className="factory-page-gallery" aria-label="生产现场照片"><h2>生产现场照片</h2><div>{galleryImages.map((image, index) => <figure key={`${image}-${index}`}><img src={image} alt={language === "en" ? `Production floor photo ${index + 1}` : `生产现场照片 ${index + 1}`} loading="lazy" /></figure>)}</div></div>}
       </section>
     </PageFrame>;
   }

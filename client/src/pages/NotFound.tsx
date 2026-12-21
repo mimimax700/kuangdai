@@ -1,11 +1,13 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { defaultSiteContent } from "@/data/siteContent";
-import { TranslateTree } from "@/i18n";
+import { getDefaultSiteContent } from "@/data/siteContent";
+import { TranslateTree, useLanguage } from "@/i18n";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export default function NotFound() {
+  const { language } = useLanguage();
+  const defaultSiteContent = getDefaultSiteContent(language);
   useEffect(() => {
     const robots = document.createElement("meta");
     robots.name = "robots";
