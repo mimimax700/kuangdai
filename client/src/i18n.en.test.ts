@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import seedContentEn from "./data/seedContentEn.json";
+import seedContent from "./data/seedContent.json";
 import { translateText } from "./i18n";
 
 describe("English site content", () => {
@@ -10,7 +11,7 @@ describe("English site content", () => {
 
   it("keeps the full catalog", () => {
     expect(seedContentEn.products).toHaveLength(7);
-    expect(seedContentEn.news).toHaveLength(9);
+    expect(seedContentEn.news).toHaveLength(seedContent.news.length);
     expect(seedContentEn.company.name).toContain("Liangshan Shuipo");
   });
 });
