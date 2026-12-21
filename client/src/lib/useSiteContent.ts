@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchSiteContent } from "@/lib/api";
 import { getDefaultSiteContent, type SiteContent } from "@/data/siteContent";
@@ -12,5 +13,11 @@ export function useSiteContent() {
     queryFn: () => fetchSiteContent(language),
   });
   const site = (query.data as SiteContent | null | undefined) ?? fallback;
+  const seoTitle = site.company?.seoTitle;
+  const seoDescription = site.company?.seoDescription;
+  useEffect(() => {
+    if (seoTitle) document.title = seoTitle;
+    if (seoDescription) document.querySelector('meta[name="description"]')?.setAttribute("content", seoDescription);
+  }, [seoTitle, seoDescription]);
   return { site, fallback, language, isLoading: query.isLoading };
 }

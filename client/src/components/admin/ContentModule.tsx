@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ImagePlus, LoaderCircle, Pencil, Plus, Search, Trash2, Video, X } from "lucide-react";
+import { ArrowDown, ArrowUp, ImagePlus, LoaderCircle, Pencil, Pin, Plus, Search, Trash2, Video, X } from "lucide-react";
 import { toast } from "sonner";
 import { adminUploadMedia, adminUploadMediaWithInfo, type UploadStatus } from "@/lib/api";
 import { formatBytes } from "@/lib/imageCompress";
@@ -10,13 +10,13 @@ import { CREDENTIAL_CATEGORIES, credentialCategory } from "@/lib/credentials";
 
 export type ContentItem = Record<string, string>;
 export type ContentKey = "products" | "cases" | "news" | "credentials" | "services";
-type Field = { key: string; label: string; type?: "text" | "textarea" | "richtext" | "image" | "video" | "select"; placeholder?: string; required?: boolean; options?: { value: string; label: string }[] };
+type Field = { key: string; label: string; type?: "text" | "textarea" | "richtext" | "image" | "video" | "select" | "date"; placeholder?: string; required?: boolean; hint?: string; options?: { value: string; label: string }[] };
 
 const fieldSets: Record<ContentKey, Field[]> = {
   news: [
     { key: "title", label: "文章标题", placeholder: "请输入文章标题", required: true },
     { key: "category", label: "文章分类", placeholder: "例如：行业动态", required: true },
-    { key: "date", label: "发布日期", placeholder: "例如：2026-12-03", required: true },
+    { key: "date", label: "发布日期", type: "date", required: true, hint: "显示在资讯卡片和文章页；列表顺序由排序决定，第一篇为大卡片" },
     { key: "excerpt", label: "文章摘要", type: "textarea", placeholder: "简要介绍文章内容，显示在资讯列表中", required: true },
     { key: "body", label: "文章正文", type: "richtext", placeholder: "在这里输入正文，可插入标题、列表、链接和图片…", required: true },
     { key: "image", label: "文章封面图", type: "image", placeholder: "选择本地图片上传" },
@@ -24,9 +24,9 @@ const fieldSets: Record<ContentKey, Field[]> = {
   ],
   products: [
     { key: "name", label: "产品名称", placeholder: "请输入产品名称", required: true },
-    { key: "english", label: "英文名称", placeholder: "可选" },
-    { key: "spec", label: "产品特点", placeholder: "一句话说明产品特点" },
-    { key: "tag", label: "产品标签", placeholder: "例如：矿山输送" },
+    { key: "english", label: "英文名称", placeholder: "可选", hint: "显示在产品详情页标题下方的小字" },
+    { key: "spec", label: "产品特点", placeholder: "一句话说明产品特点", hint: "显示在产品卡片和详情页副标题" },
+    { key: "tag", label: "产品标签", placeholder: "例如：矿山输送", hint: "显示在产品卡片左上角小标签" },
     { key: "description", label: "产品介绍", type: "textarea", placeholder: "介绍产品用途、工况与主要特点", required: true },
     { key: "image", label: "产品图片", type: "image", placeholder: "选择本地图片上传" },
     { key: "video", label: "产品视频（可选）", type: "video", placeholder: "选择视频上传" },
@@ -48,7 +48,7 @@ const fieldSets: Record<ContentKey, Field[]> = {
   ],
   services: [
     { key: "title", label: "服务名称", placeholder: "请输入服务名称", required: true },
-    { key: "number", label: "排序编号", placeholder: "例如：01" },
+    { key: "number", label: "排序编号", placeholder: "例如：01", hint: "用列表的上移/下移排序时会自动重新编号" },
     { key: "text", label: "服务介绍", type: "textarea", placeholder: "简要介绍服务内容", required: true },
   ],
 };
@@ -68,10 +68,8 @@ export function ImageField({ value, onChange, label, onUploadingChange, fit = "c
   const [isUploading, setIsUploading] = useState(false);
   const [uploadStatus, setUploadStatus] = useState<UploadStatus>("uploading");
 
-  const chooseImage = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
-    if (!file) return;
+  const [dragOver, setDragOver] = useState(false);
+  const uploadFile = async (file: File) => {
     const objectUrl = URL.createObjectURL(file);
     setPreview(objectUrl);
     setIsUploading(true);
@@ -92,11 +90,25 @@ export function ImageField({ value, onChange, label, onUploadingChange, fit = "c
       onUploadingChange(false);
     }
   };
+  const chooseImage = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
+    if (file) void uploadFile(file);
+  };
+  const onDrop = (event: React.DragEvent) => {
+    event.preventDefault(); setDragOver(false);
+    const file = [...event.dataTransfer.files].find((item) => item.type.startsWith("image/") || /\.(heic|heif)$/i.test(item.name));
+    if (file) void uploadFile(file); else toast.error("请拖入图片文件");
+  };
+  const onPaste = (event: React.ClipboardEvent) => {
+    const file = [...event.clipboardData.files].find((item) => item.type.startsWith("image/"));
+    if (file) { event.preventDefault(); void uploadFile(file); }
+  };
 
   const shownImage = preview || value;
-  return <div className="admin-image-field">
+  return <div className={`admin-image-field${dragOver ? " drag-over" : ""}`} tabIndex={0} title="点击选择，或把图片拖到这里，也可以复制图片后点这里粘贴" onDragOver={(event) => { event.preventDefault(); setDragOver(true); }} onDragLeave={() => setDragOver(false)} onDrop={onDrop} onPaste={onPaste}>
     <div className={`admin-image-preview${fit === "contain" ? " contain-image" : ""}`}>{shownImage ? <img src={shownImage} alt={`${label}预览`} /> : <div className="admin-image-empty"><ImagePlus size={24} /><span>尚未选择图片</span></div>}{isUploading && <div className="admin-image-uploading"><LoaderCircle className="spin" />{uploadStatus === "compressing" ? "正在压缩…" : "正在上传…"}</div>}</div>
-    <div className="admin-image-controls"><label className="admin-secondary admin-file-button"><ImagePlus size={15} />{value ? "更换图片" : "选择图片"}<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.heic,.heif" onChange={(event) => void chooseImage(event)} disabled={isUploading} /></label>{value && <button className="admin-quiet-button" type="button" onClick={() => { onChange(""); setPreview(""); }}>移除图片</button>}<small>支持 JPG、PNG、WebP、HEIC、GIF，大图会自动压缩后上传。上传后会公开显示在网站上。</small></div>
+    <div className="admin-image-controls"><label className="admin-secondary admin-file-button"><ImagePlus size={15} />{value ? "更换图片" : "选择图片"}<input type="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/gif,.heic,.heif" onChange={(event) => void chooseImage(event)} disabled={isUploading} /></label>{value && <button className="admin-quiet-button" type="button" onClick={() => { onChange(""); setPreview(""); }}>移除图片</button>}<small>点「选择图片」，或把图片拖到预览框、复制后粘贴进来。支持 JPG、PNG、WebP、HEIC、GIF，大图自动压缩。上传后公开显示在网站上。</small></div>
   </div>;
 }
 
@@ -104,10 +116,8 @@ export function VideoField({ value, onChange, label, onUploadingChange }: { valu
   const [preview, setPreview] = useState("");
   const [isUploading, setIsUploading] = useState(false);
 
-  const chooseVideo = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
-    if (!file) return;
+  const [dragOver, setDragOver] = useState(false);
+  const uploadFile = async (file: File) => {
     if (!["video/mp4", "video/quicktime", "video/webm"].includes(file.type)) {
       toast.error("请上传 MP4、MOV 或 WebM 视频");
       return;
@@ -135,39 +145,65 @@ export function VideoField({ value, onChange, label, onUploadingChange }: { valu
       onUploadingChange(false);
     }
   };
+  const chooseVideo = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
+    if (file) void uploadFile(file);
+  };
+  const onDrop = (event: React.DragEvent) => {
+    event.preventDefault(); setDragOver(false);
+    const file = [...event.dataTransfer.files].find((item) => item.type.startsWith("video/"));
+    if (file) void uploadFile(file); else toast.error("请拖入视频文件");
+  };
 
   const shownVideo = preview || value;
-  return <div className="admin-video-field">
+  return <div className={`admin-video-field${dragOver ? " drag-over" : ""}`} title="点击选择，或把视频拖到这里" onDragOver={(event) => { event.preventDefault(); setDragOver(true); }} onDragLeave={() => setDragOver(false)} onDrop={onDrop}>
     <div className="admin-video-preview">{shownVideo ? <video src={shownVideo} controls preload="metadata" playsInline aria-label={`${label}预览`} /> : <div className="admin-image-empty"><Video size={24} /><span>尚未选择视频</span></div>}{isUploading && <div className="admin-image-uploading"><LoaderCircle className="spin" />正在上传</div>}</div>
-    <div className="admin-image-controls"><label className="admin-secondary admin-file-button"><Video size={15} />{value ? "更换视频" : "选择视频"}<input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(event) => void chooseVideo(event)} disabled={isUploading} /></label>{value && <button className="admin-quiet-button" type="button" onClick={() => { onChange(""); setPreview(""); }}>移除视频</button>}<small>支持 MP4、MOV、WebM，最大 32 MiB。上传后会公开显示在网站上。</small></div>
+    <div className="admin-image-controls"><label className="admin-secondary admin-file-button"><Video size={15} />{value ? "更换视频" : "选择视频"}<input type="file" accept="video/mp4,video/quicktime,video/webm" onChange={(event) => void chooseVideo(event)} disabled={isUploading} /></label>{value && <button className="admin-quiet-button" type="button" onClick={() => { onChange(""); setPreview(""); }}>移除视频</button>}<small>点「选择视频」或把视频拖到预览框。支持 MP4、MOV、WebM，最大 32 MiB。上传后公开显示在网站上。</small></div>
   </div>;
 }
 
 function RecordForm({ module, initial, onClose, onSave, saving }: { module: ContentKey; initial: ContentItem; onClose: () => void; onSave: (value: ContentItem) => Promise<void>; saving: boolean }) {
   const [draft, setDraft] = useState(initial);
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const [activeUploads, setActiveUploads] = useState(0);
+  const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
+  const requestClose = () => {
+    if (activeUploads > 0) return;
+    if (dirty && !window.confirm("有未保存的修改，确定放弃并关闭吗？")) return;
+    onClose();
+  };
   const updateUploadCount = (uploading: boolean) => setActiveUploads((count) => Math.max(0, count + (uploading ? 1 : -1)));
   const fields = fieldSets[module];
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    for (const field of fields) if (field.required && !(field.type === "richtext" ? htmlToPlainText(draft[field.key] ?? "") : draft[field.key]?.trim())) { toast.error(`请填写${field.label}`); return; }
+    const nextErrors: Record<string, string> = {};
+    for (const field of fields) {
+      const value = field.type === "richtext" ? htmlToPlainText(draft[field.key] ?? "") : (draft[field.key] ?? "").trim();
+      if (field.required && !value) nextErrors[field.key] = `请填写${field.label}`;
+      if (field.type === "date" && value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) nextErrors[field.key] = "日期格式应为年-月-日，如 2026-12-21";
+    }
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) { toast.error("还有必填项没填好，请看红色提示"); return; }
     try { await onSave(draft); } catch { /* The parent mutation presents its own error message. */ }
   };
-  return <div className="admin-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && activeUploads === 0) onClose(); }}>
+  return <div className="admin-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) requestClose(); }}>
     <form className="admin-record-modal" onSubmit={(event) => void submit(event)} role="dialog" aria-modal="true" aria-labelledby="record-editor-title">
-      <header><div><span className="admin-eyebrow">内容管理 / {headings[module]}</span><h2 id="record-editor-title">{initial.__new ? `新增${headings[module]}` : `编辑${headings[module]}`}</h2></div><button className="admin-icon-button" type="button" aria-label="关闭编辑窗口" onClick={onClose} disabled={activeUploads > 0}><X size={19} /></button></header>
+      <header><div><span className="admin-eyebrow">内容管理 / {headings[module]}</span><h2 id="record-editor-title">{initial.__new ? `新增${headings[module]}` : `编辑${headings[module]}`}</h2></div><button className="admin-icon-button" type="button" aria-label="关闭编辑窗口" onClick={requestClose} disabled={activeUploads > 0}><X size={19} /></button></header>
       {module === "news" && <div className="admin-slug-note">文章链接由系统自动生成：<b>/news/{draft.slug}</b></div>}
       <div className="admin-record-fields">{fields.map((field) => <div className={`admin-field-wrap ${field.type === "image" || field.type === "video" || field.type === "richtext" ? "wide-field" : ""}`} key={field.key}>
-        {field.type !== "image" && field.type !== "video" && <label htmlFor={`edit-${field.key}`}>{field.label}{field.required && <i>必填</i>}</label>}
-        {field.type === "image" ? <><label>{field.label}</label><ImageField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "video" ? <><label>{field.label}</label><VideoField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "richtext" ? <RichTextEditor value={draft[field.key] ?? ""} placeholder={field.placeholder} onUploadingChange={updateUploadCount} onChange={(html) => setDraft((current) => ({ ...current, [field.key]: html }))} /> : field.type === "select" ? <select id={`edit-${field.key}`} value={draft[field.key] ?? ""} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))}>{(field.options ?? []).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select> : field.type === "textarea" ? <textarea id={`edit-${field.key}`} rows={field.key === "body" ? 10 : 4} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} /> : <input id={`edit-${field.key}`} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} />}
+        {field.type !== "image" && field.type !== "video" && <label htmlFor={`edit-${field.key}`}>{field.label}{field.required && <i className="admin-required-star">* 必填</i>}</label>}
+        {field.type === "image" ? <><label>{field.label}</label><ImageField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "video" ? <><label>{field.label}</label><VideoField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "richtext" ? <RichTextEditor value={draft[field.key] ?? ""} placeholder={field.placeholder} onUploadingChange={updateUploadCount} onChange={(html) => setDraft((current) => ({ ...current, [field.key]: html }))} /> : field.type === "select" ? <select id={`edit-${field.key}`} value={draft[field.key] ?? ""} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))}>{(field.options ?? []).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select> : field.type === "textarea" ? <textarea id={`edit-${field.key}`} rows={field.key === "body" ? 10 : 4} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} /> : <input id={`edit-${field.key}`} type={field.type === "date" ? "date" : "text"} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} />}
+        {field.hint && <small className="admin-field-hint">{field.hint}</small>}
+        {errors[field.key] && <small className="admin-field-error">{errors[field.key]}</small>}
       </div>)}</div>
       {module === "news" && <p className="admin-publish-note">保存后文章会立即显示在官网资讯栏目。正文支持标题、加粗、列表、引用、链接和图片；英文版内容需另行同步翻译。</p>}
-      <footer><button className="admin-secondary" type="button" onClick={onClose} disabled={activeUploads > 0}>取消</button><button className="admin-primary" type="submit" disabled={saving || activeUploads > 0}>{saving ? "正在保存…" : activeUploads > 0 ? "媒体上传中…" : "保存并发布"}</button></footer>
+      <footer><button className="admin-secondary" type="button" onClick={requestClose} disabled={activeUploads > 0}>取消</button><button className="admin-primary" type="submit" disabled={saving || activeUploads > 0}>{saving ? "正在保存…" : activeUploads > 0 ? "媒体上传中…" : "保存并发布"}</button></footer>
     </form>
   </div>;
 }
 
-export function ContentModule({ module, records, onSave, saving }: { module: ContentKey; records: ContentItem[]; onSave: (records: ContentItem[]) => Promise<void>; saving: boolean }) {
+export function ContentModule({ module, records, onSave, saving, language = "zh", featuredCount = 2 }: { module: ContentKey; records: ContentItem[]; onSave: (records: ContentItem[]) => Promise<void>; saving: boolean; language?: "zh" | "en"; featuredCount?: number }) {
   const [search, setSearch] = useState("");
   const [form, setForm] = useState<{ value: ContentItem; index: number | null } | null>(null);
   const filteredRecords = useMemo(() => records.map((item, index) => ({ item, index })).filter(({ item }) => Object.values(item).some((value) => String(value ?? "").toLowerCase().includes(search.toLowerCase()))), [records, search]);
@@ -198,17 +234,34 @@ export function ContentModule({ module, records, onSave, saving }: { module: Con
     await onSave(records.filter((_, current) => current !== index));
   };
 
+  const renumber = (list: ContentItem[]) => module === "services" ? list.map((item, index) => ({ ...item, number: String(index + 1).padStart(2, "0") })) : list;
+  const moveRecord = async (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    if (target < 0 || target >= records.length) return;
+    const next = [...records];
+    [next[index], next[target]] = [next[target], next[index]];
+    await onSave(renumber(next));
+  };
+  const pinRecord = async (index: number) => {
+    if (index === 0) return;
+    const next = [...records];
+    const [item] = next.splice(index, 1);
+    next.unshift(item);
+    await onSave(renumber(next));
+    toast.success(module === "news" ? "已置顶，这篇将作为资讯页大卡片展示" : "已移到最前");
+  };
+
   return <section className="admin-module">
     <div className="admin-module-toolbar"><div><span>当前模块</span><b>{headings[module]} <small>{records.length} 条内容</small></b></div><div className="admin-module-actions"><label className="admin-search"><Search size={16} /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder={`搜索${headings[module]}`} /></label><button type="button" className="admin-primary" onClick={startNew}><Plus size={16} />新增{headings[module]}</button></div></div>
-    <div className="admin-module-note">{beginnerTips[module]}</div>
+    <div className="admin-module-note">{beginnerTips[module]}{module === "news" && " 列表第一篇是资讯页的大卡片，用「置顶」或上移/下移调整顺序。"}{module === "products" && ` 列表前 ${featuredCount} 件显示在首页「核心产品」，用上移/下移调整。`}{language === "en" && " 当前编辑的是英文版内容，保存只更新英文站，不影响中文站。"}</div>
     {filteredRecords.length ? <div className="admin-record-grid">{filteredRecords.map(({ item, index }) => <article className="admin-record-card" key={`${item.slug || item.title || item.name || "record"}-${index}`}>
       {item.image && <div className="admin-record-image"><img src={item.image} alt="内容缩略图" /></div>}
-      <div className="admin-record-info"><div className="admin-record-title-row"><h3>{item[titleKey[module]] || "未命名内容"}</h3>{module === "news" && <span className="admin-record-tag">{item.category || "未分类"}</span>}{module === "credentials" && <span className="admin-record-tag">{CREDENTIAL_CATEGORIES.find((category) => category.slug === credentialCategory(item))?.title}</span>}</div>
+      <div className="admin-record-info"><div className="admin-record-title-row"><h3>{item[titleKey[module]] || "未命名内容"}</h3>{module === "news" && <span className="admin-record-tag">{item.category || "未分类"}</span>}{module === "news" && index === 0 && <span className="admin-record-tag admin-record-tag-hot">大卡片展示</span>}{module === "products" && index < featuredCount && <span className="admin-record-tag admin-record-tag-hot">首页核心产品</span>}{module === "credentials" && <span className="admin-record-tag">{CREDENTIAL_CATEGORIES.find((category) => category.slug === credentialCategory(item))?.title}</span>}</div>
         <p>{module === "news" ? item.excerpt || "尚未填写文章摘要" : item.description || item.text || item.spec || item.type || item.customer || "点击编辑补充内容"}</p>
         {module === "news" && <small className="admin-record-meta">{item.date || "未设置日期"} · /news/{item.slug}</small>}
         {module === "products" && <small className="admin-record-meta">{item.spec || item.tag || "产品信息待补充"}</small>}
         {module === "cases" && <small className="admin-record-meta">{[item.customer, item.location].filter(Boolean).join(" · ")}</small>}
-      </div><div className="admin-record-actions"><button className="admin-secondary" onClick={() => setForm({ value: { ...item, ...(module === "products" && !item.slug ? { slug: productSlug(item, index) } : {}), ...(module === "credentials" ? { category: credentialCategory(item) } : {}) }, index })}><Pencil size={14} />编辑</button><button className="admin-danger-button" onClick={() => void removeRecord(index)}><Trash2 size={14} />删除</button></div>
+      </div><div className="admin-record-actions"><button className="admin-quiet-button" title="上移" disabled={index === 0 || saving} onClick={() => void moveRecord(index, -1)}><ArrowUp size={14} />上移</button><button className="admin-quiet-button" title="下移" disabled={index === records.length - 1 || saving} onClick={() => void moveRecord(index, 1)}><ArrowDown size={14} />下移</button>{(module === "news" || module === "products") && index > 0 && <button className="admin-quiet-button" title="移到最前" disabled={saving} onClick={() => void pinRecord(index)}><Pin size={14} />置顶</button>}<button className="admin-secondary" onClick={() => setForm({ value: { ...item, ...(module === "products" && !item.slug ? { slug: productSlug(item, index) } : {}), ...(module === "credentials" ? { category: credentialCategory(item) } : {}) }, index })}><Pencil size={14} />编辑</button><button className="admin-danger-button" onClick={() => void removeRecord(index)}><Trash2 size={14} />删除</button></div>
     </article>)}</div> : <div className="admin-module-empty"><ImagePlus size={28} /><b>{search ? "没有找到相关内容" : `还没有${headings[module]}`}</b><span>{search ? "换个关键词试试" : `点击“新增${headings[module]}”，按提示填写即可`}</span></div>}
     {form && <RecordForm module={module} initial={form.value} onClose={() => setForm(null)} onSave={saveRecord} saving={saving} />}
   </section>;

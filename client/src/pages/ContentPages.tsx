@@ -65,14 +65,11 @@ function ListingPage({ kind }: { kind: Exclude<Kind, "factory" | "about" | "cont
   const cases = site.cases ?? defaultSiteContent.cases;
   const services = site.services ?? defaultSiteContent.services;
   const news = site.news ?? defaultSiteContent.news;
-  const config = {
-    applications: { eyebrow: "MINING APPLICATIONS", title: "矿山连续输送", intro: "围绕现场工况、输送设备与产品选型，整理矿业客户常用的沟通入口。具体适用条件以现场参数和技术确认结果为准。" },
-    cases: { eyebrow: "PROJECT REFERENCES", title: "客户项目案例", intro: "查看企业已获授权公开的项目案例与应用场景。案例信息仅展示已核验内容。" },
-    services: { eyebrow: "SERVICE & SUPPORT", title: "服务介绍", intro: "了解工况沟通、产品技术支持与项目协同服务。服务范围以双方确认内容为准。" },
-    news: { eyebrow: "INDUSTRY INSIGHTS", title: "行业资讯", intro: "浏览矿山输送、材料与日常维护相关资讯。文章内容请以企业审核发布版本为准。" },
-  }[kind];
+  const pages = site.pages ?? defaultSiteContent.pages;
+  const eyebrows = { applications: "MINING APPLICATIONS", cases: "PROJECT REFERENCES", services: "SERVICE & SUPPORT", news: "INDUSTRY INSIGHTS" } as const;
+  const config = { eyebrow: eyebrows[kind], title: pages[kind].title, intro: pages[kind].intro };
   let cards: ReactNode;
-  if (kind === "applications") cards = <div className="content-card-grid"><ContentCard eyebrow="01 / 产品目录" title="矿用输送带产品" description="根据物料、运距、环境等工况了解产品信息。" href="/products" action="浏览产品" /><ContentCard eyebrow="02 / 服务支持" title="工况与选型沟通" description="准备现场参数，与业务和技术团队沟通选型需求。" href="/services" action="了解服务" /><ContentCard eyebrow="03 / 项目参考" title="应用案例" description="查看可公开的矿山连续输送项目资料。" href="/cases" action="查看案例" /></div>;
+  if (kind === "applications") cards = <div className="content-card-grid">{pages.applications.cards.map((card, index) => <ContentCard key={index} eyebrow={card.eyebrow} title={card.title} description={card.description} href={card.href} action={card.action} />)}</div>;
   if (kind === "cases") cards = <div className="content-card-grid">{cases.map((item) => <ContentCard key={item.title} image={item.image} video={item.video} eyebrow={[item.customer, item.location].filter(Boolean).join(" · ")} title={item.title} description={item.description} />)}</div>;
   if (kind === "services") cards = <div className="content-service-list">{services.map((item) => <article key={item.number}><span>{item.number}</span><div><h2>{item.title}</h2><p>{item.text}</p></div><Truck /></article>)}</div>;
   if (kind === "news") cards = <div className="news-grid">{news.map((item, index) => <NewsCard key={item.slug} item={item} featured={index === 0} />)}</div>;
@@ -83,7 +80,8 @@ export function ProductsPage() {
   const { site, defaultSiteContent, language } = useSite();
   const company = site.company ?? defaultSiteContent.company;
   const products = site.products?.length ? site.products : defaultSiteContent.products;
-  return <PageFrame company={company} eyebrow="PRODUCT CENTER" title="矿用输送带产品" intro="按产品特点浏览矿山连续输送解决方案。技术参数和适用范围请以企业正式资料及工况沟通为准。"><section className="content-page-section"><div className="content-card-grid">{products.map((item, index) => <ContentCard key={`${item.name}-${index}`} image={item.image} video={item.video} eyebrow={item.tag || item.english} title={item.name} description={language === "en" ? `${item.spec} ${item.description}` : `${item.spec}。${item.description}`} href={`/products/${productSlug(item, index)}`} action="查看产品详情" />)}</div></section></PageFrame>;
+  const page = (site.pages ?? defaultSiteContent.pages).products;
+  return <PageFrame company={company} eyebrow="PRODUCT CENTER" title={page.title} intro={page.intro}><section className="content-page-section"><div className="content-card-grid">{products.map((item, index) => <ContentCard key={`${item.name}-${index}`} image={item.image} video={item.video} eyebrow={item.tag || item.english} title={item.name} description={language === "en" ? `${item.spec} ${item.description}` : `${item.spec}。${item.description}`} href={`/products/${productSlug(item, index)}`} action="查看产品详情" />)}</div></section></PageFrame>;
 }
 
 export function ProductDetailPage() {
@@ -116,7 +114,8 @@ export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" |
       </section>
     </PageFrame>;
   }
-  return <PageFrame company={company} eyebrow="CONTACT & INQUIRY" title="联系业务团队" intro="请简要填写工况或采购需求，提交后由业务团队跟进。"><section className="content-contact-layout"><div className="content-contact-details"><h2>业务咨询</h2><p>提交后业务团队将尽快与您联系。</p><span><MapPin />{company.location}</span><span><Phone /><a href={`tel:${company.phone}`}>{company.phone}</a></span><span><Mail /><a href={`mailto:${company.email}`}>{company.email}</a></span></div><div className="contact-form-panel"><InquiryForm /></div></section></PageFrame>;
+  const contactPage = (site.pages ?? defaultSiteContent.pages).contact;
+  return <PageFrame company={company} eyebrow="CONTACT & INQUIRY" title={contactPage.title} intro={contactPage.intro}><section className="content-contact-layout"><div className="content-contact-details"><h2>{contactPage.cardTitle}</h2><p>{contactPage.cardText}</p><span><MapPin />{company.location}</span><span><Phone /><a href={`tel:${company.phone}`}>{company.phone}</a></span><span><Mail /><a href={`mailto:${company.email}`}>{company.email}</a></span></div><div className="contact-form-panel"><InquiryForm /></div></section></PageFrame>;
 }
 
 const credentialCategoryIcons: Record<CredentialCategorySlug, typeof Award> = {
@@ -130,15 +129,16 @@ function useCredentials() {
   return {
     company: site.company ?? defaultSiteContent.company,
     credentials: site.credentials ?? defaultSiteContent.credentials,
+    page: (site.pages ?? defaultSiteContent.pages).credentials,
     language,
   };
 }
 
 /** /credentials 总览：企业资质 / 产品检测报告 / 质量体系认证证书 三个栏目入口 */
 export function CredentialsPage() {
-  const { company, credentials, language } = useCredentials();
+  const { company, credentials, page, language } = useCredentials();
   const groups = groupCredentials(credentials);
-  return <PageFrame company={company} eyebrow="CREDENTIALS & IP" title="资质与专利" intro="查看经核实、获授权公开的企业资质、检测资料和知识产权信息。">
+  return <PageFrame company={company} eyebrow="CREDENTIALS & IP" title={page.title} intro={page.intro}>
     <section className="content-page-section"><div className="credential-category-grid">
       {CREDENTIAL_CATEGORIES.map((category) => {
         const items = groups[category.slug];

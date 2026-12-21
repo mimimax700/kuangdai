@@ -10,6 +10,10 @@ export const company = {
   phone: "联系电话待补充",
   email: "企业邮箱待补充",
   logo: "",
+  logoEn: "/logo-en.svg",
+  footerText: "专业矿山输送产品与服务",
+  seoTitle: "梁山水泊胶带股份有限公司｜矿用阻燃输送带制造商",
+  seoDescription: "梁山水泊胶带股份有限公司——矿用阻燃输送带制造商，产品中心、行业应用、资质专利与行业资讯。",
 };
 
 export type ProductItem = { slug: string; name: string; english: string; spec: string; description: string; image: string; tag: string; video?: string };
@@ -41,8 +45,56 @@ export const cases: CaseItem[] = [
   { title: "大型煤矿连续输送场景", customer: "客户资料待核验", location: "项目地点待补充", description: "请补充经授权可公开的真实案例资料。", image: "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp" },
 ];
 
-export type HomepageMedia = { heroImages: string[]; heroVideo: string; heroImage?: string };
-export const homepage: HomepageMedia = { heroImages: [], heroVideo: "" };
+export type HomepageContent = {
+  heroImages: string[]; heroVideo: string; heroImage?: string;
+  heroTitleLine1: string; heroTitleLine2: string; heroTitleAccent: string;
+  heroDescription: string; heroFootnote: string;
+  trustItems: { title: string; detail: string }[]; trustNote: string;
+  featuredTitle: string; featuredCount: number;
+  shortcutsTitle: string; shortcutsIntro: string;
+  shortcuts: { title: string; detail: string; href: string }[];
+  contactTitle: string; contactText: string;
+};
+export const homepage: HomepageContent = {
+  heroImages: [], heroVideo: "",
+  heroTitleLine1: "让每一次输送", heroTitleLine2: "都经得起", heroTitleAccent: "严苛工况",
+  heroDescription: "为矿山连续输送场景提供可靠产品与专业服务\n从工况理解开始，连接每一段生产力。",
+  heroFootnote: "可靠输送 · 专业制造 · 面向全球矿业",
+  trustItems: [
+    { title: "矿山应用导向", detail: "围绕真实工况展开沟通" },
+    { title: "产品与技术支持", detail: "需求对接 · 选型协同" },
+    { title: "服务沟通入口", detail: "响应采购与项目需求" },
+  ],
+  trustNote: "企业资料与案例\n以核实后内容为准",
+  featuredTitle: "核心产品", featuredCount: 2,
+  shortcutsTitle: "快速了解", shortcutsIntro: "从产品、服务到企业信息，按主题浏览详细页面。",
+  shortcuts: [
+    { title: "服务与支持", detail: "工况沟通 · 技术支持 · 项目协同", href: "/services" },
+    { title: "项目案例", detail: "浏览已核验并获授权的案例资料", href: "/cases" },
+    { title: "行业资讯", detail: "矿山输送与产品技术内容", href: "/news" },
+  ],
+  contactTitle: "有项目需求？\n与我们聊聊。", contactText: "提供现场工况和产品需求，开启专业沟通。",
+};
+export type PageText = { title: string; intro: string };
+export type PagesContent = {
+  products: PageText;
+  applications: PageText & { cards: { eyebrow: string; title: string; description: string; href: string; action: string }[] };
+  cases: PageText; services: PageText; news: PageText; credentials: PageText;
+  contact: PageText & { cardTitle: string; cardText: string };
+};
+export const pages: PagesContent = {
+  products: { title: "矿用输送带产品", intro: "按产品特点浏览矿山连续输送解决方案。技术参数和适用范围请以企业正式资料及工况沟通为准。" },
+  applications: { title: "矿山连续输送", intro: "围绕现场工况、输送设备与产品选型，整理矿业客户常用的沟通入口。具体适用条件以现场参数和技术确认结果为准。", cards: [
+    { eyebrow: "01 / 产品目录", title: "矿用输送带产品", description: "根据物料、运距、环境等工况了解产品信息。", href: "/products", action: "浏览产品" },
+    { eyebrow: "02 / 服务支持", title: "工况与选型沟通", description: "准备现场参数，与业务和技术团队沟通选型需求。", href: "/services", action: "了解服务" },
+    { eyebrow: "03 / 项目参考", title: "应用案例", description: "查看可公开的矿山连续输送项目资料。", href: "/cases", action: "查看案例" },
+  ] },
+  cases: { title: "客户项目案例", intro: "查看企业已获授权公开的项目案例与应用场景。案例信息仅展示已核验内容。" },
+  services: { title: "服务介绍", intro: "了解工况沟通、产品技术支持与项目协同服务。服务范围以双方确认内容为准。" },
+  news: { title: "行业资讯", intro: "浏览矿山输送、材料与日常维护相关资讯。文章内容请以企业审核发布版本为准。" },
+  credentials: { title: "资质与专利", intro: "查看经核实、获授权公开的企业资质、检测资料和知识产权信息。" },
+  contact: { title: "联系业务团队", intro: "请简要填写工况或采购需求，提交后由业务团队跟进。", cardTitle: "业务咨询", cardText: "提交后业务团队将尽快与您联系。" },
+};
 export type FactoryPageContent = { title: string; intro: string; heading: string; description: string; image: string; video: string; galleryImages: string[] };
 export const factory: FactoryPageContent = {
   title: "生产现场与制造",
@@ -55,7 +107,8 @@ export const factory: FactoryPageContent = {
 };
 export type SiteContent = {
   company: typeof company;
-  homepage: HomepageMedia;
+  homepage: HomepageContent;
+  pages: PagesContent;
   factory: FactoryPageContent;
   products: ProductItem[];
   services: typeof services;

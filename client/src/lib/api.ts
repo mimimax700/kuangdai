@@ -128,8 +128,8 @@ export async function adminLogout(token: string): Promise<void> {
   }
 }
 
-export async function adminSaveContent(token: string, content: SiteContent): Promise<void> {
-  await rpc<boolean>("kuangdai_admin_save_content", { p_token: token, p_content: content });
+export async function adminSaveContent(token: string, content: SiteContent, language: "zh" | "en" = "zh"): Promise<void> {
+  await rpc<boolean>("kuangdai_admin_save_content_lang", { p_token: token, p_lang: language, p_content: content });
 }
 
 export async function adminListInquiries(token: string): Promise<Inquiry[]> {

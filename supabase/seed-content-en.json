@@ -7,7 +7,11 @@
     "location": "Hangai Industrial Park, Liangshan County, Shandong, China",
     "phone": "18766865555",
     "email": "xiangwei1222@163.com",
-    "logo": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9bb976d8-ce41-4066-90e1-0122939f9130_06949836.webp"
+    "logo": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9bb976d8-ce41-4066-90e1-0122939f9130_06949836.webp",
+    "logoEn": "/logo-en.svg",
+    "footerText": "Professional mining conveyor products & services",
+    "seoTitle": "Liangshan Shuipo Conveyor Belt Co., Ltd. | Mining Flame-Retardant Conveyor Belt Manufacturer",
+    "seoDescription": "Liangshan Shuipo Conveyor Belt Co., Ltd. — manufacturer of flame-retardant mining conveyor belts. Products, applications, credentials and industry insights."
   },
   "homepage": {
     "heroImage": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
@@ -17,7 +21,50 @@
       "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/fedd524c-07ac-49ab-b439-de831a8f7732_0977c324.webp",
       "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/81ba8ea8-ab46-477b-ba8f-19009f7bc97f_0e6557b5.webp",
       "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/083cdcff-a60d-44a4-ac21-65eecd91ae6a_fc43e209.webp"
-    ]
+    ],
+    "heroTitleLine1": "Every conveyor run",
+    "heroTitleLine2": "built to withstand",
+    "heroTitleAccent": "demanding conditions",
+    "heroDescription": "Reliable products and professional support for continuous mining operations.\nWe start by understanding your operating conditions—and keep production moving.",
+    "heroFootnote": "Reliable conveying · Expert manufacturing · Serving mining worldwide",
+    "trustItems": [
+      {
+        "title": "Built around mining",
+        "detail": "Conversations grounded in real operating conditions"
+      },
+      {
+        "title": "Product & technical support",
+        "detail": "Needs assessment · Selection support"
+      },
+      {
+        "title": "A direct line to our team",
+        "detail": "Support for procurement and project needs"
+      }
+    ],
+    "trustNote": "Company information and cases\nbased on verified information",
+    "featuredTitle": "Featured Products",
+    "featuredCount": 2,
+    "shortcutsTitle": "Quick Links",
+    "shortcutsIntro": "Browse products, services and company information by topic.",
+    "shortcuts": [
+      {
+        "title": "Services & Support",
+        "detail": "Site consultation · Technical support · Project coordination",
+        "href": "/services"
+      },
+      {
+        "title": "Project Cases",
+        "detail": "Verified, authorized case studies",
+        "href": "/cases"
+      },
+      {
+        "title": "Insights",
+        "detail": "Mining conveying and product technology",
+        "href": "/news"
+      }
+    ],
+    "contactTitle": "Have a project in mind?\nTalk to us.",
+    "contactText": "Share your site conditions and product needs to start a professional conversation."
   },
   "factory": {
     "title": "Production & Manufacturing",
@@ -255,14 +302,71 @@
       "customer": "Customer name to be added",
       "location": "Project location to be added",
       "description": "Project conditions, scope of supply and shareable results will be added with customer authorization.",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp"
+      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
+      "video": ""
     },
     {
       "title": "Continuous Conveying at a Large Coal Mine",
       "customer": "Customer details to be verified",
       "location": "Project location to be added",
       "description": "Verified case information approved for publication will be added here.",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp"
+      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp",
+      "video": ""
     }
-  ]
+  ],
+  "pages": {
+    "products": {
+      "title": "Mining Conveyor Belt Products",
+      "intro": "Browse continuous mine conveying solutions by product features. Technical parameters and application ranges are subject to official company documentation and site consultation."
+    },
+    "applications": {
+      "title": "Continuous Mine Conveying",
+      "intro": "Key points of contact for mining customers, organized around site conditions, conveying equipment and belt selection. Suitability is subject to site parameters and technical confirmation.",
+      "cards": [
+        {
+          "eyebrow": "01 / Product Catalog",
+          "title": "Mining Conveyor Belt Products",
+          "description": "Explore products by material, conveying distance, environment and other site conditions.",
+          "href": "/products",
+          "action": "Browse products"
+        },
+        {
+          "eyebrow": "02 / Service Support",
+          "title": "Operating conditions & selection",
+          "description": "Prepare your site parameters and discuss selection with our sales and technical teams.",
+          "href": "/services",
+          "action": "Explore services"
+        },
+        {
+          "eyebrow": "03 / Project References",
+          "title": "Application Cases",
+          "description": "View published continuous mine conveying projects.",
+          "href": "/cases",
+          "action": "View cases"
+        }
+      ]
+    },
+    "cases": {
+      "title": "Project Cases",
+      "intro": "Project cases and application scenarios approved for publication. Only verified information is shown."
+    },
+    "services": {
+      "title": "Services",
+      "intro": "Operating-condition consultation, product technical support and project coordination. Scope is subject to mutual agreement."
+    },
+    "news": {
+      "title": "Insights",
+      "intro": "Insights on mine conveying, materials and routine maintenance. Articles are published as reviewed by the company."
+    },
+    "credentials": {
+      "title": "Credentials & Patents",
+      "intro": "Verified company credentials, test documentation and intellectual property information approved for publication."
+    },
+    "contact": {
+      "title": "Contact our team",
+      "intro": "Briefly describe your site conditions or procurement needs and our team will follow up.",
+      "cardTitle": "Sales inquiries",
+      "cardText": "Our sales team will get back to you shortly after you submit."
+    }
+  }
 }

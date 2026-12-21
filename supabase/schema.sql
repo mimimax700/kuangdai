@@ -137,6 +137,30 @@ begin
   return true;
 end $$;
 
+-- 按语言保存：p_lang='zh' 写 main 行，'en' 写 en 行，互不覆盖（后台中英切换编辑用）
+create or replace function public.kuangdai_admin_save_content_lang(p_token text, p_lang text, p_content jsonb)
+returns boolean language plpgsql security definer set search_path = public, extensions as $$
+declare v_id text;
+begin
+  if public.kuangdai_admin_id_for_token(p_token) is null then
+    raise exception '管理员登录已过期，请重新登录' using errcode = '28000';
+  end if;
+  v_id := case p_lang when 'zh' then 'main' when 'en' then 'en' else null end;
+  if v_id is null then
+    raise exception '语言参数不正确';
+  end if;
+  if p_content is null or jsonb_typeof(p_content) <> 'object' then
+    raise exception '网站内容格式不正确';
+  end if;
+  if octet_length(p_content::text) > 2000000 then
+    raise exception '网站内容过大';
+  end if;
+  insert into public.kuangdai_site_content (id, content, updated_at)
+  values (v_id, p_content, now())
+  on conflict (id) do update set content = excluded.content, updated_at = now();
+  return true;
+end $$;
+
 create or replace function public.kuangdai_admin_list_inquiries(p_token text)
 returns jsonb language plpgsql stable security definer set search_path = public, extensions as $$
 declare v_result jsonb;
@@ -179,12 +203,14 @@ revoke all on function public.kuangdai_admin_login(text, text) from public;
 revoke all on function public.kuangdai_admin_me(text) from public;
 revoke all on function public.kuangdai_admin_logout(text) from public;
 revoke all on function public.kuangdai_admin_save_content(text, jsonb) from public;
+revoke all on function public.kuangdai_admin_save_content_lang(text, text, jsonb) from public;
 revoke all on function public.kuangdai_admin_list_inquiries(text) from public;
 revoke all on function public.kuangdai_admin_change_password(text, text, text) from public;
 grant execute on function public.kuangdai_admin_login(text, text) to anon, authenticated;
 grant execute on function public.kuangdai_admin_me(text) to anon, authenticated;
 grant execute on function public.kuangdai_admin_logout(text) to anon, authenticated;
 grant execute on function public.kuangdai_admin_save_content(text, jsonb) to anon, authenticated;
+grant execute on function public.kuangdai_admin_save_content_lang(text, text, jsonb) to anon, authenticated;
 grant execute on function public.kuangdai_admin_list_inquiries(text) to anon, authenticated;
 grant execute on function public.kuangdai_admin_change_password(text, text, text) to anon, authenticated;
 

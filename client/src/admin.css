@@ -65,3 +65,18 @@
 .admin-field-wrap select{width:100%;border:1px solid #dce1e3;padding:12px 14px;font-size:14px;line-height:1.7;color:#252d31;background:#fff;outline:none;cursor:pointer}
 .admin-field-wrap select:focus{border-color:#e68a27;box-shadow:0 0 0 2px #f28a241c}
 @media(max-width:620px){.admin-field-wrap select{font-size:16px}}
+
+/* 后台全面同步：语言切换、拖拽上传、校验提示、排序标签 */
+.admin-lang-switch{display:flex;align-items:center;gap:6px;margin-left:auto;margin-right:18px;color:#687071;font-size:12px}
+.admin-lang-switch button{border:1px solid #d8d5cc;background:#fff;padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;color:#555c5d}
+.admin-lang-switch button.active{background:#202426;color:#fff;border-color:#202426;font-weight:700}
+.admin-image-field.drag-over,.admin-video-field.drag-over{outline:2px dashed #f28a24;outline-offset:3px;background:#fff7ec}
+.admin-image-field:focus-visible{outline:2px solid #f28a24;outline-offset:3px}
+.admin-field-hint{display:block;margin-top:5px;font-size:11px;color:#8a918f;font-weight:400}
+.admin-field-error{display:block;margin-top:5px;font-size:11px;color:#c0392b;font-weight:700}
+.admin-required-star{color:#c0392b;font-style:normal;font-size:11px}
+.admin-record-tag-hot{background:#f28a24;color:#171a1c}
+.admin-sub-editor{margin-top:18px;border-top:1px solid #e4e1d8;padding-top:16px}
+.admin-sub-item{border:1px solid #e4e1d8;background:#fbfaf6;padding:14px;margin-top:12px}
+.admin-record-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.admin-quiet-button:disabled{opacity:.4;cursor:not-allowed}
