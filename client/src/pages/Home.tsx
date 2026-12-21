@@ -1,0 +1,63 @@
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { toast } from "sonner";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { fetchSiteContent, submitInquiry as submitInquiryRequest } from "@/lib/api";
+import { productSlug } from "@/lib/contentRoutes";
+import { defaultSiteContent, type SiteContent } from "@/data/siteContent";
+import { TranslateTree, translateText, useLanguage } from "@/i18n";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+
+type HeroSlide = { type: "image"; src: string } | { type: "video"; src: string; poster?: string };
+
+export function InquiryForm() {
+  const { language } = useLanguage();
+  const submitInquiry = useMutation({ mutationFn: submitInquiryRequest, onSuccess: () => { toast.success(translateText("留言已提交，我们会尽快与您联系。", language)); }, onError: (error) => toast.error(translateText(error.message || "提交未成功，请稍后重试。", language)) });
+  const [form, setForm] = useState({ name: "", companyName: "", email: "", phone: "", message: "" });
+  const set = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
+  return <TranslateTree><form className="inquiry-form" onSubmit={(event) => { event.preventDefault(); submitInquiry.mutate(form); }}>
+    <div className="form-grid"><label>您的姓名<input required maxLength={80} value={form.name} onChange={(e) => set("name", e.target.value)} placeholder="怎么称呼您" /></label><label>公司 / 单位<input maxLength={180} value={form.companyName} onChange={(e) => set("companyName", e.target.value)} placeholder="单位名称" /></label><label>电子邮箱<input required type="email" maxLength={254} value={form.email} onChange={(e) => set("email", e.target.value)} placeholder="name@company.com" /></label><label>联系电话<input maxLength={40} value={form.phone} onChange={(e) => set("phone", e.target.value)} placeholder="便于业务联系" /></label></div>
+    <label>需求简述<textarea required maxLength={3000} rows={4} value={form.message} onChange={(e) => set("message", e.target.value)} placeholder="请简要说明矿山工况、产品需求或希望沟通的事项" /></label>
+    <div className="form-submit"><p>提交的信息仅用于回复本次咨询。请勿在留言中填写敏感或机密信息。</p><button className="button button-orange" type="submit" disabled={submitInquiry.isPending}>{submitInquiry.isPending ? "正在提交…" : "提交咨询"}<ArrowUpRight size={17} /></button></div>
+  </form></TranslateTree>;
+}
+
+export default function Home() {
+  const contentQuery = useQuery({ queryKey: ["siteContent"], queryFn: fetchSiteContent });
+  const site = (contentQuery.data as SiteContent | null | undefined) ?? defaultSiteContent;
+  const company = site.company ?? defaultSiteContent.company;
+  const homepage = site.homepage ?? defaultSiteContent.homepage;
+  const products = site.products?.length ? site.products : defaultSiteContent.products;
+  const featured = products.slice(0, 2);
+  const uploadedImages = Array.isArray(homepage.heroImages) ? homepage.heroImages.filter((url): url is string => typeof url === "string" && url.length > 0) : [];
+  const productImages = products.slice(0, 3).map((product) => product.image).filter((url): url is string => typeof url === "string" && url.length > 0);
+  const defaultImages = defaultSiteContent.products.slice(0, 3).map((product) => product.image).filter(Boolean);
+  const heroImages = uploadedImages.length ? uploadedImages : homepage.heroImage ? [homepage.heroImage] : productImages.length ? productImages : defaultImages;
+  const slides: HeroSlide[] = [
+    ...heroImages.map((src): HeroSlide => ({ type: "image", src })),
+    ...(homepage.heroVideo ? [{ type: "video" as const, src: homepage.heroVideo, poster: heroImages[0] }] : []),
+  ];
+  const [activeSlide, setActiveSlide] = useState(0);
+  const slideCount = slides.length;
+  useEffect(() => setActiveSlide((current) => current % slideCount), [slideCount]);
+  useEffect(() => {
+    if (slideCount < 2 || slides[activeSlide]?.type === "video") return;
+    const interval = window.setInterval(() => setActiveSlide((current) => (current + 1) % slideCount), 5000);
+    return () => window.clearInterval(interval);
+  }, [activeSlide, slideCount]);
+  const shortcuts = [
+    { number: "01", title: "服务与支持", detail: "工况沟通 · 技术支持 · 项目协同", href: "/services" },
+    { number: "02", title: "项目案例", detail: "浏览已核验并获授权的案例资料", href: "/cases" },
+    { number: "03", title: "行业资讯", detail: "矿山输送与产品技术内容", href: "/news" },
+  ];
+  return <TranslateTree><div id="top" className="site-shell"><SiteHeader company={company} />
+    <main>
+      <section className="hero-section"><div className="hero-slides" aria-live="off">{slides.map((slide, index) => slide.type === "image"
+        ? <img key={`hero-image-${index}-${slide.src}`} className={index === activeSlide ? "hero-slide-image active" : "hero-slide-image"} src={slide.src} alt={`${company.name}首页展示照片 ${index + 1}`} loading={index === 0 ? "eager" : "lazy"} aria-hidden={index !== activeSlide} />
+        : <video key={`hero-video-${index}`} className={index === activeSlide ? "hero-slide-video active" : "hero-slide-video"} src={slide.src} poster={slide.poster} controls preload="metadata" playsInline aria-label={`${company.name}首页视频`} aria-hidden={index !== activeSlide} />)}</div><div className="hero-content"><div className="hero-overline"><span className="status-pip" /> MINING CONVEYOR SYSTEMS <span className="hero-line" /></div><h1>让每一次输送<br /><span>都经得起</span><em>严苛工况</em></h1><p className="hero-description">为矿山连续输送场景提供可靠产品与专业服务<br />从工况理解开始，连接每一段生产力。</p><div className="hero-cta"><a className="button button-orange" href="/products">探索核心产品 <ArrowRight size={17} /></a><a className="button button-ghost" href="/about">了解我们 <ArrowUpRight size={16} /></a></div><div className="hero-footnote"><span>可靠输送 · 专业制造 · 面向全球矿业</span><span>MINING CONVEYOR SYSTEMS</span></div></div><div className="hero-side-label">ENGINEERED FOR THE DEMANDS BELOW</div>{slideCount > 1 && <div className="hero-carousel-controls" role="group" aria-label="首页照片轮播控制"><button type="button" aria-label="上一张" onClick={() => setActiveSlide((current) => (current - 1 + slideCount) % slideCount)}><ArrowLeft size={16} /></button><div>{slides.map((slide, index) => <button key={`hero-dot-${slide.type}-${index}`} type="button" className={index === activeSlide ? "hero-dot active" : "hero-dot"} aria-label={`切换到第 ${index + 1} 张${slide.type === "video" ? "视频" : "照片"}`} aria-current={index === activeSlide ? "true" : undefined} onClick={() => setActiveSlide(index)} />)}</div><button type="button" aria-label="下一张" onClick={() => setActiveSlide((current) => (current + 1) % slideCount)}><ArrowRight size={16} /></button></div>}</section>
+      <section className="trust-strip"><div><span className="trust-index">01</span><span><b>矿山应用导向</b><small>围绕真实工况展开沟通</small></span></div><div><span className="trust-index">02</span><span><b>产品与技术支持</b><small>需求对接 · 选型协同</small></span></div><div><span className="trust-index">03</span><span><b>服务沟通入口</b><small>响应采购与项目需求</small></span></div><div className="trust-note">企业资料与案例<br />以核实后内容为准</div></section>
+      <section className="home-product-section"><div className="home-section-title"><div><p className="eyebrow"><span>PRODUCTS</span> FEATURED</p><h2>核心产品</h2></div><a className="text-link" href="/products">查看全部产品 <ArrowUpRight size={16} /></a></div><div className="home-product-grid">{featured.map((product, index) => <a className="home-product-card" href={`/products/${productSlug(product, index)}`} key={product.name}><div className="home-product-image"><img src={product.image} alt={product.name} loading="lazy" /><span>PRODUCT / 0{index + 1}</span></div><div><small>{product.tag}</small><h3>{product.name}</h3><p>{product.spec}</p><ArrowUpRight /></div></a>)}</div></section>
+      <section className="home-shortcuts"><div className="home-section-title"><div><p className="eyebrow"><span>EXPLORE</span> COMPANY</p><h2>快速了解</h2></div><p>从产品、服务到企业信息，按主题浏览详细页面。</p></div><div className="home-shortcut-grid">{shortcuts.map((item) => <a href={item.href} key={item.number}><span>{item.number}</span><div><h3>{item.title}</h3><p>{item.detail}</p></div><ArrowUpRight /></a>)}</div></section>
+      <section className="home-contact-strip"><div><p className="eyebrow"><span>CONTACT</span> BUSINESS</p><h2>有项目需求？<br /><em>与我们聊聊。</em></h2><p>提供现场工况和产品需求，开启专业沟通。</p></div><a className="button button-orange" href="/contact">联系业务团队 <ArrowRight size={17} /></a><div className="home-contact-meta"><span><MapPin />{company.location}</span><span><Phone />{company.phone}</span><span><Mail />{company.email}</span></div></section>
+    </main><SiteFooter company={company} /></div></TranslateTree>;
+}

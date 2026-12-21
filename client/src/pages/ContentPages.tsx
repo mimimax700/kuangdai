@@ -1,0 +1,95 @@
+import type { ReactNode } from "react";
+import { ArrowLeft, ArrowUpRight, Building2, Factory, Mail, MapPin, Phone, Truck } from "lucide-react";
+import { useRoute } from "wouter";
+import { defaultSiteContent, type SiteContent } from "@/data/siteContent";
+import { productSlug } from "@/lib/contentRoutes";
+import NotFound from "@/pages/NotFound";
+import { TranslateTree } from "@/i18n";
+import { useQuery } from "@tanstack/react-query";
+import { fetchSiteContent } from "@/lib/api";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { InquiryForm } from "@/pages/Home";
+
+type Kind = "applications" | "cases" | "factory" | "services" | "news" | "credentials" | "about" | "contact";
+
+function useSite() {
+  const query = useQuery({ queryKey: ["siteContent"], queryFn: fetchSiteContent });
+  return {
+    site: (query.data as SiteContent | null | undefined) ?? defaultSiteContent,
+    isLoading: query.isLoading,
+  };
+}
+
+function PageFrame({ company, eyebrow, title, intro, children }: { company: SiteContent["company"]; eyebrow: string; title: string; intro: string; children: ReactNode }) {
+  return <TranslateTree><div className="site-shell content-page-shell"><SiteHeader company={company} /><main className="content-page"><header className="content-page-heading"><a className="content-page-back" href="/"><ArrowLeft size={15} /> 返回首页</a><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{intro}</p></header>{children}</main><SiteFooter company={company} /></div></TranslateTree>;
+}
+
+function ContentCard({ image, video, eyebrow, title, description, href, action }: { image?: string; video?: string; eyebrow?: string; title: string; description: string; href?: string; action?: string }) {
+  const media = video ? <div className="content-card-video"><video src={video} controls preload={href ? "none" : "metadata"} playsInline aria-label={`${title}视频`} /></div> : image ? <div className="content-card-image"><img src={image} alt={`${title}图片`} loading="lazy" /></div> : <div className="content-card-placeholder"><Building2 /></div>;
+  const cardAction = action && (href && video ? <a className="content-card-action" href={href}>{action}<ArrowUpRight size={15} /></a> : <span className="content-card-action">{action}<ArrowUpRight size={15} /></span>);
+  const content = <>{media}<div className="content-card-copy">{eyebrow && <small>{eyebrow}</small>}<h2>{title}</h2><p>{description}</p>{cardAction}</div></>;
+  return href && !video ? <a className="content-card" href={href}>{content}</a> : <article className="content-card">{content}</article>;
+}
+
+function ListingPage({ kind }: { kind: Exclude<Kind, "factory" | "about" | "contact"> }) {
+  const { site } = useSite();
+  const company = site.company ?? defaultSiteContent.company;
+  const cases = site.cases ?? defaultSiteContent.cases;
+  const services = site.services ?? defaultSiteContent.services;
+  const news = site.news ?? defaultSiteContent.news;
+  const credentials = site.credentials ?? defaultSiteContent.credentials;
+  const config = {
+    applications: { eyebrow: "MINING APPLICATIONS", title: "矿山连续输送", intro: "围绕现场工况、输送设备与产品选型，整理矿业客户常用的沟通入口。具体适用条件以现场参数和技术确认结果为准。" },
+    cases: { eyebrow: "PROJECT REFERENCES", title: "客户项目案例", intro: "查看企业已获授权公开的项目案例与应用场景。案例信息仅展示已核验内容。" },
+    services: { eyebrow: "SERVICE & SUPPORT", title: "服务介绍", intro: "了解工况沟通、产品技术支持与项目协同服务。服务范围以双方确认内容为准。" },
+    news: { eyebrow: "INDUSTRY INSIGHTS", title: "行业资讯", intro: "浏览矿山输送、材料与日常维护相关资讯。文章内容请以企业审核发布版本为准。" },
+    credentials: { eyebrow: "CREDENTIALS & IP", title: "资质与专利", intro: "查看经核实、获授权公开的企业资质、检测资料和知识产权信息。" },
+  }[kind];
+  let cards: ReactNode;
+  if (kind === "applications") cards = <div className="content-card-grid"><ContentCard eyebrow="01 / 产品目录" title="矿用输送带产品" description="根据物料、运距、环境等工况了解产品信息。" href="/products" action="浏览产品" /><ContentCard eyebrow="02 / 服务支持" title="工况与选型沟通" description="准备现场参数，与业务和技术团队沟通选型需求。" href="/services" action="了解服务" /><ContentCard eyebrow="03 / 项目参考" title="应用案例" description="查看可公开的矿山连续输送项目资料。" href="/cases" action="查看案例" /></div>;
+  if (kind === "cases") cards = <div className="content-card-grid">{cases.map((item) => <ContentCard key={item.title} image={item.image} video={item.video} eyebrow={[item.customer, item.location].filter(Boolean).join(" · ")} title={item.title} description={item.description} />)}</div>;
+  if (kind === "services") cards = <div className="content-service-list">{services.map((item) => <article key={item.number}><span>{item.number}</span><div><h2>{item.title}</h2><p>{item.text}</p></div><Truck /></article>)}</div>;
+  if (kind === "news") cards = <div className="content-card-grid">{news.map((item) => <ContentCard key={item.slug} image={item.image} video={item.video} eyebrow={`${item.category} · ${item.date}`} title={item.title} description={item.excerpt} href={`/news/${item.slug}`} action="阅读文章" />)}</div>;
+  if (kind === "credentials") cards = <div className="content-card-grid">{credentials.map((item) => <ContentCard key={item.title} image={item.image} eyebrow={item.type} title={item.title} description={item.code || "资料信息待补充"} />)}</div>;
+  return <PageFrame company={company} {...config}><section className="content-page-section">{cards}</section></PageFrame>;
+}
+
+export function ProductsPage() {
+  const { site } = useSite();
+  const company = site.company ?? defaultSiteContent.company;
+  const products = site.products?.length ? site.products : defaultSiteContent.products;
+  return <PageFrame company={company} eyebrow="PRODUCT CENTER" title="矿用输送带产品" intro="按产品特点浏览矿山连续输送解决方案。技术参数和适用范围请以企业正式资料及工况沟通为准。"><section className="content-page-section"><div className="content-card-grid">{products.map((item, index) => <ContentCard key={`${item.name}-${index}`} image={item.image} video={item.video} eyebrow={item.tag || item.english} title={item.name} description={`${item.spec}。${item.description}`} href={`/products/${productSlug(item, index)}`} action="查看产品详情" />)}</div></section></PageFrame>;
+}
+
+export function ProductDetailPage() {
+  const [, params] = useRoute("/products/:slug");
+  const { site, isLoading } = useSite();
+  const company = site.company ?? defaultSiteContent.company;
+  const products = site.products?.length ? site.products : defaultSiteContent.products;
+  const product = products.find((item, index) => productSlug(item, index) === params?.slug);
+  if (!product && isLoading) return <PageFrame company={company} eyebrow="PRODUCT DETAIL" title="正在加载…" intro=""><section className="content-page-section" /></PageFrame>;
+  if (!product) return <NotFound />;
+  return <PageFrame company={company} eyebrow={product.tag || "PRODUCT DETAIL"} title={product.name} intro={product.spec}><section className="product-detail-layout">{(product.image || product.video) && <div className="product-detail-media">{product.image && <img src={product.image} alt={`${product.name}产品图片`} />}{product.video && <video src={product.video} controls preload="metadata" playsInline aria-label={`${product.name}产品视频`} />}</div>}<div><p className="product-detail-english">{product.english}</p><p>{product.description}</p><a className="button button-orange" href="/contact">咨询产品详情 <ArrowUpRight size={16} /></a></div></section><a className="content-page-back bottom-back" href="/products"><ArrowLeft size={15} /> 返回产品列表</a></PageFrame>;
+}
+
+export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" | "contact"> }) {
+  const { site } = useSite();
+  const company = site.company ?? defaultSiteContent.company;
+  if (kind === "about") return <PageFrame company={company} eyebrow="ABOUT THE COMPANY" title={company.name} intro={company.tagline}><section className="content-simple-panel"><Building2 /><p>{company.intro}</p><div className="content-contact-details"><span><MapPin />{company.location}</span><span><Phone />{company.phone}</span><span><Mail />{company.email}</span></div></section></PageFrame>;
+  if (kind === "factory") {
+    const factoryPage = site.factory ?? defaultSiteContent.factory;
+    const galleryImages = Array.isArray(factoryPage.galleryImages) ? factoryPage.galleryImages.filter(Boolean) : [];
+    return <PageFrame company={company} eyebrow="FACTORY & PEOPLE" title={factoryPage.title || defaultSiteContent.factory.title} intro={factoryPage.intro || defaultSiteContent.factory.intro}>
+      <section className="factory-page-content">
+        <div className="factory-page-overview">
+          <div className="factory-page-copy"><Factory /><h2>{factoryPage.heading || defaultSiteContent.factory.heading}</h2><p>{factoryPage.description || defaultSiteContent.factory.description}</p><a className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={16} /></a></div>
+          <div className="factory-page-feature-media">{factoryPage.video ? <video src={factoryPage.video} poster={factoryPage.image || undefined} controls preload="metadata" playsInline aria-label="生产现场视频" /> : factoryPage.image ? <img src={factoryPage.image} alt="生产现场与制造" /> : <div className="factory-page-media-placeholder"><Factory /><span>生产现场图片或视频待上传</span></div>}</div>
+        </div>
+        {galleryImages.length > 0 && <div className="factory-page-gallery" aria-label="生产现场照片"><h2>生产现场照片</h2><div>{galleryImages.map((image, index) => <figure key={`${image}-${index}`}><img src={image} alt={`生产现场照片 ${index + 1}`} loading="lazy" /></figure>)}</div></div>}
+      </section>
+    </PageFrame>;
+  }
+  return <PageFrame company={company} eyebrow="CONTACT & INQUIRY" title="联系业务团队" intro="请简要填写工况或采购需求，提交后由业务团队跟进。"><section className="content-contact-layout"><div className="content-contact-details"><span><MapPin />{company.location}</span><span><Phone />{company.phone}</span><span><Mail />{company.email}</span></div><div className="contact-form-panel"><InquiryForm /></div></section></PageFrame>;
+}
+
+export function ListingRoute({ kind }: { kind: Exclude<Kind, "factory" | "about" | "contact"> }) { return <ListingPage kind={kind} />; }

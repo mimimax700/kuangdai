@@ -1,0 +1,160 @@
+import type { SiteContent } from "@/data/siteContent";
+
+// 公开配置：publishable key 本就是给浏览器用的，权限由 RLS / RPC 控制。
+export const SUPABASE_URL = "https://qajucspmxnbitsfvnpzy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_94eigiWWnZ0ss6lYA5vuPQ_o2Dmgsrf";
+const SESSION_KEY = "kuangdai-admin-session";
+
+export type InquiryInput = {
+  name: string;
+  companyName: string;
+  email: string;
+  phone: string;
+  message: string;
+};
+export type Inquiry = InquiryInput & { id: number; createdAt: string };
+export type AdminSession = { token: string; username: string; expiresAt: string };
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await fetch(`${SUPABASE_URL}${path}`, {
+    ...init,
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+      "Content-Type": "application/json",
+      ...(init.headers ?? {}),
+    },
+  });
+  const text = await response.text();
+  let data: unknown = null;
+  if (text) {
+    try { data = JSON.parse(text); } catch { data = text; }
+  }
+  if (!response.ok) {
+    const message =
+      (data as { message?: string } | null)?.message ||
+      (typeof data === "string" ? data : "") ||
+      `请求失败（${response.status}）`;
+    throw new Error(message);
+  }
+  return data as T;
+}
+
+const rpc = <T>(name: string, body: Record<string, unknown>) =>
+  request<T>(`/rest/v1/rpc/${name}`, { method: "POST", body: JSON.stringify(body) });
+
+export async function fetchSiteContent(): Promise<SiteContent | null> {
+  const rows = await request<{ content: SiteContent }[]>(
+    "/rest/v1/kuangdai_site_content?id=eq.main&select=content",
+  );
+  return rows[0]?.content ?? null;
+}
+
+export async function submitInquiry(input: InquiryInput): Promise<void> {
+  await request("/rest/v1/kuangdai_inquiries", {
+    method: "POST",
+    headers: { Prefer: "return=minimal" },
+    body: JSON.stringify({
+      name: input.name.trim(),
+      company_name: input.companyName.trim(),
+      email: input.email.trim(),
+      phone: input.phone.trim(),
+      message: input.message.trim(),
+    }),
+  });
+}
+
+export function loadAdminSession(): AdminSession | null {
+  try {
+    const raw = localStorage.getItem(SESSION_KEY);
+    if (!raw) return null;
+    const session = JSON.parse(raw) as AdminSession;
+    if (!session.token || new Date(session.expiresAt).getTime() <= Date.now()) {
+      localStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    return session;
+  } catch {
+    return null;
+  }
+}
+
+function storeAdminSession(session: AdminSession | null) {
+  if (session) localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  else localStorage.removeItem(SESSION_KEY);
+}
+
+export async function adminLogin(username: string, password: string): Promise<AdminSession> {
+  const result = await rpc<{ token: string; username: string; expires_at: string }>(
+    "kuangdai_admin_login",
+    { p_username: username.trim(), p_password: password },
+  );
+  const session = { token: result.token, username: result.username, expiresAt: result.expires_at };
+  storeAdminSession(session);
+  return session;
+}
+
+export async function adminMe(token: string): Promise<{ username: string } | null> {
+  return rpc<{ username: string } | null>("kuangdai_admin_me", { p_token: token });
+}
+
+export async function adminLogout(token: string): Promise<void> {
+  try {
+    await rpc<boolean>("kuangdai_admin_logout", { p_token: token });
+  } finally {
+    storeAdminSession(null);
+  }
+}
+
+export async function adminSaveContent(token: string, content: SiteContent): Promise<void> {
+  await rpc<boolean>("kuangdai_admin_save_content", { p_token: token, p_content: content });
+}
+
+export async function adminListInquiries(token: string): Promise<Inquiry[]> {
+  return rpc<Inquiry[]>("kuangdai_admin_list_inquiries", { p_token: token });
+}
+
+export async function adminChangePassword(
+  token: string,
+  oldPassword: string,
+  newPassword: string,
+): Promise<void> {
+  await rpc<boolean>("kuangdai_admin_change_password", {
+    p_token: token,
+    p_old_password: oldPassword,
+    p_new_password: newPassword,
+  });
+}
+
+const EXTENSIONS: Record<string, string> = {
+  "image/jpeg": "jpg",
+  "image/png": "png",
+  "image/webp": "webp",
+  "video/mp4": "mp4",
+  "video/quicktime": "mov",
+  "video/webm": "webm",
+};
+
+export async function adminUploadMedia(file: File): Promise<string> {
+  const session = loadAdminSession();
+  if (!session) throw new Error("管理员登录已过期，请重新登录");
+  const extension = EXTENSIONS[file.type];
+  if (!extension) throw new Error("不支持的文件类型");
+  const path = `cms/${crypto.randomUUID()}.${extension}`;
+  const response = await fetch(`${SUPABASE_URL}/storage/v1/object/kuangdai-media/${path}`, {
+    method: "POST",
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+      "Content-Type": file.type,
+      "x-kuangdai-admin-token": session.token,
+      "x-upsert": "false",
+    },
+    body: file,
+  });
+  if (!response.ok) {
+    const data = (await response.json().catch(() => null)) as { message?: string } | null;
+    throw new Error(data?.message || `上传失败（${response.status}）`);
+  }
+  return `${SUPABASE_URL}/storage/v1/object/public/kuangdai-media/${path}`;
+}

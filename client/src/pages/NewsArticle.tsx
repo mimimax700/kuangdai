@@ -1,0 +1,45 @@
+import { useRoute } from "wouter";
+import { ArrowUpRight } from "lucide-react";
+import { defaultSiteContent, type SiteContent } from "@/data/siteContent";
+import { useQuery } from "@tanstack/react-query";
+import { fetchSiteContent } from "@/lib/api";
+import NotFound from "@/pages/NotFound";
+import { TranslateTree } from "@/i18n";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
+
+const fallbackImage = "https://kuangdai-fgvmlzep.manus.space/manus-storage/public/async-images/YIoin58yfWo9p4OtydPgdu/image-1.webp";
+const legacyParagraphs = [
+  "本文为企业网站的行业资讯示例结构，正式发布前应由企业技术人员根据实际规范、产品资料和专业意见审阅。",
+  "在沟通输送方案时，可准备输送距离、带宽、带速、物料特性、倾角、环境条件及设备运行要求等信息。具体参数边界应以现场数据、适用标准和供需双方确认内容为准。",
+  "矿山工况与项目条件各有差异，建议结合实际设备系统、检修计划和安全管理要求开展技术讨论，避免仅依据通用示例判断产品适用性。",
+];
+
+export default function NewsArticle() {
+  const [, params] = useRoute("/news/:slug");
+  const contentQuery = useQuery({ queryKey: ["siteContent"], queryFn: fetchSiteContent });
+  const site = (contentQuery.data as SiteContent | null | undefined) ?? defaultSiteContent;
+  const activeCompany = site.company ?? defaultSiteContent.company;
+  const article = (site.news ?? defaultSiteContent.news).find((item) => item.slug === params?.slug);
+  if (!article && contentQuery.isLoading) return <TranslateTree><div className="article-shell"><SiteHeader company={activeCompany} /><main className="article-main"><p className="article-lead">正在加载…</p></main><SiteFooter company={activeCompany} /></div></TranslateTree>;
+  if (!article) return <NotFound />;
+  const body = "body" in article && typeof article.body === "string" ? article.body.trim() : "";
+  const paragraphs = body ? body.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean) : legacyParagraphs;
+  const image = "image" in article && typeof article.image === "string" && article.image ? article.image : fallbackImage;
+
+  return <TranslateTree><div className="article-shell">
+    <SiteHeader company={activeCompany} />
+    <main className="article-main">
+      <div className="article-kicker"><span className="eyebrow">INDUSTRY INSIGHTS</span><span className="article-meta">{article.category} <span aria-hidden="true">/</span> {article.date}</span></div>
+      <h1>{article.title}</h1>
+      <p className="article-lead">{article.excerpt}</p>
+      <div className="article-image"><img src={image} alt={`${article.title}封面图`} /></div>
+      {"video" in article && typeof article.video === "string" && article.video && <div className="article-video"><video src={article.video} controls preload="metadata" playsInline aria-label={`${article.title}视频`} /></div>}
+      <div className="article-body">
+        {paragraphs.map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>)}
+        {!body && <div className="article-notice">正文内容待补充 · 请联系业务团队了解更多信息</div>}
+        <a className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={17} /></a>
+      </div>
+    </main>
+    <SiteFooter company={activeCompany} />
+  </div></TranslateTree>;
+}
