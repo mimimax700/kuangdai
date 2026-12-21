@@ -22,6 +22,11 @@ describe("RichTextEditor", () => {
     for (const option of ["小", "标准", "大", "特大", "紧凑", "宽松", "无"]) {
       expect(html).toContain(`>${option}</option>`);
     }
+    // 下拉带可见标签且为紧凑内联结构（不被通用表单样式拉满整行）
+    expect(html).toContain('class="rte-select-wrap"');
+    expect(html).toContain("<span>字号</span>");
+    expect(html).toContain("<span>行距</span>");
+    expect(html).toContain("<span>段距</span>");
     expect(html).toContain('contentEditable="true"');
     expect(html).toContain("字");
   });

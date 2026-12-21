@@ -290,7 +290,7 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
     options: readonly { label: string; value: string }[],
     onPick: (value: string) => void,
   ) => (
-    <select
+    <label className="rte-select-wrap"><span>{label}</span><select
       className="rte-select"
       title={label}
       aria-label={label}
@@ -298,11 +298,11 @@ export function RichTextEditor({ value, onChange, placeholder, onUploadingChange
       onMouseDown={refreshActive}
       onChange={(event) => onPick(event.target.value)}
     >
-      <option value="">{label}</option>
+      <option value="">默认</option>
       {options.map((option) => (
         <option key={option.value} value={option.value}>{option.label}</option>
       ))}
-    </select>
+    </select></label>
   );
 
   return <div className="rte">

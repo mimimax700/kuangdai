@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useRoute } from "wouter";
 import { ArrowUpRight } from "lucide-react";
 import { useSiteContent } from "@/lib/useSiteContent";
@@ -5,6 +6,7 @@ import NotFound from "@/pages/NotFound";
 import { TranslateTree } from "@/i18n";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { isHtmlBody, sanitizeHtml } from "@/lib/richText";
+import { applySeo, resolveArticleSeo } from "@/lib/seo";
 
 const fallbackImage = "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp";
 const legacyParagraphs = [
@@ -18,6 +20,14 @@ export default function NewsArticle() {
   const { site, fallback: defaultSiteContent, language, isLoading } = useSiteContent();
   const activeCompany = site.company ?? defaultSiteContent.company;
   const article = (site.news ?? defaultSiteContent.news).find((item) => item.slug === params?.slug);
+  const siteSeoTitle = site.company?.seoTitle ?? defaultSiteContent.company.seoTitle;
+  const siteSeoDescription = site.company?.seoDescription ?? defaultSiteContent.company.seoDescription;
+  useEffect(() => {
+    if (!article) return;
+    // 微任务执行，确保覆盖语言切换时写入的站点默认标题/描述
+    queueMicrotask(() => applySeo(resolveArticleSeo(article)));
+    return () => applySeo({ title: siteSeoTitle, description: siteSeoDescription, keywords: "" });
+  }, [article, siteSeoTitle, siteSeoDescription]);
   if (!article && isLoading) return <TranslateTree><div className="article-shell"><SiteHeader company={activeCompany} /><main className="article-main"><p className="article-lead">正在加载…</p></main><SiteFooter company={activeCompany} /></div></TranslateTree>;
   if (!article) return <NotFound />;
   const body = "body" in article && typeof article.body === "string" ? article.body.trim() : "";

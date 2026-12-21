@@ -10,7 +10,7 @@ import { CREDENTIAL_CATEGORIES, credentialCategory } from "@/lib/credentials";
 
 export type ContentItem = Record<string, string>;
 export type ContentKey = "products" | "cases" | "news" | "credentials" | "services";
-type Field = { key: string; label: string; type?: "text" | "textarea" | "richtext" | "image" | "video" | "select" | "date"; placeholder?: string; required?: boolean; hint?: string; options?: { value: string; label: string }[] };
+type Field = { key: string; label: string; type?: "text" | "textarea" | "richtext" | "image" | "video" | "select" | "date"; placeholder?: string; required?: boolean; hint?: string; group?: string; groupHint?: string; options?: { value: string; label: string }[] };
 
 const fieldSets: Record<ContentKey, Field[]> = {
   news: [
@@ -21,6 +21,9 @@ const fieldSets: Record<ContentKey, Field[]> = {
     { key: "body", label: "文章正文", type: "richtext", placeholder: "在这里输入正文，可插入标题、列表、链接和图片…", required: true },
     { key: "image", label: "文章封面图", type: "image", placeholder: "选择本地图片上传" },
     { key: "video", label: "文章视频（可选）", type: "video", placeholder: "选择视频上传" },
+    { key: "seoTitle", label: "SEO 标题", placeholder: "留空则使用文章标题", group: "搜索引擎优化（SEO）", groupHint: "下面三项决定这篇文章在百度、Google 等搜索引擎结果里显示的标题和简介，不填也能正常发布，系统会自动用文章标题和摘要。", hint: "建议 30 字以内，包含核心关键词" },
+    { key: "seoDescription", label: "SEO 描述", type: "textarea", placeholder: "留空则使用文章摘要", hint: "建议 80-160 字，概括文章内容并包含关键词" },
+    { key: "seoKeywords", label: "SEO 关键词", placeholder: "例如：矿用输送带，阻燃输送带，钢丝绳芯输送带", hint: "用逗号分隔，建议填 3-6 个与文章相关的词" },
   ],
   products: [
     { key: "name", label: "产品名称", placeholder: "请输入产品名称", required: true },
@@ -191,12 +194,13 @@ function RecordForm({ module, initial, onClose, onSave, saving }: { module: Cont
     <form className="admin-record-modal" onSubmit={(event) => void submit(event)} role="dialog" aria-modal="true" aria-labelledby="record-editor-title">
       <header><div><span className="admin-eyebrow">内容管理 / {headings[module]}</span><h2 id="record-editor-title">{initial.__new ? `新增${headings[module]}` : `编辑${headings[module]}`}</h2></div><button className="admin-icon-button" type="button" aria-label="关闭编辑窗口" onClick={requestClose} disabled={activeUploads > 0}><X size={19} /></button></header>
       {module === "news" && <div className="admin-slug-note">文章链接由系统自动生成：<b>/news/{draft.slug}</b></div>}
-      <div className="admin-record-fields">{fields.map((field) => <div className={`admin-field-wrap ${field.type === "image" || field.type === "video" || field.type === "richtext" ? "wide-field" : ""}`} key={field.key}>
+      <div className="admin-record-fields">{fields.map((field, fieldIndex) => <>{field.group && fields[fieldIndex - 1]?.group !== field.group && <div className="admin-field-group" key={`group-${field.group}`}><b>{field.group}</b>{field.groupHint && <p>{field.groupHint}</p>}</div>}<div className={`admin-field-wrap ${field.type === "image" || field.type === "video" || field.type === "richtext" || field.key.startsWith("seo") ? "wide-field" : ""}`} key={field.key}>
         {field.type !== "image" && field.type !== "video" && <label htmlFor={`edit-${field.key}`}>{field.label}{field.required && <i className="admin-required-star">* 必填</i>}</label>}
         {field.type === "image" ? <><label>{field.label}</label><ImageField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "video" ? <><label>{field.label}</label><VideoField label={field.label} value={draft[field.key] ?? ""} onChange={(value) => setDraft((current) => ({ ...current, [field.key]: value }))} onUploadingChange={updateUploadCount} /></> : field.type === "richtext" ? <RichTextEditor value={draft[field.key] ?? ""} placeholder={field.placeholder} onUploadingChange={updateUploadCount} onChange={(html) => setDraft((current) => ({ ...current, [field.key]: html }))} /> : field.type === "select" ? <select id={`edit-${field.key}`} value={draft[field.key] ?? ""} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))}>{(field.options ?? []).map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select> : field.type === "textarea" ? <textarea id={`edit-${field.key}`} rows={field.key === "body" ? 10 : 4} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} /> : <input id={`edit-${field.key}`} type={field.type === "date" ? "date" : "text"} value={draft[field.key] ?? ""} placeholder={field.placeholder} onChange={(event) => setDraft((current) => ({ ...current, [field.key]: event.target.value }))} />}
         {field.hint && <small className="admin-field-hint">{field.hint}</small>}
+        {field.key === "seoDescription" && <small className="admin-field-hint">当前 {(draft.seoDescription ?? "").trim().length} 字{(draft.seoDescription ?? "").trim() ? "" : "（留空将使用文章摘要）"}</small>}
         {errors[field.key] && <small className="admin-field-error">{errors[field.key]}</small>}
-      </div>)}</div>
+      </div></>)}</div>
       {module === "news" && <p className="admin-publish-note">保存后文章会立即显示在官网资讯栏目。正文支持标题、加粗、列表、引用、链接和图片；英文版内容需另行同步翻译。</p>}
       <footer><button className="admin-secondary" type="button" onClick={requestClose} disabled={activeUploads > 0}>取消</button><button className="admin-primary" type="submit" disabled={saving || activeUploads > 0}>{saving ? "正在保存…" : activeUploads > 0 ? "媒体上传中…" : "保存并发布"}</button></footer>
     </form>
