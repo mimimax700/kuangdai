@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#102C36" />
+    <script>
+      // /en/* 强制英文：在应用代码加载前就把语言偏好写成 en，
+      // 即使浏览器缓存了旧版 JS（只认本地偏好），英文版也不会显示中文。
+      try {
+        if (location.pathname === "/en" || location.pathname.indexOf("/en/") === 0) {
+          localStorage.setItem("site-language", "en");
+          document.documentElement.lang = "en";
+        }
+      } catch (e) { /* ignore */ }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/brand-mark.svg?v=4" />
     <meta name="description" content="水泊胶带深耕矿山输送领域，面向煤矿、矿业客户提供输送带产品、工况选型及配套服务。矿用输送带阻燃耐磨、防静电、抗撕裂灼烧，耐曲挠、耐油耐酸碱，适合长距离、大运量高速输送，服务煤矿井上下及冶金、港口、水泥、化工等行业，支持按需定制。" />
     <link rel="canonical" href="https://kuangdai.duckdns.org/about/" />
@@ -24,7 +34,7 @@
     <meta name="twitter:image" content="https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"梁山水泊胶带股份有限公司","alternateName":"SHUIPO 水泊胶带","url":"https://kuangdai.duckdns.org/","logo":"https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9bb976d8-ce41-4066-90e1-0122939f9130_06949836.webp","description":"矿用阻燃输送带制造商，面向煤矿、矿业客户提供输送带产品、工况选型及配套服务。"},{"@type":"WebSite","name":"梁山水泊胶带股份有限公司","url":"https://kuangdai.duckdns.org/","inLanguage":["zh-CN","en"]}]}</script>
     <title>关于我们｜梁山水泊胶带股份有限公司</title>
-    <script type="module" crossorigin src="/assets/index-u0rV0i54.js"></script>
+    <script type="module" crossorigin src="/assets/index-BXPBT6S4.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-Nvd7ITSR.css">
   </head>
   <body>
