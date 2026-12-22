@@ -15,7 +15,7 @@ function Router() {
   const [location] = useLocation();
   // SPA 内跳转时同步 canonical / og:url，避免始终指向首页。
   useEffect(() => {
-    const url = `https://kuangdai.duckdns.org${location === "/" ? "/" : location}`;
+    const url = `https://kuangdai.duckdns.org${location === "/" ? "/" : `${location}/`}`;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
   }, [location]);

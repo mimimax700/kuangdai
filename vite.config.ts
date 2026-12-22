@@ -67,7 +67,7 @@ function spaFallbackPlugin(): Plugin {
       fs.copyFileSync(index, path.join(outDir, "404.html"));
       const template = fs.readFileSync(index, "utf8");
       for (const meta of routeMetas()) {
-        const url = `${SITE_ORIGIN}${meta.route}`;
+        const url = `${SITE_ORIGIN}${meta.route}/`;
         const title = escapeHtml(meta.title);
         const description = escapeHtml(meta.description.slice(0, 160));
         const html = template
