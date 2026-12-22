@@ -21,7 +21,29 @@ function escapeHtml(text: string): string {
 }
 
 type Lang = "zh" | "en";
-type RouteMeta = { route: string; title: string; description: string; lastmod?: string; priority: string };
+type RouteMeta = { route: string; title: string; description: string; keywords: string; lastmod?: string; priority: string };
+
+// 百度/搜狗/360/神马仍参考 keywords 标签；自然融入核心词，不堆砌。
+const KEYWORDS_ZH = "矿用输送带,阻燃输送带,钢丝绳芯输送带,PVC输送带,PVG输送带,煤矿输送带,输送带厂家,梁山水泊胶带";
+const KEYWORDS_EN = "mining conveyor belt,flame retardant conveyor belt,steel cord conveyor belt,PVC conveyor belt,PVG conveyor belt,coal mine conveyor belt,conveyor belt manufacturer,Shuipo";
+
+// 各站长平台 HTML 标签验证代码（seo-verification.json，留空不输出）。
+const VERIFICATION_META: Record<string, string> = {
+  baidu: "baidu-site-verification",
+  "360": "360-site-verification",
+  sogou: "sogou_site_verification",
+  shenma: "shenma-site-verification",
+  bing: "msvalidate.01",
+};
+function verificationTags(): string {
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "seo-verification.json"), "utf8"));
+    return Object.entries(VERIFICATION_META)
+      .filter(([key]) => typeof cfg[key] === "string" && cfg[key].trim())
+      .map(([key, name]) => `    <meta name="${name}" content="${escapeHtml(cfg[key].trim())}" />`)
+      .join("\n");
+  } catch { return ""; }
+}
 
 function routeMetas(lang: Lang): RouteMeta[] {
   const file = lang === "en" ? "seedContentEn.json" : "seedContent.json";
@@ -30,14 +52,16 @@ function routeMetas(lang: Lang): RouteMeta[] {
   const company = lang === "en" ? COMPANY_EN : COMPANY_ZH;
   const sep = lang === "en" ? " | " : "｜";
   const metas: RouteMeta[] = [];
+  const kw = lang === "en" ? KEYWORDS_EN : KEYWORDS_ZH;
   const page = (route: string, key: string, priority: string) => {
     const p = seed.pages?.[key] ?? {};
-    metas.push({ route, title: `${p.title ?? key}${sep}${company}`, description: p.intro ?? "", priority });
+    metas.push({ route, title: `${p.title ?? key}${sep}${company}`, description: p.intro ?? "", keywords: kw, priority });
   };
   metas.push({
     route: "/",
     title: seed.company?.seoTitle?.trim() || `${company}${sep}${lang === "en" ? "Mining Flame-Retardant Conveyor Belt Manufacturer" : "矿用阻燃输送带制造商"}`,
     description: seed.company?.seoDescription?.trim() || "",
+    keywords: kw,
     priority: "1.0",
   });
   page("/products", "products", "0.9");
@@ -46,6 +70,7 @@ function routeMetas(lang: Lang): RouteMeta[] {
       route: `/products/${product.slug}`,
       title: `${product.name}${sep}${company}`,
       description: product.description ?? product.spec ?? "",
+      keywords: lang === "en" ? `${product.name},mining conveyor belt,flame retardant conveyor belt,Shuipo` : `${product.name},矿用输送带,阻燃输送带,输送带厂家,梁山水泊胶带`,
       priority: "0.8",
     });
   }
@@ -58,6 +83,7 @@ function routeMetas(lang: Lang): RouteMeta[] {
       route: `/news/${article.slug}`,
       title: article.seoTitle?.trim() || `${article.title.trim()}${sep}${company}`,
       description: article.seoDescription?.trim() || article.excerpt || "",
+      keywords: article.seoKeywords?.trim() || (lang === "en" ? "mining conveyor belt,flame retardant conveyor belt,Shuipo" : "矿用输送带,阻燃输送带,梁山水泊胶带"),
       lastmod: /^\d{4}-\d{2}-\d{2}$/.test(article.date ?? "") ? article.date : undefined,
       priority: "0.7",
     });
@@ -65,21 +91,21 @@ function routeMetas(lang: Lang): RouteMeta[] {
   page("/credentials", "credentials", "0.6");
   if (lang === "en") {
     metas.push(
-      { route: "/credentials/company", title: `Company Qualifications | ${company}`, description: "Company qualifications, business licenses and honors of Liangshan Shuipo Conveyor Belt Co., Ltd.", priority: "0.5" },
-      { route: "/credentials/test-reports", title: `Product Test Reports | ${company}`, description: "Performance testing and inspection reports for our mining conveyor belt products.", priority: "0.5" },
-      { route: "/credentials/quality-system", title: `Quality System Certifications | ${company}`, description: "Quality, environmental, occupational health & safety and intellectual property management system certifications.", priority: "0.5" },
+      { route: "/credentials/company", title: `Company Qualifications | ${company}`, description: "Company qualifications, business licenses and honors of Liangshan Shuipo Conveyor Belt Co., Ltd.", keywords: kw, priority: "0.5" },
+      { route: "/credentials/test-reports", title: `Product Test Reports | ${company}`, description: "Performance testing and inspection reports for our mining conveyor belt products.", keywords: kw, priority: "0.5" },
+      { route: "/credentials/quality-system", title: `Quality System Certifications | ${company}`, description: "Quality, environmental, occupational health & safety and intellectual property management system certifications.", keywords: kw, priority: "0.5" },
     );
   } else {
     metas.push(
-      { route: "/credentials/company", title: `企业资质｜${company}`, description: "梁山水泊胶带股份有限公司企业资质与荣誉。", priority: "0.5" },
-      { route: "/credentials/test-reports", title: `产品检测报告｜${company}`, description: "矿用输送带产品检测报告。", priority: "0.5" },
-      { route: "/credentials/quality-system", title: `质量体系认证｜${company}`, description: "质量、环境、职业健康安全与知识产权管理体系认证。", priority: "0.5" },
+      { route: "/credentials/company", title: `企业资质｜${company}`, description: "梁山水泊胶带股份有限公司企业资质与荣誉。", keywords: kw, priority: "0.5" },
+      { route: "/credentials/test-reports", title: `产品检测报告｜${company}`, description: "矿用输送带产品检测报告。", keywords: kw, priority: "0.5" },
+      { route: "/credentials/quality-system", title: `质量体系认证｜${company}`, description: "质量、环境、职业健康安全与知识产权管理体系认证。", keywords: kw, priority: "0.5" },
     );
   }
   metas.push(
-    { route: "/factory", title: `${seed.factory?.title ?? (lang === "en" ? "Production & Manufacturing" : "生产现场与制造")}${sep}${company}`, description: seed.factory?.intro ?? "", priority: "0.6" },
-    { route: "/about", title: `${lang === "en" ? "About Us" : "关于我们"}${sep}${company}`, description: (seed.company?.intro ?? "").split("\n")[0], priority: "0.6" },
-    { route: "/contact", title: `${seed.pages?.contact?.title ?? (lang === "en" ? "Contact Us" : "联系我们")}${sep}${company}`, description: seed.pages?.contact?.intro ?? "", priority: "0.7" },
+    { route: "/factory", title: `${seed.factory?.title ?? (lang === "en" ? "Production & Manufacturing" : "生产现场与制造")}${sep}${company}`, description: seed.factory?.intro ?? "", keywords: kw, priority: "0.6" },
+    { route: "/about", title: `${lang === "en" ? "About Us" : "关于我们"}${sep}${company}`, description: (seed.company?.intro ?? "").split("\n")[0], keywords: kw, priority: "0.6" },
+    { route: "/contact", title: `${seed.pages?.contact?.title ?? (lang === "en" ? "Contact Us" : "联系我们")}${sep}${company}`, description: seed.pages?.contact?.intro ?? "", keywords: kw, priority: "0.7" },
   );
   return metas;
 }
@@ -122,6 +148,7 @@ function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
     .replace(/<html lang="[^"]*">/, `<html lang="${lang === "en" ? "en" : "zh-CN"}">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`)
+    .replace(/(<meta name="keywords" content=")[^"]*(")/, `$1${escapeHtml(meta.keywords)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<link rel="alternate" hreflang="zh-CN" href=")[^"]*(")/, `$1${zhUrl}$2`)
     .replace(/(<link rel="alternate" hreflang="en" href=")[^"]*(")/, `$1${enUrl}$2`)
@@ -133,6 +160,8 @@ function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
+  const verify = verificationTags();
+  if (verify) html = html.replace("</head>", `${verify}\n  </head>`);
   if (lang === "en") {
     html = html
       .replace(/(<meta property="og:site_name" content=")[^"]*(")/, `$1${COMPANY_EN}$2`)
@@ -189,6 +218,9 @@ function spaFallbackPlugin(): Plugin {
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap);
       // 回写源码里的 sitemap，保持仓库与线上一致（下次构建 public 拷贝会被上面覆盖）。
       fs.writeFileSync(path.resolve(import.meta.dirname, "client/public/sitemap.xml"), sitemap);
+      const txt = zh.map((m) => pageUrl("zh", m.route)).join("\n") + "\n";
+      fs.writeFileSync(path.join(outDir, "sitemap.txt"), txt);
+      fs.writeFileSync(path.resolve(import.meta.dirname, "client/public/sitemap.txt"), txt);
     },
   };
 }

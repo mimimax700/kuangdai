@@ -2,4 +2,21 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
+User-agent: Baiduspider
+Allow: /
+Disallow: /admin
+
+User-agent: Sogou web spider
+Allow: /
+Disallow: /admin
+
+User-agent: 360Spider
+Allow: /
+Disallow: /admin
+
+User-agent: YisouSpider
+Allow: /
+Disallow: /admin
+
+Host: kuangdai.duckdns.org
 Sitemap: https://kuangdai.duckdns.org/sitemap.xml
