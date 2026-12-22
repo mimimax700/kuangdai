@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Award, Building2, Factory, FileCheck2, Mail, MapPin, Phone, ShieldCheck, Truck, X } from "lucide-react";
-import { useRoute } from "wouter";
+import { Link, useRoute } from "wouter";
 import { type CredentialItem, type SiteContent } from "@/data/siteContent";
 import { productSlug } from "@/lib/contentRoutes";
 import { CREDENTIAL_CATEGORIES, credentialCategoryBySlug, groupCredentials, type CredentialCategorySlug } from "@/lib/credentials";
@@ -18,15 +18,15 @@ function useSite() {
 }
 
 function PageFrame({ company, eyebrow, title, intro, children, backHref = "/", backLabel = "返回首页" }: { company: SiteContent["company"]; eyebrow: string; title: string; intro: string; children: ReactNode; backHref?: string; backLabel?: string }) {
-  return <TranslateTree><div className="site-shell content-page-shell"><SiteHeader company={company} /><main className="content-page"><header className="content-page-heading"><a className="content-page-back" href={backHref}><ArrowLeft size={15} /> {backLabel}</a><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{intro}</p></header>{children}</main><SiteFooter company={company} /></div></TranslateTree>;
+  return <TranslateTree><div className="site-shell content-page-shell"><SiteHeader company={company} /><main className="content-page"><header className="content-page-heading"><Link className="content-page-back" href={backHref}><ArrowLeft size={15} /> {backLabel}</Link><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{intro}</p></header>{children}</main><SiteFooter company={company} /></div></TranslateTree>;
 }
 
 function ContentCard({ image, video, eyebrow, title, description, href, action }: { image?: string; video?: string; eyebrow?: string; title: string; description: string; href?: string; action?: string }) {
   const { language } = useLanguage();
   const media = video ? <div className="content-card-video"><video src={video} controls preload={href ? "none" : "metadata"} playsInline aria-label={language === "en" ? `${title} video` : `${title}视频`} /></div> : image ? <div className="content-card-image"><img src={image} alt={language === "en" ? `${title} image` : `${title}图片`} loading="lazy" /></div> : <div className="content-card-placeholder"><Building2 /></div>;
-  const cardAction = action && (href && video ? <a className="content-card-action" href={href}>{action}<ArrowUpRight size={15} /></a> : <span className="content-card-action">{action}<ArrowUpRight size={15} /></span>);
+  const cardAction = action && (href && video ? <Link className="content-card-action" href={href}>{action}<ArrowUpRight size={15} /></Link> : <span className="content-card-action">{action}<ArrowUpRight size={15} /></span>);
   const content = <>{media}<div className="content-card-copy">{eyebrow && <small>{eyebrow}</small>}<h2>{title}</h2><p>{description}</p>{cardAction}</div></>;
-  return <TranslateTree>{href && !video ? <a className="content-card" href={href}>{content}</a> : <article className="content-card">{content}</article>}</TranslateTree>;
+  return <TranslateTree>{href && !video ? <Link className="content-card" href={href}>{content}</Link> : <article className="content-card">{content}</article>}</TranslateTree>;
 }
 
 type NewsItem = SiteContent["news"][number];
@@ -45,7 +45,7 @@ function formatNewsDate(date: string, language: string) {
 function NewsCard({ item, featured = false }: { item: NewsItem; featured?: boolean }) {
   const { language } = useLanguage();
   const date = formatNewsDate(item.date, language);
-  return <TranslateTree><a className={featured ? "news-card news-card-featured" : "news-card"} href={`/news/${item.slug}`}>
+  return <TranslateTree><Link className={featured ? "news-card news-card-featured" : "news-card"} href={`/news/${item.slug}`}>
     <div className="news-card-media">
       {item.image ? <img src={item.image} alt={language === "en" ? `${item.title} image` : `${item.title}图片`} loading="lazy" /> : <span className="news-card-placeholder"><Building2 /></span>}
       {featured && <span className="news-card-badge">最新资讯</span>}
@@ -56,7 +56,7 @@ function NewsCard({ item, featured = false }: { item: NewsItem; featured?: boole
       <p>{item.excerpt}</p>
       <span className="news-card-action">阅读文章<ArrowUpRight size={15} /></span>
     </div>
-  </a></TranslateTree>;
+  </Link></TranslateTree>;
 }
 
 function ListingPage({ kind }: { kind: Exclude<Kind, "factory" | "about" | "contact"> }) {
@@ -92,7 +92,7 @@ export function ProductDetailPage() {
   const product = products.find((item, index) => productSlug(item, index) === params?.slug);
   if (!product && isLoading) return <PageFrame company={company} eyebrow="PRODUCT DETAIL" title="正在加载…" intro=""><section className="content-page-section" /></PageFrame>;
   if (!product) return <NotFound />;
-  return <PageFrame company={company} eyebrow={product.tag || "PRODUCT DETAIL"} title={product.name} intro={product.spec}><section className="product-detail-layout">{(product.image || product.video) && <div className="product-detail-media">{product.image && <img src={product.image} alt={language === "en" ? `${product.name} product image` : `${product.name}产品图片`} />}{product.video && <video src={product.video} controls preload="metadata" playsInline aria-label={language === "en" ? `${product.name} product video` : `${product.name}产品视频`} />}</div>}<div><p className="product-detail-english">{product.english}</p><p>{product.description}</p><a className="button button-orange" href="/contact">咨询产品详情 <ArrowUpRight size={16} /></a></div></section><a className="content-page-back bottom-back" href="/products"><ArrowLeft size={15} /> 返回产品列表</a></PageFrame>;
+  return <PageFrame company={company} eyebrow={product.tag || "PRODUCT DETAIL"} title={product.name} intro={product.spec}><section className="product-detail-layout">{(product.image || product.video) && <div className="product-detail-media">{product.image && <img src={product.image} alt={language === "en" ? `${product.name} product image` : `${product.name}产品图片`} />}{product.video && <video src={product.video} controls preload="metadata" playsInline aria-label={language === "en" ? `${product.name} product video` : `${product.name}产品视频`} />}</div>}<div><p className="product-detail-english">{product.english}</p><p>{product.description}</p><Link className="button button-orange" href="/contact">咨询产品详情 <ArrowUpRight size={16} /></Link></div></section><Link className="content-page-back bottom-back" href="/products"><ArrowLeft size={15} /> 返回产品列表</Link></PageFrame>;
 }
 
 export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" | "contact"> }) {
@@ -107,7 +107,7 @@ export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" |
     return <PageFrame company={company} eyebrow="FACTORY & PEOPLE" title={factoryPage.title || defaultSiteContent.factory.title} intro={factoryPage.intro || defaultSiteContent.factory.intro}>
       <section className="factory-page-content">
         <div className="factory-page-overview">
-          <div className="factory-page-copy"><Factory /><h2>{factoryPage.heading || defaultSiteContent.factory.heading}</h2><p>{factoryPage.description || defaultSiteContent.factory.description}</p><a className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={16} /></a></div>
+          <div className="factory-page-copy"><Factory /><h2>{factoryPage.heading || defaultSiteContent.factory.heading}</h2><p>{factoryPage.description || defaultSiteContent.factory.description}</p><Link className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={16} /></Link></div>
           <div className="factory-page-feature-media">{factoryPage.video ? <video src={factoryPage.video} poster={factoryPage.image || undefined} controls preload="metadata" playsInline aria-label="生产现场视频" /> : factoryPage.image ? <img src={factoryPage.image} alt={language === "en" ? "Production and manufacturing" : "生产现场与制造"} /> : <div className="factory-page-media-placeholder"><Factory /><span>生产现场图片或视频待上传</span></div>}</div>
         </div>
         {galleryImages.length > 0 && <div className="factory-page-gallery" aria-label="生产现场照片"><h2>生产现场照片</h2><div>{galleryImages.map((image, index) => <figure key={`${image}-${index}`}><img src={image} alt={language === "en" ? `Production floor photo ${index + 1}` : `生产现场照片 ${index + 1}`} loading="lazy" /></figure>)}</div></div>}
@@ -145,7 +145,7 @@ export function CredentialsPage() {
         const cover = items.find((item) => item.image)?.image;
         const Icon = credentialCategoryIcons[category.slug];
         const count = language === "en" ? `${items.length} document${items.length === 1 ? "" : "s"}` : `共 ${items.length} 份资料`;
-        return <a className="credential-category-card" href={`/credentials/${category.slug}`} key={category.slug}>
+        return <Link className="credential-category-card" href={`/credentials/${category.slug}`} key={category.slug}>
           <div className="credential-category-media">{cover ? <img src={cover} alt={language === "en" ? `${category.eyebrow.toLowerCase()} cover` : `${category.title}代表图`} loading="lazy" /> : <span className="credential-category-placeholder"><Icon /></span>}</div>
           <div className="credential-category-copy">
             <small>{category.eyebrow}</small>
@@ -153,7 +153,7 @@ export function CredentialsPage() {
             <p>{category.description}</p>
             <span className="credential-category-meta"><span>{count}</span><span className="content-card-action">查看栏目<ArrowUpRight size={15} /></span></span>
           </div>
-        </a>;
+        </Link>;
       })}
     </div></section>
   </PageFrame>;

@@ -1,4 +1,4 @@
-import { cloneElement, createContext, Fragment, isValidElement, useContext, useEffect, useState, type ReactNode } from "react";
+import { cloneElement, createContext, Fragment, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Globe2 } from "lucide-react";
 
 export type Language = "zh" | "en";
@@ -59,12 +59,48 @@ const translations: Record<string, string> = {
 
 const LanguageContext = createContext<{ language: Language; toggle: () => void }>({ language: "zh", toggle: () => undefined });
 
+// 英文版独立 URL：/en/* 强制英文（URL 优先于本地偏好），中文版在根路径。
+// 语言切换跳到对方语言的同一路由；首次访问根路径且无偏好时按浏览器语言决定。
+export function isEnglishPath(pathname: string): boolean {
+  return pathname === "/en" || pathname.startsWith("/en/");
+}
+export function stripLanguagePrefix(pathname: string): string {
+  if (pathname === "/en") return "/";
+  return pathname.startsWith("/en/") ? pathname.slice(3) : pathname;
+}
+export function withLanguagePrefix(pathname: string, language: Language): string {
+  const bare = stripLanguagePrefix(pathname);
+  if (language === "zh") return bare;
+  return bare === "/" ? "/en/" : `/en${bare}`;
+}
+
+function readStoredLanguage(): Language | null {
+  try {
+    const value = window.localStorage.getItem("site-language");
+    return value === "en" || value === "zh" ? value : null;
+  } catch { return null; }
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
+  // 首次渲染时定格：当前路径、已有偏好、是否需要按浏览器语言跳英文版。
+  const boot = useRef<{ autoEnglish: boolean } | null>(null);
+  if (boot.current === null) {
+    const pathname = typeof window === "undefined" ? "/" : window.location.pathname;
+    const stored = readStoredLanguage();
+    boot.current = {
+      autoEnglish: typeof window !== "undefined" && pathname === "/" && stored === null && /^en/i.test(window.navigator.language || ""),
+    };
+  }
   const [language, setLanguage] = useState<Language>(() => {
-    try { return window.localStorage.getItem("site-language") === "en" ? "en" : "zh"; }
-    catch { return "zh"; }
+    if (typeof window !== "undefined" && isEnglishPath(window.location.pathname)) return "en";
+    return readStoredLanguage() ?? "zh";
   });
   useEffect(() => {
+    if (boot.current?.autoEnglish) {
+      try { window.localStorage.setItem("site-language", "en"); } catch { /* ignore */ }
+      window.location.replace("/en/");
+      return;
+    }
     document.documentElement.lang = language === "en" ? "en" : "zh-CN";
     document.title = language === "en" ? "Liangshan Shuipo Conveyor Belt Co., Ltd. | Mining Flame-Retardant Conveyor Belt Manufacturer" : "梁山水泊胶带股份有限公司｜矿用阻燃输送带制造商";
     document.querySelector('meta[name="description"]')?.setAttribute(
@@ -75,7 +111,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     );
     try { window.localStorage.setItem("site-language", language); } catch { /* Storage may be unavailable in private browsing. */ }
   }, [language]);
-  const toggle = () => setLanguage((current) => current === "zh" ? "en" : "zh");
+  const toggle = () => {
+    const next: Language = language === "zh" ? "en" : "zh";
+    // 后台没有 /en/admin，站内原地切换；前台跳到对方语言的同一路由。
+    if (window.location.pathname.startsWith("/admin")) { setLanguage(next); return; }
+    try { window.localStorage.setItem("site-language", next); } catch { /* ignore */ }
+    const target = withLanguagePrefix(window.location.pathname, next);
+    window.location.assign(`${target}${window.location.search}${window.location.hash}`);
+  };
   return <LanguageContext.Provider value={{ language, toggle }}>{children}</LanguageContext.Provider>;
 }
 

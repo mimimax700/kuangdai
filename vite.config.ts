@@ -8,53 +8,159 @@ import { defineConfig, type Plugin } from "vite";
 // 深链接刷新时 Pages 返回 404.html（即应用本体），前端路由再接管。
 // 同时为每条公开路由生成静态入口页（<route>/index.html），使深链接
 // 返回 200 而非 404 状态，搜索引擎才能正常收录；每页带自己的
-// title/description/canonical/OG，数据取自烘焙的内容快照 seedContent.json。
+// title/description/canonical/OG，数据取自烘焙的内容快照。
+// 英文版独立 URL 在 /en/* 下（en/<route>/index.html），中英页面互加
+// hreflang（zh-CN / en / x-default→中文），sitemap 含双语 URL 与
+// xhtml:link alternates，构建时一并生成并回写 client/public/sitemap.xml。
 const SITE_ORIGIN = "https://kuangdai.duckdns.org";
-const COMPANY = "梁山水泊胶带股份有限公司";
+const COMPANY_ZH = "梁山水泊胶带股份有限公司";
+const COMPANY_EN = "Liangshan Shuipo Conveyor Belt Co., Ltd.";
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-type RouteMeta = { route: string; title: string; description: string };
+type Lang = "zh" | "en";
+type RouteMeta = { route: string; title: string; description: string; lastmod?: string; priority: string };
 
-function routeMetas(): RouteMeta[] {
-  const seedPath = path.resolve(import.meta.dirname, "client/src/data/seedContent.json");
+function routeMetas(lang: Lang): RouteMeta[] {
+  const file = lang === "en" ? "seedContentEn.json" : "seedContent.json";
+  const seedPath = path.resolve(import.meta.dirname, "client/src/data", file);
   const seed = JSON.parse(fs.readFileSync(seedPath, "utf8"));
+  const company = lang === "en" ? COMPANY_EN : COMPANY_ZH;
+  const sep = lang === "en" ? " | " : "｜";
   const metas: RouteMeta[] = [];
-  const page = (route: string, key: string) => {
+  const page = (route: string, key: string, priority: string) => {
     const p = seed.pages?.[key] ?? {};
-    metas.push({ route, title: `${p.title ?? key}｜${COMPANY}`, description: p.intro ?? "" });
+    metas.push({ route, title: `${p.title ?? key}${sep}${company}`, description: p.intro ?? "", priority });
   };
-  page("/products", "products");
+  metas.push({
+    route: "/",
+    title: seed.company?.seoTitle?.trim() || `${company}${sep}${lang === "en" ? "Mining Flame-Retardant Conveyor Belt Manufacturer" : "矿用阻燃输送带制造商"}`,
+    description: seed.company?.seoDescription?.trim() || "",
+    priority: "1.0",
+  });
+  page("/products", "products", "0.9");
   for (const product of seed.products ?? []) {
     metas.push({
       route: `/products/${product.slug}`,
-      title: `${product.name}｜${COMPANY}`,
+      title: `${product.name}${sep}${company}`,
       description: product.description ?? product.spec ?? "",
+      priority: "0.8",
     });
   }
-  page("/applications/mining-conveyor", "applications");
-  page("/cases", "cases");
-  page("/services", "services");
-  page("/news", "news");
+  page("/applications/mining-conveyor", "applications", "0.7");
+  page("/cases", "cases", "0.6");
+  page("/services", "services", "0.7");
+  page("/news", "news", "0.8");
   for (const article of seed.news ?? []) {
     metas.push({
       route: `/news/${article.slug}`,
-      title: article.seoTitle?.trim() || `${article.title}｜${COMPANY}`,
+      title: article.seoTitle?.trim() || `${article.title.trim()}${sep}${company}`,
       description: article.seoDescription?.trim() || article.excerpt || "",
+      lastmod: /^\d{4}-\d{2}-\d{2}$/.test(article.date ?? "") ? article.date : undefined,
+      priority: "0.7",
     });
   }
-  page("/credentials", "credentials");
+  page("/credentials", "credentials", "0.6");
+  if (lang === "en") {
+    metas.push(
+      { route: "/credentials/company", title: `Company Qualifications | ${company}`, description: "Company qualifications, business licenses and honors of Liangshan Shuipo Conveyor Belt Co., Ltd.", priority: "0.5" },
+      { route: "/credentials/test-reports", title: `Product Test Reports | ${company}`, description: "Performance testing and inspection reports for our mining conveyor belt products.", priority: "0.5" },
+      { route: "/credentials/quality-system", title: `Quality System Certifications | ${company}`, description: "Quality, environmental, occupational health & safety and intellectual property management system certifications.", priority: "0.5" },
+    );
+  } else {
+    metas.push(
+      { route: "/credentials/company", title: `企业资质｜${company}`, description: "梁山水泊胶带股份有限公司企业资质与荣誉。", priority: "0.5" },
+      { route: "/credentials/test-reports", title: `产品检测报告｜${company}`, description: "矿用输送带产品检测报告。", priority: "0.5" },
+      { route: "/credentials/quality-system", title: `质量体系认证｜${company}`, description: "质量、环境、职业健康安全与知识产权管理体系认证。", priority: "0.5" },
+    );
+  }
   metas.push(
-    { route: "/credentials/company", title: `企业资质｜${COMPANY}`, description: "梁山水泊胶带股份有限公司企业资质与荣誉。" },
-    { route: "/credentials/test-reports", title: `产品检测报告｜${COMPANY}`, description: "矿用输送带产品检测报告。" },
-    { route: "/credentials/quality-system", title: `质量体系认证｜${COMPANY}`, description: "质量、环境、职业健康安全与知识产权管理体系认证。" },
-    { route: "/factory", title: `${seed.factory?.title ?? "生产现场与制造"}｜${COMPANY}`, description: seed.factory?.intro ?? "" },
-    { route: "/about", title: `关于我们｜${COMPANY}`, description: (seed.company?.intro ?? "").split("\n")[0] },
-    { route: "/contact", title: `联系我们｜${COMPANY}`, description: seed.pages?.contact?.intro ?? "" },
+    { route: "/factory", title: `${seed.factory?.title ?? (lang === "en" ? "Production & Manufacturing" : "生产现场与制造")}${sep}${company}`, description: seed.factory?.intro ?? "", priority: "0.6" },
+    { route: "/about", title: `${lang === "en" ? "About Us" : "关于我们"}${sep}${company}`, description: (seed.company?.intro ?? "").split("\n")[0], priority: "0.6" },
+    { route: "/contact", title: `${seed.pages?.contact?.title ?? (lang === "en" ? "Contact Us" : "联系我们")}${sep}${company}`, description: seed.pages?.contact?.intro ?? "", priority: "0.7" },
   );
   return metas;
+}
+
+function pageUrl(lang: Lang, route: string): string {
+  const bare = route === "/" ? "/" : `${route}/`;
+  return lang === "en" ? `${SITE_ORIGIN}/en${bare}` : `${SITE_ORIGIN}${bare}`;
+}
+
+function truncateDescription(text: string): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= 160) return clean;
+  const cut = clean.slice(0, 160);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).trim();
+}
+
+const EN_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      name: COMPANY_EN,
+      alternateName: "SHUIPO Conveyor Belt",
+      url: `${SITE_ORIGIN}/en/`,
+      logo: "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9bb976d8-ce41-4066-90e1-0122939f9130_06949836.webp",
+      description: "Manufacturer of flame-retardant mining conveyor belts, supplying coal mines and mining customers with belt products, selection support and related services.",
+    },
+    { "@type": "WebSite", name: COMPANY_EN, url: `${SITE_ORIGIN}/en/`, inLanguage: ["en", "zh-CN"] },
+  ],
+});
+
+function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
+  const url = pageUrl(lang, meta.route);
+  const zhUrl = pageUrl("zh", meta.route);
+  const enUrl = pageUrl("en", meta.route);
+  const title = escapeHtml(meta.title);
+  const description = escapeHtml(truncateDescription(meta.description));
+  let html = template
+    .replace(/<html lang="[^"]*">/, `<html lang="${lang === "en" ? "en" : "zh-CN"}">`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`)
+    .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
+    .replace(/(<link rel="alternate" hreflang="zh-CN" href=")[^"]*(")/, `$1${zhUrl}$2`)
+    .replace(/(<link rel="alternate" hreflang="en" href=")[^"]*(")/, `$1${enUrl}$2`)
+    .replace(/(<link rel="alternate" hreflang="x-default" href=")[^"]*(")/, `$1${zhUrl}$2`)
+    .replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${lang === "en" ? "en_US" : "zh_CN"}$2`)
+    .replace(/(<meta property="og:locale:alternate" content=")[^"]*(")/, `$1${lang === "en" ? "zh_CN" : "en_US"}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`)
+    .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
+  if (lang === "en") {
+    html = html
+      .replace(/(<meta property="og:site_name" content=")[^"]*(")/, `$1${COMPANY_EN}$2`)
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${EN_JSON_LD}</script>`);
+  }
+  return html;
+}
+
+function buildSitemap(zh: RouteMeta[], en: RouteMeta[]): string {
+  const enByRoute = new Map(en.map((m) => [m.route, m]));
+  const lines = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+  ];
+  for (const meta of zh) {
+    const zhUrl = pageUrl("zh", meta.route);
+    const enUrl = pageUrl("en", meta.route);
+    const alternates =
+      `<xhtml:link rel="alternate" hreflang="zh-CN" href="${zhUrl}"/>` +
+      `<xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>` +
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${zhUrl}"/>`;
+    const lastmod = meta.lastmod ?? enByRoute.get(meta.route)?.lastmod;
+    const tail = `${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<priority>${meta.priority}</priority>`;
+    lines.push(`  <url><loc>${zhUrl}</loc>${alternates}${tail}</url>`);
+    lines.push(`  <url><loc>${enUrl}</loc>${alternates}${tail}</url>`);
+  }
+  lines.push("</urlset>", "");
+  return lines.join("\n");
 }
 
 function spaFallbackPlugin(): Plugin {
@@ -64,25 +170,25 @@ function spaFallbackPlugin(): Plugin {
       const outDir = path.resolve(import.meta.dirname, "dist");
       const index = path.join(outDir, "index.html");
       if (!fs.existsSync(index)) return;
-      fs.copyFileSync(index, path.join(outDir, "404.html"));
       const template = fs.readFileSync(index, "utf8");
-      for (const meta of routeMetas()) {
-        const url = `${SITE_ORIGIN}${meta.route}/`;
-        const title = escapeHtml(meta.title);
-        const description = escapeHtml(meta.description.slice(0, 160));
-        const html = template
-          .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-          .replace(/(<meta name="description" content=")[^"]*(")/, `$1${description}$2`)
-          .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-          .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${title}$2`)
-          .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${description}$2`)
-          .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
-          .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`)
-          .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
-        const dir = path.join(outDir, meta.route);
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(path.join(dir, "index.html"), html);
+      const zh = routeMetas("zh");
+      const en = routeMetas("en");
+      // 首页（中文根路径）也走同一套渲染，保证 hreflang 与子页一致。
+      for (const [lang, metas] of [["zh", zh], ["en", en]] as const) {
+        for (const meta of metas) {
+          const html = renderPage(template, lang, meta);
+          const dir = lang === "en"
+            ? path.join(outDir, "en", meta.route)
+            : path.join(outDir, meta.route);
+          fs.mkdirSync(dir, { recursive: true });
+          fs.writeFileSync(path.join(dir, "index.html"), html);
+        }
       }
+      fs.copyFileSync(index, path.join(outDir, "404.html"));
+      const sitemap = buildSitemap(zh, en);
+      fs.writeFileSync(path.join(outDir, "sitemap.xml"), sitemap);
+      // 回写源码里的 sitemap，保持仓库与线上一致（下次构建 public 拷贝会被上面覆盖）。
+      fs.writeFileSync(path.resolve(import.meta.dirname, "client/public/sitemap.xml"), sitemap);
     },
   };
 }

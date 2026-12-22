@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useRoute } from "wouter";
+import { Link, useRoute } from "wouter";
 import { ArrowUpRight } from "lucide-react";
 import { useSiteContent } from "@/lib/useSiteContent";
 import NotFound from "@/pages/NotFound";
@@ -46,7 +46,7 @@ export default function NewsArticle() {
       <div className="article-body">
         {richHtml ? <div className="article-rich" dangerouslySetInnerHTML={{ __html: richHtml }} /> : paragraphs.map((paragraph, index) => <p key={`${index}-${paragraph.slice(0, 24)}`}>{paragraph}</p>)}
         {!body && <div className="article-notice">正文内容待补充 · 请联系业务团队了解更多信息</div>}
-        <a className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={17} /></a>
+        <Link className="button button-orange" href="/contact">联系业务团队 <ArrowUpRight size={17} /></Link>
       </div>
     </main>
     <SiteFooter company={activeCompany} />
