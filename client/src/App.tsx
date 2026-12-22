@@ -3,7 +3,8 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import NewsArticle from "@/pages/NewsArticle";
 import Admin from "@/pages/Admin";
-import { Route, Switch } from "wouter";
+import { useEffect } from "react";
+import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./i18n";
@@ -11,6 +12,13 @@ import Home from "./pages/Home";
 import { CredentialCategoryPage, CredentialsPage, ListingRoute, ProductDetailPage, ProductsPage, SimplePage } from "./pages/ContentPages";
 
 function Router() {
+  const [location] = useLocation();
+  // SPA 内跳转时同步 canonical / og:url，避免始终指向首页。
+  useEffect(() => {
+    const url = `https://kuangdai.duckdns.org${location === "/" ? "/" : location}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute("content", url);
+  }, [location]);
   return <Switch>
     <Route path="/" component={Home} />
     <Route path="/admin" component={Admin} />
