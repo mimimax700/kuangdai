@@ -111,6 +111,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     );
     try { window.localStorage.setItem("site-language", language); } catch { /* Storage may be unavailable in private browsing. */ }
   }, [language]);
+  // 前进/后退跨语言时，/en/* 始终英文（URL 优先于本地偏好）。
+  useEffect(() => {
+    const syncFromUrl = () => {
+      if (isEnglishPath(window.location.pathname)) setLanguage("en");
+    };
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
   const toggle = () => {
     const next: Language = language === "zh" ? "en" : "zh";
     // 后台没有 /en/admin，站内原地切换；前台跳到对方语言的同一路由。
