@@ -141,6 +141,26 @@ const EN_JSON_LD = JSON.stringify({
   ],
 });
 
+
+function faqJsonLd(lang: Lang, meta: RouteMeta): string {
+  if (!meta.route.startsWith("/products/")) return "";
+  const name = meta.title.split(lang === "en" ? " | " : "｜")[0];
+  const qa = lang === "en" ? [
+    [`What information is needed for a quotation of ${name}?`, "Please send belt width, tensile strength, total length, cover thickness if applicable, splice preference and a short description of the duty: material, incline, moisture and loading conditions. We will reply with a recommendation and pricing."],
+    [`Can ${name} be customized?`, "Yes. Width, strength grade, cover thickness and length can be produced to your conveyor's requirements. Confirm the exact specification with our team before ordering."],
+    [`How do I verify flame-retardant and antistatic performance?`, "Ask us for the current test reports for the exact grade you are buying, and check them against your local mining authority's requirements, as standards differ by country."],
+    [`How can I contact Shuipo for ${name}?`, "Use the contact page on this website or email us with your duty details and required specification, and we will respond with selection advice and a quotation."],
+  ] : [
+    [`${name}询价需要提供哪些信息？`, "请提供带宽、拉伸强度、总长度、覆盖胶厚度（如适用）、接头方式，以及工况说明：物料、倾角、湿度与落料条件。我们会回复选型建议与报价。"],
+    [`${name}可以定制吗？`, "可以。带宽、强度等级、覆盖胶厚度和长度均可按您的输送机要求生产，下单前请与我们确认准确规格。"],
+    [`如何核实阻燃与抗静电性能？`, "请向我们索取所购具体规格的最新检测报告，并对照当地矿山监管要求核对，各国标准有所不同。"],
+    [`如何联系水泊胶带咨询${name}？`, "通过本站联系页面或邮件发送工况与规格需求，我们会回复选型建议与报价。"],
+  ];
+  const ld = { "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
+}
+
 function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
   const url = pageUrl(lang, meta.route);
   const zhUrl = pageUrl("zh", meta.route);
@@ -163,6 +183,8 @@ function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${title}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
+  const faq = faqJsonLd(lang, meta);
+  if (faq) html = html.replace("</head>", `${faq}\n  </head>`);
   const verify = verificationTags();
   if (verify) html = html.replace("</head>", `${verify}\n  </head>`);
   if (lang === "en") {

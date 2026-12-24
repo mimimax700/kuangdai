@@ -45,7 +45,7 @@ describe("article SEO", () => {
 
   it("seed news items carry SEO fields in both languages", () => {
     for (const seed of [seedContent, seedContentEn]) {
-      expect(seed.news).toHaveLength(10);
+      expect(seed.news).toHaveLength(11);
       for (const item of seed.news) {
         expect(item).toHaveProperty("seoTitle");
         expect(item).toHaveProperty("seoDescription");
