@@ -1,5 +1,5 @@
 import { adminSaveContent, fetchSiteContent, SUPABASE_URL } from "@/lib/api";
-import { defaultSiteContentEn, type NewsItem, type SiteContent } from "@/data/siteContent";
+import { defaultSiteContentEn, type NewsItem, type ProductItem, type SiteContent } from "@/data/siteContent";
 
 export type TranslatableArticle = Pick<
   NewsItem,
@@ -140,4 +140,45 @@ export async function syncArticleToEnglish(
   };
   const saveEn = deps.saveEn ?? ((content: SiteContent) => adminSaveContent(token, content, "en"));
   await saveEn(next);
+}
+
+/** 中文产品 → 翻译 → 写入英文版（复用资讯翻译接口的字段映射）。 */
+export async function syncProductToEnglish(
+  token: string,
+  zhProduct: ProductItem,
+  zhIndex: number,
+  deps: {
+    translate?: typeof requestTranslation;
+    fetchEn?: () => Promise<SiteContent | null>;
+    saveEn?: (content: SiteContent) => Promise<void>;
+  } = {},
+): Promise<void> {
+  const translate = deps.translate ?? requestTranslation;
+  const translated = await translate(token, {
+    slug: zhProduct.slug, date: "", image: zhProduct.image, video: zhProduct.video,
+    title: zhProduct.name, category: zhProduct.tag, excerpt: zhProduct.spec,
+    body: zhProduct.description, seoTitle: zhProduct.english || zhProduct.name,
+    seoDescription: "", seoKeywords: "",
+  } as NewsItem);
+  const fetchEn = deps.fetchEn ?? (() => fetchSiteContent("en"));
+  const raw = await fetchEn();
+  const enContent: SiteContent = {
+    ...defaultSiteContentEn, ...(raw ?? {}),
+    company: { ...defaultSiteContentEn.company, ...raw?.company },
+    homepage: { ...defaultSiteContentEn.homepage, ...raw?.homepage },
+    factory: { ...defaultSiteContentEn.factory, ...raw?.factory },
+    pages: { ...defaultSiteContentEn.pages, ...raw?.pages },
+  } as SiteContent;
+  const merged: ProductItem = {
+    slug: zhProduct.slug, name: translated.title, tag: translated.category,
+    spec: translated.excerpt, description: translated.body,
+    english: (translated.seoTitle || translated.title).toUpperCase(),
+    image: zhProduct.image, video: zhProduct.video ?? "",
+  };
+  const enProducts = [...(enContent.products ?? [])];
+  const existing = enProducts.findIndex((item) => item.slug === zhProduct.slug);
+  if (existing >= 0) enProducts[existing] = merged;
+  else enProducts.splice(Math.max(0, Math.min(zhIndex, enProducts.length)), 0, merged);
+  const saveEn = deps.saveEn ?? ((content: SiteContent) => adminSaveContent(token, content, "en"));
+  await saveEn({ ...enContent, products: enProducts });
 }

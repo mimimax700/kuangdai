@@ -84,6 +84,16 @@
   },
   "products": [
     {
+      "tag": "矿山输送",
+      "name": "花纹传输带",
+      "slug": "product-1798096384750",
+      "spec": "水泊胶带花纹输送带，防滑防溜料，适配大倾角爬坡输送，多种花纹可选，支持工矿工况定制。",
+      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/c0d4f25d-f9c0-4083-98da-eae6bef8ea22.webp",
+      "video": "",
+      "english": "",
+      "description": "花纹输送带\n水泊胶带花纹输送带，人字形、条状等多种花纹可选，防滑防溜料，适合大倾角爬坡上料。基带与花纹一体硫化，耐磨牢固，有阻燃系列，可按需定制，广泛用于矿山、砂石、电厂、粮食输送。"
+    },
+    {
       "name": "特种阻燃输送带",
       "english": "Special flame-retardant and anti-static conveyor belt",
       "spec": "特种阻燃输送带在阻燃抗静电基础上，具备防滑、耐撕裂、耐油、耐高温等特殊性能，适配矿山复杂工况。水泊胶带支持按需定制。",

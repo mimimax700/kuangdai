@@ -84,6 +84,16 @@
   },
   "products": [
     {
+      "tag": "Mining",
+      "name": "Chevron Pattern Conveyor Belt",
+      "slug": "product-1798096384750",
+      "spec": "Shuipo chevron pattern conveyor belt: anti-slip, prevents material rollback, suited to steep incline conveying. Multiple patterns available, custom options for mining and industrial conditions.",
+      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/c0d4f25d-f9c0-4083-98da-eae6bef8ea22.webp",
+      "video": "",
+      "english": "CHEVRON PATTERN BELT",
+      "description": "Chevron Pattern Conveyor Belt\nShuipo chevron pattern conveyor belts are available in herringbone, strip and other patterns. The raised pattern grips the load to prevent slipping and rollback, making them ideal for steep incline conveying. The pattern is vulcanized integrally with the base belt for wear resistance and durability. Flame-retardant series are available, with custom options on request. Widely used in mining, aggregate, power plant and grain conveying."
+    },
+    {
       "name": "Special Flame-Retardant Conveyor Belt",
       "english": "SPECIAL FLAME-RETARDANT & ANTISTATIC",
       "spec": "Built on flame-retardant, antistatic performance with added anti-slip, tear-resistant, oil-resistant and heat-resistant properties for complex mine conditions. Custom options available from Shuipo.",
