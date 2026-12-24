@@ -28,4 +28,26 @@ describe("中国搜索引擎收录预置", () => {
     expect(robots).toContain("Sitemap: https://kuangdai.duckdns.org/sitemap.xml");
     expect(robots).toContain("Disallow: /admin");
   });
+
+  it("sitemap 无双斜杠且 hreflang 中英成对对应", () => {
+    const sitemap = fs.readFileSync(path.join(root, "client/public/sitemap.xml"), "utf8");
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(locs.length).toBeGreaterThan(0);
+    for (const loc of locs) {
+      expect(loc).not.toMatch(/[^:]\/\//); // 协议 :// 之外不许双斜杠
+      expect(loc.endsWith("/")).toBe(true);
+    }
+    // 每条英文 URL 都应有对应的中文 URL，反之亦然
+    const set = new Set(locs);
+    for (const loc of locs) {
+      const pair = loc.includes("/en/")
+        ? loc.replace("/en/", "/")
+        : loc.replace("https://kuangdai.duckdns.org/", "https://kuangdai.duckdns.org/en/");
+      expect(set.has(pair)).toBe(true);
+    }
+    // alternates 与 loc 同源同规范
+    for (const m of sitemap.matchAll(/hreflang="(?:zh-CN|en|x-default)" href="([^"]+)"/g)) {
+      expect(set.has(m[1])).toBe(true);
+    }
+  });
 });

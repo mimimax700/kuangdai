@@ -17,7 +17,10 @@ function Router() {
   // location 不含 /en 前缀（wouter base 已剥离），这里按当前语言拼回。
   useEffect(() => {
     if (location.startsWith("/admin")) return;
-    const bare = location === "/" ? "/" : `${location}/`;
+    // 直达深链接时 location 带尾斜杠（如 /products/steel-cord-belt/），
+    // 先剥掉再统一补一个，避免 canonical 出现双斜杠 //。
+    const clean = location.replace(/\/+$/, "");
+    const bare = clean === "" ? "/" : `${clean}/`;
     const zhUrl = `https://kuangdai.duckdns.org${bare}`;
     const enUrl = `https://kuangdai.duckdns.org/en${bare}`;
     const current = isEnglishPath(window.location.pathname) ? enUrl : zhUrl;

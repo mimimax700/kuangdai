@@ -111,7 +111,10 @@ function routeMetas(lang: Lang): RouteMeta[] {
 }
 
 function pageUrl(lang: Lang, route: string): string {
-  const bare = route === "/" ? "/" : `${route}/`;
+  // 规范化：折叠重复斜杠、剥尾斜杠后统一补一个，保证 canonical /
+  // hreflang / sitemap 三处 URL 完全一致且永不出现双斜杠。
+  const clean = `/${route}`.replace(/\/{2,}/g, "/").replace(/\/+$/, "");
+  const bare = clean === "" ? "/" : `${clean}/`;
   return lang === "en" ? `${SITE_ORIGIN}/en${bare}` : `${SITE_ORIGIN}${bare}`;
 }
 
@@ -171,22 +174,28 @@ function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
 }
 
 function buildSitemap(zh: RouteMeta[], en: RouteMeta[]): string {
+  const zhByRoute = new Map(zh.map((m) => [m.route, m]));
   const enByRoute = new Map(en.map((m) => [m.route, m]));
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
   ];
-  for (const meta of zh) {
-    const zhUrl = pageUrl("zh", meta.route);
-    const enUrl = pageUrl("en", meta.route);
+  // 中英路由取并集：任一语言独有的页面也进 sitemap，
+  // hreflang 只指向真实存在的对应页，避免指向 404。
+  for (const route of new Set([...zhByRoute.keys(), ...enByRoute.keys()])) {
+    const zhMeta = zhByRoute.get(route);
+    const enMeta = enByRoute.get(route);
+    const zhUrl = pageUrl("zh", route);
+    const enUrl = pageUrl("en", route);
     const alternates =
-      `<xhtml:link rel="alternate" hreflang="zh-CN" href="${zhUrl}"/>` +
-      `<xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>` +
-      `<xhtml:link rel="alternate" hreflang="x-default" href="${zhUrl}"/>`;
-    const lastmod = meta.lastmod ?? enByRoute.get(meta.route)?.lastmod;
-    const tail = `${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<priority>${meta.priority}</priority>`;
-    lines.push(`  <url><loc>${zhUrl}</loc>${alternates}${tail}</url>`);
-    lines.push(`  <url><loc>${enUrl}</loc>${alternates}${tail}</url>`);
+      (zhMeta ? `<xhtml:link rel="alternate" hreflang="zh-CN" href="${zhUrl}"/>` : "") +
+      (enMeta ? `<xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>` : "") +
+      `<xhtml:link rel="alternate" hreflang="x-default" href="${zhMeta ? zhUrl : enUrl}"/>`;
+    const lastmod = zhMeta?.lastmod ?? enMeta?.lastmod;
+    const priority = zhMeta?.priority ?? enMeta?.priority ?? "0.5";
+    const tail = `${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}<priority>${priority}</priority>`;
+    if (zhMeta) lines.push(`  <url><loc>${zhUrl}</loc>${alternates}${tail}</url>`);
+    if (enMeta) lines.push(`  <url><loc>${enUrl}</loc>${alternates}${tail}</url>`);
   }
   lines.push("</urlset>", "");
   return lines.join("\n");
