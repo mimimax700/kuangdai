@@ -18,5 +18,5 @@ User-agent: YisouSpider
 Allow: /
 Disallow: /admin
 
-Host: kuangdai.duckdns.org
-Sitemap: https://kuangdai.duckdns.org/sitemap.xml
+Host: shuipobelt.com
+Sitemap: https://shuipobelt.com/sitemap.xml
