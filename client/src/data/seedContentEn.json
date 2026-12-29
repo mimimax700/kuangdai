@@ -1,425 +1,527 @@
 {
-  "company": {
-    "name": "Liangshan Shuipo Conveyor Belt Co., Ltd.",
-    "englishName": "LIANGSHAN SHUIPO CONVEYOR BELT CO., LTD.",
-    "tagline": "Every conveyor run, built to withstand demanding conditions",
-    "intro": "Shuipo has long specialized in mine conveying, supplying conveyor belt products, application-based selection and supporting services to coal mines and mining customers. Our mining conveyor belts are flame-retardant and wear-resistant, antistatic, and resistant to tearing, burning, flex fatigue, oil, acids and alkalis. They are built for long-distance, high-capacity, high-speed conveying in underground and surface coal mines, as well as in metallurgy, ports, cement, chemicals and other industries, with custom solutions available on request.\nThe company is certified to four management systems — quality, environment, occupational health and safety, and intellectual property — and is equipped with comprehensive testing facilities and strong process capability. Shuipo is a National High-Tech Enterprise, a Shandong \"Specialized, Refined, Distinctive and Innovative\" SME and a Jining Gazelle Enterprise, listed on the Qilu Equity Exchange Center (code 100780), with AAA credit rating and Shandong Quality Brand recognition among other honors. We are a long-term, stable supplier to major state-owned groups including Huaneng, Shandong Energy and Jinneng Holding.",
-    "location": "Hangai Industrial Park, Liangshan County, Shandong, China",
-    "phone": "18766865555",
-    "email": "xiangwei1222@163.com",
-    "logo": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9bb976d8-ce41-4066-90e1-0122939f9130_06949836.webp",
-    "logoEn": "/logo-en.svg",
-    "footerText": "Professional mining conveyor products & services",
-    "seoTitle": "Liangshan Shuipo Conveyor Belt Co., Ltd. | Mining Flame-Retardant Conveyor Belt Manufacturer",
-    "seoDescription": "Liangshan Shuipo Conveyor Belt Co., Ltd. — manufacturer of flame-retardant mining conveyor belts. Products, applications, credentials and industry insights."
+ "news": [
+  {
+   "slug": "how-to-choose-mining-conveyor-belt-specifications",
+   "title": "How to Choose Mining Conveyor Belt Specifications: Width, Strength and Length",
+   "category": "Buying Guide",
+   "date": "2026-12-29",
+   "excerpt": "Choose mining belt specifications from the duty first: location decides construction, distance and capacity decide strength, the conveyor decides width, then check length and splicing.",
+   "body": "<p>With mining conveyor belts, wrong specifications hurt more than a hard price negotiation: too little strength and the belt stretches and mistracks, wrong width and material spills, wrong length and the belt cannot be joined on site. The right order is duty first, parameters second.</p>\n<h2>Step 1: Location decides the construction</h2>\n<p>Underground coal mines require flame-retardant, antistatic belts; main haulage commonly uses <a href=\"/en/products/product-1797572349173\">PVG solid woven</a>, <a href=\"/en/products/product-1797574424577\">PVC solid woven</a> or steel cord construction. Surface bulk conveying can use a <a href=\"/en/products/product-1797575085623\">multi-ply fabric core flame-retardant belt</a> to control cost. Steep inclines call for a <a href=\"/en/products/product-1798096384750\">chevron pattern belt</a> against rollback, and hot material needs a heat-resistant type. If the construction is wrong, accurate parameters cannot save it.</p>\n<h2>Step 2: Distance and capacity decide strength</h2>\n<p>The strength grade follows maximum tension, which comes from conveying distance, capacity, belt speed and lift. Longer, heavier and steeper means a higher grade. Quoting width without duty forces the manufacturer to guess, and both price and performance suffer. Provide those four parameters and the grade can be set reliably.</p>\n<h2>Step 3: The conveyor decides width</h2>\n<p>Belt width is set by the existing conveyor: pulleys, idler trough angle and frame. Wider is not automatically better. For replacements, ordering the original width is safest; for new projects, calculate width from capacity and lump size, since large lumps need a wider belt to avoid spillage and jamming.</p>\n<h2>Step 4: Get length and splicing right</h2>\n<p>Distinguish center distance, full loop length and supplied length, and allow extra for splice overlap. Mechanical splices are fast but weaker; vulcanized splices are stronger but need equipment and time. Confirm splice method and supply sections before ordering so site work is not caught out.</p>\n<h2>Quotation checklist</h2>\n<p>Send these together for the fastest accurate price: location (underground or surface), material, distance, capacity, incline or lift, belt width, total length, splice method and special conditions such as moisture, heat or oil. The Shuipo team can check construction and grade against your duty before quoting.</p>",
+   "image": "/images-en/product-flame-retardant.webp",
+   "video": "",
+   "seoTitle": "How to Choose Mining Conveyor Belt Specifications - Shuipo",
+   "seoDescription": "How to choose mining conveyor belt specifications: construction by underground or surface use, strength grade from distance and capacity, width from the conveyor, plus length, splicing and a quotation checklist.",
+   "seoKeywords": "how to choose mining conveyor belt specifications,conveyor belt width,strength grade,mining belt selection"
   },
-  "homepage": {
-    "heroImage": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
-    "heroVideo": "",
-    "heroImages": [
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/fedd524c-07ac-49ab-b439-de831a8f7732_0977c324.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/81ba8ea8-ab46-477b-ba8f-19009f7bc97f_0e6557b5.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/083cdcff-a60d-44a4-ac21-65eecd91ae6a_fc43e209.webp"
-    ],
-    "heroTitleLine1": "Every conveyor run",
-    "heroTitleLine2": "built to withstand",
-    "heroTitleAccent": "demanding conditions",
-    "heroDescription": "Reliable products and professional support for continuous mining operations.\nWe start by understanding your operating conditions—and keep production moving.",
-    "heroFootnote": "Reliable conveying · Expert manufacturing · Serving mining worldwide",
-    "trustItems": [
-      {
-        "title": "Built around mining",
-        "detail": "Conversations grounded in real operating conditions"
-      },
-      {
-        "title": "Product & technical support",
-        "detail": "Needs assessment · Selection support"
-      },
-      {
-        "title": "A direct line to our team",
-        "detail": "Support for procurement and project needs"
-      }
-    ],
-    "trustNote": "Company information and cases\nbased on verified information",
-    "featuredTitle": "Featured Products",
-    "featuredCount": 2,
-    "shortcutsTitle": "Quick Links",
-    "shortcutsIntro": "Browse products, services and company information by topic.",
-    "shortcuts": [
-      {
-        "title": "Services & Support",
-        "detail": "Site consultation · Technical support · Project coordination",
-        "href": "/services"
-      },
-      {
-        "title": "Project Cases",
-        "detail": "Verified, authorized case studies",
-        "href": "/cases"
-      },
-      {
-        "title": "Insights",
-        "detail": "Mining conveying and product technology",
-        "href": "/news"
-      }
-    ],
-    "contactTitle": "Have a project in mind?\nTalk to us.",
-    "contactText": "Share your site conditions and product needs to start a professional conversation."
+  {
+   "slug": "steel-cord-conveyor-belt-selection-guide",
+   "title": "Steel Cord Conveyor Belt Selection Guide: ST Grade, Covers and Splicing",
+   "category": "Buying Guide",
+   "date": "2026-12-29",
+   "excerpt": "Steel cord belts suit long-distance, high-capacity conveying. Selection comes down to three things: ST grade from tension, cover thickness from impact and wear, and planning the vulcanized splice early.",
+   "body": "<p>The <a href=\"/en/products/steel-cord-belt\">steel cord conveyor belt</a> uses high-strength steel cords as its carcass, giving high tensile strength and low elongation for long-distance, high-capacity, heavy-duty conveying: underground main haulage, power plant coal handling, ports and long mine galleries. Selection means deciding three things: strength grade, covers and splicing.</p>\n<h2>Step 1: Choose the ST grade from tension</h2>\n<p>Steel cord belts are graded in the ST series; higher numbers mean higher strength. Bigger is not automatically better. Calculate maximum tension from distance, capacity, belt speed and lift, then apply a safety factor. Too low a grade overloads the cords and shortens life sharply; too high makes the belt stiff, hurts troughability, demands larger pulleys and raises cost across the system. Send distance, capacity, lift and width and the manufacturer can check the grade for you.</p>\n<h2>Step 2: Set cover thickness by impact and wear</h2>\n<p>Covers are specified as top and bottom cover. Heavy loading impact or sharp material calls for a thicker top cover, possibly a tear-resistant compound; the bottom cover mainly runs on pulleys and needs only moderate thickness. Where fire protection matters, such as underground coal mines and thermal power plants, choose the flame-retardant type and ask for test reports for the exact grade.</p>\n<h2>Step 3: Plan the splice early</h2>\n<p>Steel cord belts are usually vulcanized spliced, with splice strength close to the belt itself, but the work needs vulcanizing equipment, space and time. Confirm at ordering whether the belt ships in one length or sections, whether site vulcanizing is possible, and whether splice materials are included, so the belt does not arrive impossible to join. For long galleries, also check coil diameter and lifting conditions.</p>\n<h2>When steel cord is not needed</h2>\n<p>For short distance, low capacity and low tension, a <a href=\"/en/products/flame-retardant\">fabric core flame-retardant belt</a> or solid woven belt costs less and splices more easily. Steel cord earns its place in long-distance, high-tension duty; using it elsewhere only adds maintenance difficulty.</p>\n<h2>Quotation checklist</h2>\n<p>Send these together for accurate pricing: belt width, ST grade (or distance, capacity and lift), total length, top and bottom cover thickness, flame-retardant type or not, and splice method.</p>",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1ef71b5-9125-4696-a2bd-3652bc7a4b7f_a695f0e0.webp",
+   "video": "",
+   "seoTitle": "Steel Cord Conveyor Belt Selection Guide | Choosing the ST Grade - Shuipo",
+   "seoDescription": "Steel cord conveyor belt selection guide: how to choose the ST strength grade from distance, capacity and lift, plus cover thickness, flame-retardant type and vulcanized splicing notes.",
+   "seoKeywords": "steel cord conveyor belt selection guide,ST steel cord belt,long distance conveyor belt"
   },
-  "factory": {
-    "title": "Production & Manufacturing",
-    "intro": "Our production floor follows strict process standards, with full control from carcass lay-up, rubber compounding and calendering through to vulcanization.",
-    "heading": "Inside Our Plant",
-    "description": "Production strictly follows established process standards, with end-to-end control from carcass lay-up, rubber compounding and calendered lamination to vulcanization and forming. Cover thickness, bonding quality and structural stability are precisely controlled, and parameter deviation at every step is kept within tight limits. Standardized production and quality inspection ensure our belts meet their wear-resistance, flame-retardancy and heat-resistance targets, delivering consistent quality for mining, power generation, building materials and other demanding applications.",
-    "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp",
-    "video": "",
-    "galleryImages": [
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/95bdeb5d-9605-47d6-8794-1fd3d32752f0_1a475985.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9f19fb9f-9a59-4224-a1e4-69ea2a1e785b_571db706.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/ee89a945-4e67-4825-98ab-224add782ba4_b572a7c3.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/42739517-2af4-4672-afcd-b2e23d64f521_07599fb5.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/b425291c-ca34-4243-99a3-54b5acd3b859_b878bc41.webp",
-      "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/836884df-44d6-4f6e-a88f-fd791956d1c4_148b849b.webp"
-    ]
+  {
+   "slug": "pvc-vs-pvg-flame-retardant-conveyor-belts",
+   "title": "PVC vs PVG Conveyor Belt: How to Choose for Underground Coal Mines",
+   "category": "Buying Guide",
+   "date": "2026-12-29",
+   "excerpt": "PVC and PVG solid woven belts share the same woven carcass; the difference is the surface. PVC is all-plastic, PVG adds a rubber cover. Moisture, incline and wear decide the choice.",
+   "body": "<p>For underground coal mine conveying, the most common question is PVC solid woven or PVG solid woven. Both use an integrally woven fiber carcass. The difference is the surface: a PVC belt is impregnated with PVC paste and plasticized, so the whole belt body is plastic; a PVG belt adds a rubber cover over the same solid woven carcass. That rubber layer decides where each belt belongs.</p>\n<h2>Structure: all-plastic vs rubber-covered</h2>\n<p>The <a href=\"/en/products/product-1797574424577\">PVC solid woven flame retardant belt</a> is light and flexible, easier to splice and lower in cost, a classic choice for short to medium underground conveying. The <a href=\"/en/products/product-1797572349173\">PVG flame retardant belt</a> has a rubber cover with higher friction and better wear and impact resistance; it is heavier and costs somewhat more.</p>\n<h2>Choose by condition: moisture, incline, wear</h2>\n<p>First, moisture. In wet, water-sprayed roadways a PVC surface can slip, while the PVG rubber cover grips the load. Second, incline. On steeper inclines material rolls back more easily, and PVG anti-slip performance wins; on gentle inclines PVC is enough. Third, wear. Where loading impact is high or material is sharp, the rubber cover protects the carcass and PVG lasts longer; in light-wear duty PVC is the economical choice.</p>\n<h2>Choosing the strength grade</h2>\n<p>Both types come in multiple strength grades and widths. Estimate tension from conveying distance, capacity and lift before choosing the grade; do not order by width alone. Too weak and the belt stretches and mistracks; too strong and you pay more for worse troughability. Send width, strength grade, total length, incline and duty description together for an accurate quotation.</p>\n<h2>Flame retardancy and test reports</h2>\n<p>Whichever type you choose, underground belts must meet flame-retardant and antistatic requirements. Ask the manufacturer for current test reports for the exact grade you are buying and check them against your local mining authority, as standards differ by country.</p>\n<h2>In short</h2>\n<p>Dry, gentle, light-wear underground duty: PVC, lower cost and easy splicing. Wet, steep, heavy-wear duty: PVG, better grip and longer life. If you are unsure, send your duty parameters to the Shuipo team and we will compare both options for your conditions.</p>",
+   "image": "/images-en/product-product-1797572349173.webp",
+   "video": "",
+   "seoTitle": "PVC vs PVG Conveyor Belt | Underground Coal Mine Selection Guide - Shuipo",
+   "seoDescription": "PVC vs PVG solid woven flame retardant conveyor belts compared: structure, wear and grip, suitable conditions and selection advice for underground coal mine roadways and working faces.",
+   "seoKeywords": "PVC vs PVG conveyor belt,PVC solid woven belt,PVG conveyor belt,underground coal mine belt"
   },
-  "products": [
-    {
-      "tag": "Mining",
-      "name": "Chevron Pattern Conveyor Belt",
-      "slug": "product-1798096384750",
-      "spec": "Shuipo chevron pattern conveyor belt: anti-slip, prevents material rollback, suited to steep incline conveying. Multiple patterns available, custom options for mining and industrial conditions.",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/c0d4f25d-f9c0-4083-98da-eae6bef8ea22.webp",
-      "video": "",
-      "english": "CHEVRON PATTERN BELT",
-      "description": "Chevron Pattern Conveyor Belt\nShuipo chevron pattern conveyor belts are available in herringbone, strip and other patterns. The raised pattern grips the load to prevent slipping and rollback, making them ideal for steep incline conveying. The pattern is vulcanized integrally with the base belt for wear resistance and durability. Flame-retardant series are available, with custom options on request. Widely used in mining, aggregate, power plant and grain conveying."
-    },
-    {
-      "name": "Special Flame-Retardant Conveyor Belt",
-      "english": "SPECIAL FLAME-RETARDANT & ANTISTATIC",
-      "spec": "Built on flame-retardant, antistatic performance with added anti-slip, tear-resistant, oil-resistant and heat-resistant properties for complex mine conditions. Custom options available from Shuipo.",
-      "tag": "Mining",
-      "description": "A custom-developed flame-retardant belt for special operating conditions. On top of core flame-retardant and antistatic performance, it adds tear resistance, oil resistance, acid and alkali resistance, heat resistance and anti-slip performance for steep inclines — solving conveying problems that conventional belts struggle with in complex mine environments.",
-      "image": "/images-en/product-product-1797575475858.webp",
-      "video": "",
-      "slug": "product-1797575475858"
-    },
-    {
-      "name": "Layered Fabric Core Flame-Retardant Belt",
-      "english": "LAYERED FABRIC CORE FLAME-RETARDANT",
-      "spec": "Multiple layers of flame-retardant canvas fabric form the load-bearing carcass, bonded with flame-retardant rubber compound — a key category of mining flame-retardant belt.",
-      "tag": "Mining",
-      "description": "Built on a multi-ply flame-retardant canvas carcass, this belt is flame-retardant, antistatic and cost-effective, widely used for surface and non-coal mine bulk conveying. Shuipo provides specification selection and technical support.",
-      "image": "/images-en/product-product-1797575085623.webp",
-      "video": "",
-      "slug": "product-1797575085623"
-    },
-    {
-      "name": "PVC Solid Woven Conveyor Belt",
-      "english": "PVC SOLID WOVEN ALL-PLASTIC",
-      "spec": "A dedicated belt for underground coal mines: an integrally woven fiber carcass impregnated and plasticized with PVC, so the entire belt body is plastic — the classic all-plastic flame-retardant belt.",
-      "tag": "Mining",
-      "description": "Shuipo supplies PVC solid woven flame-retardant belts in multiple strength grades and belt widths. Quality is controlled end to end, from carcass weaving and paste formulation to finished-belt flame-retardancy testing. We help select the right specification for your conditions and provide splicing guidance for safe, stable, low-cost underground conveying.",
-      "image": "/images-en/product-product-1797574424577.webp",
-      "video": "",
-      "slug": "product-1797574424577"
-    },
-    {
-      "name": "PVG Flame-Retardant Conveyor Belt",
-      "english": "PVG SOLID WOVEN FLAME-RETARDANT",
-      "spec": "An integrally woven carcass impregnated with flame-retardant material and finished with a wear-resistant rubber cover — combining flame-retardant, antistatic safety with excellent wear and anti-slip performance for wet underground roadways, working faces and main haulage roads.",
-      "tag": "Mining",
-      "description": "The rubber-faced solid woven structure is flame-retardant and antistatic, wear-resistant and anti-slip, suited to wet, water-sprayed underground conditions and steeper inclines. Shuipo supplies compliant PVG belts with selection and splicing support for safe, stable mine conveying.",
-      "image": "/images-en/product-product-1797572349173.webp",
-      "video": "",
-      "slug": "product-1797572349173"
-    },
-    {
-      "name": "Flame-Retardant Wear-Resistant Belt",
-      "english": "FLAME-RETARDANT & WEAR-RESISTANT",
-      "spec": "For high-load, continuous conveying",
-      "description": "A multi-ply high-strength fabric carcass with a flame-retardant, wear-resistant rubber cover gives excellent tear and impact resistance. Flame retardancy meets standard, wear performance is outstanding and operation is smooth and stable. Suitable for coal, sand and aggregate conveying in mining, power, building materials and chemical plants — safe, durable, and proven to extend replacement intervals while keeping production running reliably.",
-      "image": "/images-en/product-flame-retardant.webp",
-      "tag": "Mining",
-      "slug": "flame-retardant"
-    },
-    {
-      "name": "Steel Cord Conveyor Belt",
-      "english": "STEEL CORD BELT",
-      "spec": "Long-distance · High-strength · Stable operation",
-      "description": "The flame-retardant steel cord belt uses high-strength steel cords as its load-bearing carcass with a dedicated flame-retardant rubber formulation; both cover and bonding layers meet flame-retardancy safety requirements. High tensile strength, low elongation and strong impact and tear resistance support long conveying distances and large capacities with stable, reliable operation. Ideal for heavy-duty underground coal mine and thermal power plant service where fire protection matters, it effectively suppresses flame spread, keeps conveying safe and durable, and reduces downtime for maintenance.",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1ef71b5-9125-4696-a2bd-3652bc7a4b7f_a695f0e0.webp",
-      "tag": "Long-Distance",
-      "slug": "steel-cord-belt"
-    },
-    {
-      "name": "Heat- & Weather-Resistant Belt",
-      "english": "HEAT & WEATHER RESISTANT",
-      "spec": "For varied materials and environmental conditions",
-      "description": "Made with a special heat-resistant rubber formulation and a high-strength fabric carcass, this belt offers outstanding high-temperature performance together with resistance to aging, UV and ozone. It runs stably over the long term with hot materials and in open-air environments without cracking, hardening or chunking — ideal for cement clinker, hot ore and outdoor stockyards, where it extends service life and cuts replacement and maintenance costs.",
-      "image": "/images-en/product-heat-weather-resistant.webp",
-      "tag": "Custom Solutions",
-      "slug": "heat-weather-resistant"
-    }
-  ],
-  "services": [
-    {
-      "number": "01",
-      "title": "Operating Conditions & Selection",
-      "text": "Start the conversation around conveying distance, material properties, operating environment and site constraints."
-    },
-    {
-      "number": "02",
-      "title": "Product & Technical Support",
-      "text": "Product information, specification guidance and technical discussions; scope to be agreed by both parties."
-    },
-    {
-      "number": "03",
-      "title": "Project Coordination",
-      "text": "A point of contact for requirements, documentation and delivery coordination with procurement and project teams."
-    }
-  ],
-  "news": [
-    {
-      "body": "<p>If you run conveyors underground, the belt is not just a consumable — it is a safety component. In a coal mine or any gassy, dusty underground environment, a belt that keeps burning after an ignition source is removed can turn a small incident into a disaster. That is why flame-retardant belts are mandatory in most underground mining operations, and why the two names you will meet again and again in supplier catalogues are <strong>PVC</strong> and <strong>PVG</strong>.</p>\n<p>Both are solid-woven (whole-core) flame-retardant belts built on a woven polyester/nylon carcass impregnated with flame-retardant compounds. They look similar on a spec sheet, and both can be the right answer — but they are not interchangeable in every duty. This guide explains how they differ, where each one performs best, and what to check before you place an order.</p>\n<h2>What PVC and PVG Actually Mean</h2>\n<p><strong>PVC belt</strong> — the woven carcass is impregnated and coated with polyvinyl chloride (PVC) paste, and the finished belt typically has a smooth, plastic-like surface with no separate rubber cover. The PVC compound provides the flame retardancy and antistatic properties.</p>\n<p><strong>PVG belt</strong> — the carcass is impregnated with PVC, then covered on one or both sides with a rubber (nitrile-based) cover layer. The name reflects the construction: PVC-impregnated core plus rubber cover (the &quot;G&quot; comes from the Chinese word for rubber). You get the flame-retardant core of a PVC belt with a working surface that behaves like rubber.</p>\n<p>That single construction difference — bare PVC surface versus rubber cover — drives almost every practical difference between the two.</p>\n<h2>Side-by-Side Comparison</h2>\n<table><thead><tr><th>Factor</th><th>PVC Flame-Retardant Belt</th><th>PVG Flame-Retardant Belt</th></tr></thead><tbody><tr><td>Surface</td><td>Smooth PVC coating, no rubber cover</td><td>Rubber cover on carrying side (often both sides)</td></tr><tr><td>Grip on incline</td><td>Lower friction; material can roll back on steeper inclines</td><td>Higher friction; better for inclined conveying</td></tr><tr><td>Abrasion resistance</td><td>Moderate; surface wears faster under sharp, heavy lumps</td><td>Better; rubber cover absorbs impact and cutting</td></tr><tr><td>Impact resistance</td><td>Lower; sharp rock can cut through to the carcass</td><td>Higher; cover protects the woven core</td></tr><tr><td>Water / wet conditions</td><td>Good resistance to moisture; surface can become slippery when wet</td><td>Rubber cover keeps better grip in wet, muddy conditions</td></tr><tr><td>Flexibility &amp; troughing</td><td>Very flexible, troughs easily</td><td>Slightly stiffer, still troughs well in normal widths</td></tr><tr><td>Splicing</td><td>Mechanical fasteners or vulcanized splice</td><td>Mechanical fasteners or vulcanized splice</td></tr><tr><td>Typical cost</td><td>Lower purchase price</td><td>Higher purchase price, often longer service life</td></tr><tr><td>Best suited for</td><td>Flat or gently inclined, dry, fine-material conveying</td><td>Inclined, wet, abrasive or high-impact duties</td></tr></tbody></table>\n<p><em>Note: exact ratings — tensile strength, cover thickness, flame and antistatic test results — vary by manufacturer and grade. Always confirm against the supplier&#x27;s current datasheet and test reports for the specific belt you are buying.</em></p>\n<h2>When PVC Is the Right Choice</h2>\n<p>Choose PVC when the duty is comparatively gentle and cost per metre matters most:</p>\n<ul><li><strong>Flat or low-incline conveyors</strong> moving coal, ore fines or other free-flowing material where rollback is not a problem.</li><li><strong>Dry headings</strong> where the belt surface stays clean and dry, so grip is not compromised.</li><li><strong>Fine, non-sharp material</strong> that will not cut or gouge the surface.</li><li><strong>Temporary or short-life installations</strong>, such as development headings that will be moved or abandoned, where a lower purchase price beats maximum wear life.</li></ul>\n<p>In these conditions a PVC belt does the safety job it is designed for — flame retardancy and antistatic performance — at the lowest cost.</p>\n<h2>When PVG Earns Its Higher Price</h2>\n<p>Choose PVG when the belt has to work harder:</p>\n<ul><li><strong>Inclined conveying.</strong> The rubber cover&#x27;s higher friction holds material on steeper inclines and reduces spillage and rollback, which also means less clean-up labour underground.</li><li><strong>Wet or muddy conditions.</strong> Water on a smooth PVC surface acts like a lubricant. A rubber cover keeps its grip far better, both on the material and on the drive pulley.</li><li><strong>Sharp, heavy or high-drop loading.</strong> Rock lumps dropped from height cut and puncture. The rubber cover is a sacrificial layer that protects the load-bearing carcass, so the belt survives longer between replacements.</li><li><strong>Main haulage lines</strong> where an unplanned belt failure stops production for the whole section. Here, longer service life and fewer change-outs usually outweigh the higher price per metre.</li></ul>\n<p>A useful rule of thumb: the steeper, wetter and sharper the duty, the stronger the case for PVG. The flatter, drier and finer the duty, the more PVC&#x27;s price advantage makes sense.</p>\n<h2>Five Things to Check Before Ordering</h2>\n<ol><li><strong>Flame-retardant and antistatic test reports.</strong> Ask for current third-party or factory test results for the exact grade, and confirm they satisfy your mine&#x27;s regulatory requirements. Standards and acceptance criteria differ by country, so check against your local mining authority&#x27;s rules rather than assuming one certificate fits all.</li><li><strong>Tensile strength and belt width.</strong> Match the belt rating (commonly expressed in N/mm) to your conveyor&#x27;s calculated tension, length and drive power — not just to the width of the old belt.</li><li><strong>Cover thickness (PVG).</strong> Thicker carrying-side cover generally means more wear life under abrasive material, at higher cost and weight. Specify it explicitly; &quot;PVG belt&quot; alone is not a complete specification.</li><li><strong>Splice method.</strong> Decide between mechanical fasteners (fast, good for temporary belts) and vulcanized splicing (stronger, smoother, better for permanent main lines), and confirm the belt construction suits your choice.</li><li><strong>Operating environment.</strong> Tell the supplier the incline angle, material type and lump size, drop height, moisture, temperature range and expected throughput. A good supplier will flag a mismatch — for example, PVC specified on a steep wet incline — before you pay for it.</li></ol>\n<h2>Frequently Asked Questions</h2>\n<p><strong>Can I replace a PVC belt with PVG on the same conveyor?</strong></p>\n<p>Usually yes, provided width, tensile rating and thickness are compatible with your pulleys, idlers and drive. PVG is slightly thicker and heavier, so confirm drive power and take-up travel, especially on long conveyors.</p>\n<p><strong>Which belt lasts longer?</strong></p>\n<p>In abrasive, wet or inclined service, PVG&#x27;s rubber cover normally gives a longer service life. In dry, flat, fine-material service the difference shrinks, and PVC&#x27;s lower price may deliver a lower total cost.</p>\n<p><strong>Are both belts antistatic?</strong></p>\n<p>Both constructions are designed to be flame-retardant and antistatic for underground use, but performance depends on the compound and grade. Always verify with test reports for the specific product.</p>\n<p><strong>What information does a supplier need for an accurate quote?</strong></p>\n<p>Belt type (PVC or PVG), width, tensile strength, cover thickness if PVG, total length, splice preference, and a short description of the duty: material, incline, moisture and loading conditions. The more of this you provide, the fewer surprises on price and suitability.</p>\n<h2>The Bottom Line</h2>\n<p>PVC and PVG are not &quot;good&quot; and &quot;better&quot; — they are two tools for two kinds of underground duty. PVC wins on price for flat, dry, fine-material conveying. PVG wins on grip, impact resistance and service life where inclines, water and sharp rock are part of the job. Matching the belt to the duty, and verifying flame-retardant performance with real test reports, will save you far more than the price difference between the two.</p>\n<p>If you are specifying belts for an underground project and would like a second opinion on PVC versus PVG for your conditions — or a quotation against your required width, strength and length — you are welcome to contact the Shuipo team through our website at <a href=\"https://shuipobelt.com/en/\">shuipobelt.com/en</a>. Send us your duty details and we will reply with a recommendation and pricing.</p>",
-      "date": "2026-12-24",
-      "slug": "pvc-vs-pvg-flame-retardant-conveyor-belts",
-      "image": "/images-en/product-flame-retardant.webp",
-      "title": "How to Choose Between PVC and PVG Flame-Retardant Conveyor Belts for Underground Mining",
-      "video": "",
-      "excerpt": "PVC or PVG flame-retardant conveyor belt for your underground mine? Compare structure, grip, wear life and cost, with practical selection advice and FAQs for procurement teams.",
-      "category": "Buying Guide",
-      "seoTitle": "PVC vs PVG Flame-Retardant Conveyor Belts: How to Choose for Underground Mining | Liangshan Shuipo Conveyor Belt Co., Ltd.",
-      "seoDescription": "PVC or PVG flame-retardant conveyor belt for your underground mine? Compare structure, grip, wear life and cost, with practical selection advice and FAQs for procurement teams.",
-      "seoKeywords": "PVC conveyor belt,PVG conveyor belt,flame retardant conveyor belt,underground mining conveyor belt,Shuipo"
-    },
-    {
-      "body": "<p style=\"text-indent:2em\">As the intelligent transformation of mining accelerates, safety supervision continues to tighten, and green, low-carbon development advances, mining conveyor belts — the core equipment for continuous material conveying — have long since evolved from simple conveying components into integrated solutions that are safe and reliable, intelligently sensed, long-lived and low-maintenance. Liangshan Shuipo Conveyor Belt Co., Ltd. is firmly rooted in the mining flame-retardant conveyor belt sector, keeps pace with industry trends, and, built on R&D, quality as its bottom line and service as its support, supplies stable, safe, high-performance conveying products for mining projects of every kind.</p>\n<p style=\"text-indent:2em\">Safety has always been the first principle of mining conveyor belts. Underground conditions are complex, and flame retardancy, tear resistance, antistatic performance and impact resistance are non-negotiable requirements. The industry continues to tighten product access, on-site sampling and hazard-inspection standards, with a focus on preventing belt breakage, tearing and friction fires. Since its founding, Shuipo has put safety performance first in product development, specializing in core categories such as PVC and PVG solid woven flame-retardant belts and patterned belts. Its products offer high flame retardancy and wear resistance, resist delamination, and deliver stable splice performance in strict compliance with mining industry standards, suiting complex conditions from main underground haulage to steep-incline conveying and reducing conveying-system safety risks at the source. With proprietary solid woven carcass design technology and an optimized warp-and-weft structure, the belts combine high strength with flexibility to meet the demanding requirements of heavy-duty, continuous mining operations.</p>\n<p style=\"text-indent:2em\">Innovation in new materials and processes keeps raising product value. Conventional conveying products commonly suffer from excessive weight, fast wear and high maintenance costs. Shuipo continuously iterates its rubber compounds and carcass materials to build lightweight, high-strength belts that reduce operating energy consumption without compromising safety indicators. Its independently developed patterned belts come in a variety of patterns for inclines of 0–45°, effectively preventing material rollback and improving conveying efficiency. The company also holds a portfolio of patented technologies, including invention patents related to conveyor belt crack repair, backed by a complete factory testing system that rigorously verifies every batch — extending belt service life, reducing change-out downtime, and helping mining customers control total maintenance costs.</p>\n<p style=\"text-indent:2em\">With the rise of smart mines, operating and maintenance models are changing. Online temperature monitoring, tear early-warning, visual inspection and predictive maintenance are gradually becoming standard, replacing traditional manual inspection and reducing unplanned downtime losses. Shuipo keeps pace with smart-mine development: on a foundation of reliable product performance, it supports mines' digital retrofits with conveying products matched to intelligent monitoring systems. The company runs fully automated, intelligent production lines with controllable, traceable processes — full-process control from raw-material intake and forming to finished-goods dispatch — together with a product traceability system that helps mines build digital asset registers for conveying equipment.</p>\n<p style=\"text-indent:2em\">Market demand is steadily restructuring: replacement demand from existing coal mines remains stable, while development of strategic minerals such as lithium and copper is driving growth in long-distance, high-drop and open-pit conveying projects, and demand for specialized, high-reliability belts keeps rising. As a national high-tech enterprise and a specialized, sophisticated SME, Shuipo has the scaled production capacity of 2 million square meters of conveyor belts and 5 million square meters of solid woven carcass per year, with a stable supply chain and ample delivery capability. It has long served major mining groups and is a trusted, quality supplier to the mining sector.</p>\n<p style=\"text-indent:2em\">Green circularity is the industry's long-term direction. Environmental governance, solid-waste reduction and energy saving have become consensus goals in mining. Shuipo uses environmentally friendly raw materials and cleaner production processes to advance low-energy manufacturing, and continues to explore full life-cycle management of conveyor belts — combining environmental responsibility in production with energy efficiency in operation, in line with mines' green-development goals, and taking a differentiated path of quality and technology competition rather than low-price rivalry.</p>\n<p style=\"text-indent:2em\">Looking ahead, the mining conveyor belt industry will keep advancing along four directions: safety and reliability, energy saving and emissions reduction, intelligent operation and maintenance, and new-materials innovation. Shuipo will continue to uphold its philosophy of “craftsmanship in every belt,” keep increasing investment in technology R&D, and continuously enrich its product matrix — providing integrated support for mining conveying systems at home and abroad with high-performance belts, professional technical support and round-the-clock supporting services, and working hand in hand with mining partners to power the high-quality development of smart mines.</p>",
-      "date": "2026-12-21",
-      "slug": "article-1797833267673",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/e60aecc8-9ff8-4146-ac1b-f83007dd2922.png",
-      "title": "Safety as the Foundation, Intelligence as the Upgrade: Shuipo Conveyor Belts Powering Smart Mines with Hard-Core Strength",
-      "video": "",
-      "excerpt": "Shuipo will continue to uphold its philosophy of “craftsmanship in every belt,” keep increasing investment in technology R&D, and continuously enrich its product matrix — providing integrated support for mining conveying systems at home and abroad with high-performance belts, professional technical support and round-the-clock supporting services, and working hand in hand with mining partners to power the high-quality development of smart mines.",
-      "category": "Industry Insights",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "The PVG solid woven flame-retardant conveyor belt is an important category of flame-retardant conveyor belt for mining. Its solid woven carcass is impregnated with flame-retardant material and surfaced with a wear-resistant rubber cover, combining flame-retardant and antistatic safety performance with excellent wear and slip resistance. It is widely used in wet underground coal mine roadways, working faces and main haulage roadways.\n\nCompared with the all-plastic PVC conveyor belt, the PVG belt's rubber surface gives it a higher coefficient of friction, so it is less prone to slipping and better suited to conveying at steeper incline angles in wet environments with heavy water spray. The belt is formed as a single integrated body and does not readily delaminate; its impact and tear resistance are stable, and both mechanical splices and vulcanized splices can be used, making maintenance and replacement convenient.\n\nUnderground mine environments are complex, with high gas and coal dust risks. Genuine PVG conveyor belts are manufactured strictly to mining standards, with flame-retardant and antistatic performance meeting the required specifications and carrying the mining safety certification mark (MA mark). This effectively guards against safety hazards such as static ignition and belt friction fires.\n\nShuipo can supply PVG solid woven flame-retardant conveyor belts in different strength ratings and belt widths, and offers selection advice based on conveying capacity, incline angle, material type and water spray conditions. The whole process, from raw material formulation and carcass weaving to finished-product inspection, is tightly controlled to ensure the belt is wear-resistant, durable and stable in operation, reducing frequent shutdowns for maintenance and providing a safe, reliable solution for conveying in wet areas of the mine.",
-      "date": "2026-12-18",
-      "slug": "article-1797572141277",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/e3437607-5a6b-46be-aaec-6ad4cf0b1eb3_5aeefd25.webp",
-      "title": "PVG Solid Woven Flame-Retardant Conveyor Belt: A Preferred Belt for Wet Mine Conditions",
-      "video": "",
-      "excerpt": "The PVG solid woven flame-retardant conveyor belt features a rubber-surfaced solid woven construction that is flame-retardant, antistatic, wear-resistant and slip-resistant, making it well suited to underground coal mine conveying where water spray, wet conditions and steeper incline angles are present. Shuipo supplies compliant PVG conveyor belts together with belt selection and splice technical support, helping mines keep conveying safe and stable.",
-      "category": "Industry News",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "Flame-retardant conveyor belts for mining fall mainly into **three main categories**: solid woven flame-retardant conveyor belts, steel cord flame-retardant conveyor belts and layered fabric flame-retardant conveyor belts. For underground use, they must meet flame-retardant and antistatic requirements and carry the mining safety certification mark (MA mark).\n\n1. PVC Solid Woven Flame-Retardant Conveyor Belt (All-Plastic Type)\nThe solid woven fiber carcass is impregnated with PVC and plasticized into shape. It is flame-retardant and antistatic, resistant to delamination, and simple to splice, making it suitable for conveying coal and gangue over short to medium distances in dry roadways.\n2. PVG Solid Woven Flame-Retardant Conveyor Belt (Rubber-Surfaced Type)\nThe carcass construction is the same as PVC, with a rubber cover bonded to the surface for greater wear resistance and a higher coefficient of friction, making it suitable for wet underground conditions and steeper incline angles.\n3. Steel Cord Flame-Retardant Conveyor Belt\nHigh-strength steel cords form the load-bearing skeleton, giving high tensile strength and low elongation, suitable for long-distance, high-capacity main haulage trunk lines in mines.\n4. Layered Fabric Core Flame-Retardant Conveyor Belt\nMultiple plies of canvas fabric are bonded together and covered with flame-retardant rubber. It offers good value for money and is mostly used in non-coal mines and surface conveying.\n5. Special Flame-Retardant Conveyor Belts\nFlame-retardant patterned conveyor belts, tear-resistant flame-retardant belts and similar products, customized for special conditions such as steep incline angles and impact from large lumps of material.",
-      "date": "2026-12-18",
-      "slug": "article-1797569417001",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/ce8aa751-6f79-4d5d-8b15-337d3d978b68.png",
-      "title": "Classification of Flame-Retardant Conveyor Belts for Mining",
-      "video": "",
-      "excerpt": "Common types of flame-retardant conveyor belts for mining include PVC and PVG solid woven flame-retardant belts, steel cord flame-retardant belts, layered fabric core flame-retardant belts and special flame-retardant patterned belts. Shuipo can provide belt selection solutions based on underground conditions, including wet or dry environment, conveying capacity and incline angle.",
-      "category": "Product Introduction",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "Steel cord conveyor belts, built around a skeleton of high-strength steel cords, are core equipment for high-capacity conveying systems in mines, ports, power plants and cement plants, and the mainstream choice for ultra-long-distance, ultra-high-capacity lines. Liangshan Shuipo Conveyor Belt Co., Ltd. has specialized in mining conveyor belts for more than twenty years, supplying steel cord conveyor belts alongside solid woven flame-retardant belts to cover the full range of needs, from underground branch lines to surface trunk lines.\n\nStructure determines performance. A steel cord conveyor belt consists of longitudinally arranged high-strength steel cords, core rubber, and top and bottom cover rubber. The steel cords are evenly spaced along the length of the belt and carry almost the entire tensile load; the core rubber fills the gaps between the cords and bonds firmly to them, preventing cord movement and pull-out; and the cover rubber provides wear resistance, impact resistance and aging resistance. Drawing on its in-house integrated structural design capability, Shuipo tunes cord spacing, core rubber formulation and cover rubber thickness to the operating conditions, with tensile strength ratings covering ST630 to ST5400 and above.\n\nThree standout advantages. First, extremely low elongation and stable operation, so long-distance lines need no frequent tension adjustment; second, good troughability, adapting to deep trough angles and wide-span layouts; and third, low weight per unit length and few splices, making the belt especially suitable for trunk conveying over several kilometers, significantly reducing system tension and equipment investment.\n\nShuipo's manufacturing strength. The company is a national high-tech enterprise listed on the Qilu Equity Exchange Center, with a solid woven flame-retardant conveyor belt production line and a combined annual capacity of 12 million square meters of conveyor belts and 5 million square meters of solid woven carcass. Its core technology achieves a tensile strength of up to 3400N/mm, keeps the abrasion index within 120, and delivers flame-retardant performance meeting the requirements of the DIN 22131 propane burning test for main roadways. For conveyor belt maintenance, the company holds patents including \"Steel Cord Conveyor Belt Repair Splice\" and \"Maintenance Device for Longitudinal Cracks in Rubber Conveyor Belts\", bringing splice quality and after-sales maintenance into a single technical system.\n\nSelection and use essentials. Belt selection must calculate the required strength rating from the maximum working tension and safety factor, with the safety factor applied in accordance with the *Coal Mine Safety Regulations* and design codes; cover rubber thickness is determined by the material drop height, lump sharpness and impact intensity. The splice is the weak link: a stepped vulcanized lap splice of one to three steps must be used, with strict control of buffing, cement application, alignment and the vulcanization temperature curve, so that splice strength retention can reach over 80%. In operation, rip detection monitoring and iron removal devices should be installed, exposed or broken steel cords checked regularly, and non-destructive testing carried out where necessary.\n\nApplications and limitations. Steel cord belts suit backbone lines with long distance, high capacity, high belt speed and steep incline angles, but involve higher initial investment; for short-distance, low-capacity applications, solid woven flame-retardant belts offer better value. Shuipo can advise on selecting between the two product types, avoiding the wasted investment that comes from overspecifying.",
-      "date": "2026-12-18",
-      "slug": "article-1797568967239",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/c9fa5790-c826-4ed7-8e79-fd995a8769cc_37976d5b.webp",
-      "title": "Steel Cord Conveyor Belts: The First Choice for Long-Distance, High-Capacity Conveying",
-      "video": "",
-      "excerpt": "Liangshan Shuipo steel cord conveyor belts use high-strength steel cords as the skeleton, offering high strength, low elongation and good troughability for long-distance, high-capacity trunk conveying in mines. They can be customized to operating conditions and are backed by professional belt selection and vulcanized splice technical services, providing stable, reliable support for efficient mine conveying.",
-      "category": "Product Introduction",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "I. Company Overview\nLiangshan Shuipo Conveyor Belt Co., Ltd. (LIANGSHAN SHUIPO CONVEYOR BELT CO., LTD.) is located in Liangshan, Shandong, the birthplace of Water Margin culture. Founded in 2002 with registered capital of CNY 216 million, it is a specialist manufacturer engaged in the R&D, production and sales of flame-retardant conveyor belts for mining. Since its establishment, the company has introduced advanced production equipment from China and abroad and followed a technology strategy of \"independent R&D combined with the introduction and assimilation of external technology.\" With high starting points, high standards and high-quality process requirements, it has continuously benchmarked both the intrinsic quality and the appearance quality of its products against advanced industry levels.\nAfter more than two decades of development, the company has built a combined production capacity of 12 million m² of conveyor belts, 5 million m² of solid woven belt cores and 1 million tonnes of cotton yarn per year. It operates five solid woven flame-retardant conveyor belt production lines, four steel cord conveyor belt production lines and an automated rubber compounding center. Its products are known for \"ultra-high strength, ultra-high wear resistance and ultra-high flame retardancy.\"\n II. Qualifications and Honors\n| Category | Details |\n| Enterprise qualifications | National High-Tech Enterprise, national-level technology-based SME, provincial innovative SME |\n| Credit and listing | Listed company on the Qilu Equity Exchange Center (equity code 100780); 2026 tax credit rating A |\n| Government recognition | Named a Jining Star Enterprise and a Liangshan County Key Enterprise for many consecutive years; recipient of the Industrial Innovation and Development Brand Building Award | Well-known Brand of Shandong Province\n| Customer recognition | Named an \"Excellent Supplier\" by China Coal Group, Shanxi Coking Coal Group, Yangquan Coal Industry Group and other energy enterprises |\n| Technology recognition | Its green, environmentally friendly flame-retardant conveyor belt technology was included in the National Catalogue of Key Low-Carbon Technologies for Promotion in 2018 | Holder of dozens of invention patents.\n III. Core Technologies\n1. Green, environmentally friendly flame-retardant conveyor belt production technology**\nThe belt body does not delaminate as a whole and offers impact resistance and tear resistance, with excellent mechanical splice performance. The belt is thin and light, troughs well, runs smoothly and consumes less energy.\n2. Three key performance indicators\n- High strength: tensile strength of up to 3400 N/mm\n- High wear resistance: abrasion index controlled within 120 (internal company control standard)\n- High flame retardancy: capable of meeting the requirements of the large roadway propane combustion test under the Australian DIN 22131 standard\n3. Independent design technology for solid woven belt cores\nSystematic optimization from belt core material selection and warp and weft configuration to fabric layer structure achieves an overall balance of strength, rigidity, troughability and splice performance.\n4. Independent design technology for patterned conveyor belts\nCapable of producing chevron, cylindrical-stud and other pattern types, with pattern heights of 3mm, 5mm and 10mm for conveying angles of 0-45°, effectively preventing material from sliding back and improving conveying efficiency.\n5. Independent intellectual property\nWith sustained R&D investment in conveyor belt manufacturing and maintenance, the company has obtained multiple patents, including \"a maintenance device for longitudinal cracks in rubber conveyor belts,\" \"a conveyor belt edge trimmer with a waste take-up structure,\" \"a repair splice for steel cord conveyor belts\" and \"a manufacturing method for polyurethane conductive conveyor belts.\"\nIV. Product Portfolio\n| Product series | Key features | Typical applications |\n| PVC solid woven flame-retardant conveyor belt | All-plastic type; flame-retardant and antistatic, no delamination, easy splicing, light weight | Dry underground coal mine conditions; short- to medium-distance conveying at medium capacity |\n| PVG solid woven flame-retardant conveyor belt | Rubber-covered solid woven structure; high friction coefficient and good wear resistance; suitable for wet conditions and somewhat steeper inclines | Underground main haulage roadways, wet working faces, routes with steeper incline angles |\n| Solid woven core flame-retardant conveyor belt | Independently designed solid woven core; high strength, tear resistance and good troughability | Long-distance, high-tension, heavy-duty main conveying lines |\n| Solid woven flame-retardant patterned conveyor belt | Chevron / cylindrical-stud patterns, 3/5/10mm pattern height, suitable for 0-45° | Steep incline upward conveying; prevents material rollback and sliding |\n| Steel cord conveyor belt | Ultra-high strength, suitable for long-distance, high-capacity conveying | Main hoisting in large mines, long-distance trunk lines |\n| Fabric core conveyor belt | General-purpose type with high cost-effectiveness | Non-coal mines, aggregates, building materials, ports |\nThe company's products comply with standards including MT/T 914 and MT/T 317, and its mining products are produced and inspected in accordance with the safety certification mark (MA mark) management requirements for mining products.\nV. Quality Control\nA full-process quality control system runs from raw material intake to finished product dispatch: raw material performance verification, monitoring of belt core weaving, control of paste formulation and plasticization parameters, online inspection of cover rubber thickness, finished-product flame-retardant and antistatic performance testing, and dispatch marking with batch traceability. The company holds \"both intrinsic quality and appearance quality meeting standards\" as its quality baseline, ensuring that every roll of conveyor belt runs reliably under complex underground conditions.\nVI. Markets and Customers\nThe company's products serve coal mines, metal mines, non-metal mines, tunneling projects, port bulk material handling and other sectors, with customers covering major coal-producing regions including Shanxi, Henan and Shandong. In recent years it has continued to participate in procurement projects for large energy enterprises, including the annual conveyor belt procurement of China Coal Mine Construction Group and the consignment stocking and sales of rubber-covered solid woven flame-retardant conveyor belts for Henan Coking Coal Energy, earning customer recognition for stable product quality and responsiveness.\nVII. Corporate Culture\n- Core values: People-oriented, professional and focused, simple and efficient, harmonious and win-win\n- Corporate purpose: To provide customers with better products and services and meet their individual needs\n- Company mission: To carry forward the Shuipo spirit and realize the value of our employees\n- Business philosophy: Safety, efficiency, perseverance, sustainability\n- Company principles: Integrity, loyalty, fairness, justice\nVIII. Service Commitment\n1. Pre-sales selection: Professional advice on conveyor belt type and strength rating based on conveying capacity, belt width, belt speed, incline angle, material characteristics and operating environment.\n2. Custom production: Customization of belt width, strength rating, cover rubber thickness, pattern type and other parameters to meet differentiated needs.\n3. Technical support: Guidance on splicing processes, installation and commissioning advice, and operation and maintenance training.\n4. After-sales response: A rapid-response mechanism to support customers with fault diagnosis, local repairs and spare parts supply.\nIX. Contact Information\n- Address: Hangai Industrial Park, Liangshan County, Shandong Province\n- Tel: 0537-2155666\n- National hotline: 400-082-6668\n- Website: www.shuipogroup.com",
-      "date": "2026-12-18",
-      "slug": "article-1797564320479",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/7a06f477-95ab-4ad0-9ca7-38ba687cb493_7d59faf7.webp",
-      "title": "Company Profile: Liangshan Shuipo Conveyor Belt Co., Ltd.",
-      "video": "",
-      "excerpt": "Located in Liangshan, Shandong, Liangshan Shuipo Conveyor Belt Co., Ltd. was founded in 2002 with registered capital of CNY 216 million and specializes in the R&D and production of flame-retardant conveyor belts for mining. With three solid woven flame-retardant conveyor belt production lines and an annual conveyor belt output of 12 million m², its products are known for ultra-high strength, ultra-high wear resistance and ultra-high flame retardancy, providing reliable conveying solutions for coal mines and non-coal mines.",
-      "category": "Industry News",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "PVC solid woven flame-retardant conveyor belts are commonly used in underground coal mines and other flammable and explosive mining environments. Formed by impregnating an integrally woven belt core with PVC and plasticizing it, their core advantage is flame retardancy and antistatic performance, making them one of the mainstream choices for safe conveying in mines.\n\nGas and coal dust accumulate underground, and safety requirements are stringent; ordinary rubber belts cannot meet fire and explosion protection requirements. A standard PVC mining conveyor belt is formed as a single integrated body that resists delamination, is self-extinguishing after burning, and suppresses static buildup, reducing the risk of static ignition and meeting the requirements of flame-retardant conveyor belt standards for mining. Its compact structure and low elongation make mechanical splicing straightforward and installation and later maintenance easier. It is suitable for conveying coal, gangue and other bulk materials over short to medium distances at medium capacity in gate roads, mining faces and transfer points.\n\nSelection requires a clear distinction between operating conditions: the all-plastic PVC type is better suited to dry environments, generally at incline angles of no more than 16°; for wet, slip-prone conditions, a PVG rubber-covered solid woven belt should be considered for comparison. For large, heavy material or long-distance, ultra-high-tension conveying, a steel cord conveyor belt is more suitable, and a PVC belt should not be chosen blindly. The product's mining safety certification mark (MA mark) and factory test report should also be checked to ensure that flame-retardant and antistatic performance meets the required standards.\n\nAs a manufacturer of mining conveyor belts, we can propose a suitable solution based on belt width, conveying capacity, incline angle and dry or wet environment, balancing safety and stability with cost control to help mining enterprises select belts properly and maintain stable production.",
-      "date": "2026-12-18",
-      "slug": "article-1797563700917",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/cb2eb926-80aa-4e69-ab6a-dfc18d8c9d13_0dc21b1c.webp",
-      "title": "PVC Solid Woven Flame-Retardant Conveyor Belts: How to Choose for Underground Mining",
-      "video": "",
-      "excerpt": "PVC solid woven flame-retardant conveyor belts are widely used in high-risk underground coal mine environments. Their integrally woven belt core is impregnated and plasticized to provide flame retardancy and antistatic performance, resistance to delamination and easy splicing, making them suitable for short- to medium-distance, medium-capacity conveying in dry conditions. Selection must reflect actual operating conditions: wet, steep-incline and heavy-duty applications should be compared against PVG or steel cord conveyor belts, and the mining safety certification mark (MA mark) and test reports should be verified at procurement, so the belt is chosen rationally for the mine's actual conditions, balancing safety and cost-effectiveness.",
-      "category": "Industry News",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "Mining conveyor belts are the lifeline of continuous conveying in mines, and their technological evolution has always advanced in step with mining methods, materials science and safety standards.\n\nEarly belts were mainly cotton, nylon and polyester fabric core conveyor belts. Simple in structure, they met only short-distance, small- to medium-capacity conveying needs. Limited in strength, they had high elongation and were prone to delamination and debonding; their underground flame-retardant and antistatic performance was weak, and faults relied on manual inspection. Solid woven flame-retardant belts later emerged, their integrally woven core effectively remedying delamination defects and establishing the basic safety protection system for underground conveyor belts.\n\nAs high-output, high-efficiency mines were developed, steel cord conveyor belts became the core of main haulage systems. With high-tension galvanized steel cords as the load-bearing skeleton, they offer high tensile strength and low deformation, supporting long-distance, high-capacity conveying. The industry simultaneously overcame technical challenges in vulcanized splicing, tear resistance and flame-retardant formulations, although the drawbacks of heavy steel cord weight and high corrosion risk remain.\n\nThe industry then turned to lightweight, energy-efficient designs, and high-performance fiber conveyor belts such as aramid belts gradually came into use. With higher specific strength, lower weight and no corrosion risk, combined with low-rolling-resistance, wear-resistant rubber compounds, they reduce operating power consumption and balance strength, durability and energy efficiency. Special products such as steep-incline sidewall belts and pipe belts have also continued to expand conveying applications.\n\nSmart mines are driving conveyor belts to upgrade from load-bearing components to sensing carriers. Electromagnetic flaw detection, vision inspection, fiber-optic sensing and other technologies can identify broken wires, tears and splice creep online, enabling predictive maintenance in combination with digital records.\n\nIn the future, mining conveyor belts will continue to develop toward composite new materials, built-in sensing and intelligent full-life-cycle operation and maintenance, balancing safety, reliability and energy efficiency to support the mining industry's transition toward fewer personnel and greater intelligence.",
-      "date": "2026-12-15",
-      "slug": "article-1797299991504",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d7bad3f4-4407-4e91-82ab-6f84b1b3fd9a_1a845914.webp",
-      "title": "The Technological Evolution of Mining Conveyor Belts",
-      "video": "",
-      "excerpt": "Mining conveyor belt technology has developed from early fabric core belts that met basic conveying needs, to steel cord belts supporting long-distance, high-capacity transport in mines, and on to new materials such as aramid fiber for lightweight, energy-efficient designs. With the development of smart mines, conveyor belts now integrate flaw detection, vision and fiber-optic sensing technologies, upgrading from simple load-bearing components to intelligent carriers capable of monitoring and early warning. In the future, they will continue to advance toward new materials, built-in sensing and predictive maintenance.",
-      "category": "Industry News",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "The mine conveying system is the lifeline of mine production, and the conveyor belt is its core component. Whether the belt is selected appropriately directly affects production line stability, operational safety and maintenance costs. Many projects base selection only on conveying capacity and overlook the details of on-site conditions, which easily leads to rapid belt wear, tearing, slipping, fire and premature aging. Sound selection of mine conveyor belts should be grounded in operating parameters, matching each parameter to the right product type rather than relying on experience alone.\n\nFirst, work out the basic conveying parameters; this is the starting point for selection. The first factors are conveying capacity and conveying distance. For short distances and small to medium capacities, fabric core conveyor belts are the preferred choice. For long-distance, steep-incline and heavy-duty conveying, steel cord conveyor belts are the better option: they offer high strength and low elongation, making them well suited to long-distance continuous conveying. Belt speed and belt width also need to be confirmed, with belt width adjusted to the material lump size; large ore lumps require sufficient belt width to reduce impact and prevent material from rolling off or spilling.\n\nNext come the characteristics of the material itself. Material temperature determines the heat-resistance rating: high-temperature clinker and hot ore call for heat-resistant conveyor belts. For hard materials with sharp edges, wear resistance is the priority, so a highly wear-resistant cover rubber should be selected. In underground or enclosed conveying galleries handling coal or other combustible materials, flame-retardant conveyor belts are mandatory, and flame-retardant and antistatic performance must be tested as required by the applicable standards. Material moisture content and corrosive dust also call for weather-resistant compounds with good aging and corrosion resistance.\n\nThen consider the on-site environment. In underground mines, safety comes first, and flame-retardant and antistatic performance are hard requirements. In open-pit mines, belts are exposed to sun and rain over the long term and need weather-resistant compounds to resist UV and ozone aging. In humid roadways, slip resistance and resistance to material build-up matter. At points where large lumps drop onto the belt, a thicker cover rubber can be combined with impact idlers or an impact bed for coordinated protection. Incline angle is another key parameter: steep-incline loading calls for anti-slip patterned belts to prevent material from sliding back.\n\nNext, check the structural and performance requirements. Fabric core conveyor belts have a clear layered structure, offer good value for money and are easy to splice and repair, making them suitable for small and medium-sized mines. Steel cord conveyor belts have high tensile strength and suit long-distance, high-capacity main haulage lines; flame-retardant steel cord belts are widely used in coal mine main transport systems. Where operating conditions impose multiple demands at once, heavy loads combined with flame retardance and wear resistance, for example, the performance requirements must be combined and met together, not satisfied one at a time.\n\nFinally, factor in long-term operation and maintenance. Splicing method, on-site repair capability, spare parts lead time and expected service life all need to be considered. Selection is not about choosing the highest specification available, but about finding the optimal match for the operating conditions: underspecified belts fail frequently and halt production, while over-specification wastes investment.\n\nIn short, selecting mine conveyor belts is a systematic task built on operating parameters. From conveying capacity, material properties and environmental conditions to incline angle and safety standards, every parameter corresponds to a clear product requirement. Precise selection grounded in actual site conditions is what extends belt service life, reduces downtime for maintenance, and keeps the conveying system running efficiently and economically while safeguarding mine production.",
-      "date": "News",
-      "slug": "conveyor-selection",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/b1511af5-1cb1-4cf4-8285-ce49c0e0de9e_03d52fcd.webp",
-      "title": "Selecting Mine Conveyor Belts: Start with Operating Conditions",
-      "excerpt": "Key points for selection discussions, covering conveying distance, belt speed, material characteristics and environmental conditions. This is sample content; please have your technical team review it before publication.",
-      "category": "Selection Guide",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "The continuous mine conveying system is the core channel for material transfer, with the conveyor belt, idlers, pulleys, take-up device and cleaning equipment forming a continuously operating whole. Many mine shutdowns are not caused by defects in the equipment itself, but by inadequate daily inspection and upkeep, allowing small hazards to grow into major problems such as belt tearing, belt mistracking, fire and frame damage. Consistent routine maintenance is key to keeping the conveying line running stably, reducing production costs and upholding the bottom line of operational safety.\n\nThe first priority in daily maintenance is inspecting the conveyor belt itself. During inspection, focus on surface wear, rubber loss, cuts, blistering and delamination, and check the edges for scraping damage. With fabric core belts, watch for separation between layers; with steel cord conveyor belts, check splice locations for cracking or exposed steel cords. Pay attention to belt splices as well: the splice is the weak point of the entire belt, and any sign of debonding or deformation should be marked promptly and scheduled for repair or re-splicing. For flame-retardant conveyor belts, also avoid prolonged impact and friction from sharp materials, which can damage the surface rubber and compromise its protective performance.\n\nNext, continuously monitor the running condition of the conveying line, with belt mistracking prevention as the priority. Mistracking is the most common fault in conveying systems, and sustained mistracking causes edge wear and tearing. In daily operation, observe how well the belt stays centered on the idler sets, and promptly clean material adhering to idlers and pulleys to prevent build-up from causing uneven pulley loading. If slight mistracking is found, make fine adjustments to the training idlers in accordance with standard practice; never pry at the belt with tools while the equipment is running. On steep-incline lines and lines conveying large lumps, inspect even more frequently to prevent material from rolling off or jamming and striking the belt.\n\nIdlers, pulleys and belt cleaners are easily overlooked but critical components. A seized or non-rotating idler continuously rubs and damages the belt and increases running resistance; worn or debonded pulley lagging leads to slipping and belt damage. Belt cleaners must maintain good contact with the belt, worn blades should be replaced promptly, and material adhering to both the carrying side and the return side should be removed in good time, so that carryback is not brought into the return run and accumulated on the frame and idlers, causing continuous wear. Lubricate bearings regularly with grease, and replace idlers that are noisy or sticking as soon as possible rather than letting them run in a faulty state.\n\nSafety provisions and environmental upkeep must not be neglected either. In underground conveying galleries, focus on flame-retardant and antistatic provisions and ensure fire-fighting equipment is in good order. On open-pit mine conveying lines, watch for aging caused by rain and sun exposure, keep drainage clear and prevent frame corrosion. The take-up device must maintain stable tension: excessive tension accelerates belt fatigue failure, while insufficient tension causes slipping and material pile-up. Guard rails, emergency stop switches and pull-cord protection devices on the belt conveyor must be tested regularly to ensure the protective devices are sensitive and reliable.\n\nMaintenance work should also be backed by proper record-keeping, so that inspections are documented and hazards are followed through to closure. Distinguish between daily inspection, periodic servicing and dedicated overhaul: pre-shift inspections focus on obvious abnormalities; weekly and monthly inspections examine splices, bearings, lagging and protective devices in depth; and dedicated overhauls are scheduled according to operating hours, replacing parts that have reached their wear limits in advance. Never wait until the belt breaks or the equipment stops before rushing to repair it, reactive maintenance usually brings higher shutdown losses and greater safety risks.\n\nIn short, maintenance of continuous mine conveying systems is about prevention rather than repair. Establishing a routine inspection and upkeep regime, keeping a close eye on the belt, idlers, pulleys, protective devices and every other link, and eliminating small hazards at the first opportunity will extend the service life of both the belt and the whole machine, reduce spare parts consumption, and prevent conveying safety incidents, keeping the mine conveying system serving production continuously, steadily and safely.",
-      "date": "Industry Insights",
-      "slug": "mine-safety",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/3ace9a98-34bf-4712-bb50-c28d3780c55f_7e5feff9.webp",
-      "title": "Daily Maintenance of Continuous Mine Conveying Systems",
-      "excerpt": "A framework for daily maintenance, from inspection and the condition of pulleys and idlers to belt cleaning devices. Please follow the applicable standards and on-site requirements.",
-      "category": "Safety & Maintenance",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    },
-    {
-      "body": "A qualified industrial conveyor belt is made up of two core parts: the **cover rubber** and the **carcass material**. The cover provides protection, wear resistance, temperature resistance and flame retardance, while the carcass material determines the belt's tensile strength, load-carrying capacity and elongation characteristics. Together, they support stable material conveying across a wide range of mining and industrial environments.\n\nThe cover rubber is the surface rubber of the belt, divided into the top cover (carrying side) and the bottom cover (return side). The top cover is in direct contact with the material and suffers the most wear, so different compounds are selected according to operating conditions: highly wear-resistant compounds suit sharp materials such as ore and aggregate; flame-retardant compounds are mostly used underground in coal mines to suppress flame propagation; heat-resistant rubber suits high-temperature clinker and hot mineral materials; and weather-resistant rubber is used in open-air applications to withstand UV, rain and ozone aging. The bottom cover mainly contacts the idlers and pulleys to ensure smooth drive, and generally emphasizes friction and aging resistance. Cover thickness can be adjusted as needed; where impact is heavy and wear is severe, a thicker cover improves service life.\n\nThe carcass material is the load-bearing core of the belt: it carries the tension of the entire belt and is also the key to distinguishing belt types. The two mainstream categories today are fabric core and steel cord.\nA fabric carcass is built from multiple layers of synthetic-fiber canvas, polyester, nylon and similar fabrics laminated together. It is flexible, easy to splice and cost-effective. Nylon fabric has higher elongation, good elasticity and strong impact resistance; polyester fabric offers high strength, low elongation and dimensional stability. Fabric core conveyor belts are mostly used for small to medium capacities over short to medium distances, and are widely applied in mine aggregate, building materials and general bulk material conveying.\n\nA steel cord carcass consists of multiple high-strength galvanized steel cords laid in parallel as the load-bearing core, encapsulated and bonded in rubber. It offers high tensile strength, extremely low elongation and good troughability, making it suitable for long-distance, high-capacity, heavy-duty trunk conveying; main haulage belts in large mines and ports often use this construction. It can also be combined with flame-retardant rubber compound to produce flame-retardant steel cord conveyor belts that meet safety standards in high-risk applications.\n\nBeyond these two mainstream carcasses, there are special structures such as transverse reinforcement layers, which improve rip resistance and prevent sharp materials from puncturing the belt and causing longitudinal tearing; these are often used when conveying large ore lumps.\n\nBetween the cover rubber and the carcass there is also an adhesion layer, whose role is to bond the rubber firmly to the carcass and prevent delamination or debonding during operation. If adhesion quality is poor, even the best cover and carcass will tend to separate and fail prematurely.\n\nWhen selecting a belt, match the combination to the operating conditions: for wear resistance and flame retardance, pair the corresponding rubber compound with a suitable fabric or steel cord carcass; for open-air conveying, prioritize a weather-resistant cover; for high-temperature conditions, match a heat-resistant rubber system. Only when cover performance, carcass strength and on-site conditions are properly matched can a conveyor belt deliver safety, durability and economy together.",
-      "date": "Technology",
-      "slug": "belt-material",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/ca81d4fa-ad48-43b9-823d-254e3a3e050e_6cbbf132.webp",
-      "title": "Conveyor Belt Covers and Carcass Materials: The Basics",
-      "excerpt": "Understand the roles of the cover and the carcass layer in the product structure, and the parameters to verify when selecting a belt.",
-      "category": "Materials Technology",
-      "seoTitle": "",
-      "seoDescription": "",
-      "seoKeywords": ""
-    }
-  ],
-  "credentials": [
-    {
-      "title": "Company Certificate",
-      "type": "Certificate",
-      "code": "",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/56d07bec-0e03-4557-8c37-b3414caef13e_b0602b8e.webp",
-      "category": "company"
-    },
-    {
-      "title": "Company Certificate",
-      "type": "Certificate",
-      "code": "Certificate name / number to be added",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/a29f624c-edb8-4027-8201-ae2a45f7c2f8_d5673d3f.webp",
-      "category": "company"
-    },
-    {
-      "title": "Product Test Report",
-      "type": "Test Report",
-      "code": "Testing body / report details to be added",
-      "category": "test-reports"
-    },
-    {
-      "title": "Quality Management System Certificate",
-      "type": "Certification",
-      "code": "",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/2d81be13-ba33-4948-b1d7-94f2de717e44_f82e9ae2.webp",
-      "category": "quality-system"
-    }
-  ],
-  "cases": [
-    {
-      "title": "Conveying Solution for a Major Mining Project",
-      "customer": "Customer name to be added",
-      "location": "Project location to be added",
-      "description": "Project conditions, scope of supply and shareable results will be added with customer authorization.",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
-      "video": ""
-    },
-    {
-      "title": "Continuous Conveying at a Large Coal Mine",
-      "customer": "Customer details to be verified",
-      "location": "Project location to be added",
-      "description": "Verified case information approved for publication will be added here.",
-      "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp",
-      "video": ""
-    }
-  ],
-  "pages": {
-    "products": {
-      "title": "Mining Conveyor Belt Products",
-      "intro": "Browse continuous mine conveying solutions by product features. Technical parameters and application ranges are subject to official company documentation and site consultation."
-    },
-    "applications": {
-      "title": "Continuous Mine Conveying",
-      "intro": "Key points of contact for mining customers, organized around site conditions, conveying equipment and belt selection. Suitability is subject to site parameters and technical confirmation.",
-      "cards": [
-        {
-          "eyebrow": "01 / Product Catalog",
-          "title": "Mining Conveyor Belt Products",
-          "description": "Explore products by material, conveying distance, environment and other site conditions.",
-          "href": "/products",
-          "action": "Browse products"
-        },
-        {
-          "eyebrow": "02 / Service Support",
-          "title": "Operating conditions & selection",
-          "description": "Prepare your site parameters and discuss selection with our sales and technical teams.",
-          "href": "/services",
-          "action": "Explore services"
-        },
-        {
-          "eyebrow": "03 / Project References",
-          "title": "Application Cases",
-          "description": "View published continuous mine conveying projects.",
-          "href": "/cases",
-          "action": "View cases"
-        }
-      ]
-    },
-    "cases": {
-      "title": "Project Cases",
-      "intro": "Project cases and application scenarios approved for publication. Only verified information is shown."
-    },
-    "services": {
-      "title": "Services",
-      "intro": "Operating-condition consultation, product technical support and project coordination. Scope is subject to mutual agreement."
-    },
-    "news": {
-      "title": "Insights",
-      "intro": "Insights on mine conveying, materials and routine maintenance. Articles are published as reviewed by the company."
-    },
-    "credentials": {
-      "title": "Credentials & Patents",
-      "intro": "Verified company credentials, test documentation and intellectual property information approved for publication."
-    },
-    "contact": {
-      "title": "Contact our team",
-      "intro": "Briefly describe your site conditions or procurement needs and our team will follow up.",
-      "cardTitle": "Sales inquiries",
-      "cardText": "Our sales team will get back to you shortly after you submit."
-    }
+  {
+   "body": "<p style=\"text-indent:2em\">The service life, load-bearing capacity, and operational stability of a conveyor belt fundamentally depend on its carcass. The carcass is the tensile skeleton of the conveyor belt, bearing all tension and impact loads, and determining the belt's tensile strength, elongation, troughability, and tear resistance; while the cover rubber is responsible for wear-resistant protection, the carcass is the true \"foundation of strength\" for the entire conveyor belt. Deeply rooted in conveyor belt manufacturing, Shuipo Conveyor Belt independently researches, develops, weaves, and shapes various carcasses for different working conditions, controlling conveyor safety and durability performance from the source.</p><p style=\"text-indent:2em\">Distinguished by structure and material, the industry's mainstream carcasses are divided into three major categories: ply fabric carcass, solid woven carcass, and steel cord carcass, each adapted to different conveying scenarios.</p><p style=\"text-indent:2em\"><strong>Ply fabric carcass</strong> is composed of multiple layers of canvas laminated together, commonly in EP, NN, and other materials. EP (polyester-nylon) fabric carcass features small longitudinal elongation, dimensional stability, and good troughability; NN (nylon) carcass features strong toughness, high impact resistance, and cost-effectiveness. Mostly used for short-to-medium distance and medium-load conveying in gravel, grain, building materials, etc., it offers convenient splicing and rich specification options, making it a common solution for general conveying scenarios. Shuipo Conveyor Belt selects high-quality industrial yarn to weave fabric carcasses, controlling warp and weft tension evenly to reduce local stress concentration and ensure smooth belt operation.</p><p style=\"text-indent:2em\"><strong>Solid woven carcass</strong> is the core skeleton of PVG and PVC flame-retardant conveyor belts. It is an integrally interwoven fabric without multi-layer bonding interfaces, fundamentally avoiding the risk of delamination and separation. Shuipo Conveyor Belt's solid woven carcass adopts high-strength polyester and nylon industrial filaments matched with cotton yarn to optimize the weaving structure, featuring low warp elongation and weft impact resistance. The dipping process fully penetrates the material, combining high strength, flame-retardant, and antistatic properties, making it the top choice for underground coal mines and working conditions with flammable dust risks. Whether it is wet coal, sludge erosion, roadway turns, or working face dynamic advancement, it can steadily withstand impacts and meet mining safety standards.</p><p style=\"text-indent:2em\"><strong>Steel cord carcass</strong> is made of multiple high-strength galvanized steel cords evenly arranged as the tensile main body, featuring extremely low elongation and high tensile upper limits, suitable for several kilometers of long-distance, ultra-large capacity heavy-duty conveying, commonly found in open-pit mines and bulk material transshipment at ports. Shuipo Conveyor Belt selects specialized steel cords with good rust resistance and tensile consistency, paired with self-developed bonding formulations to tightly combine steel wires with rubber, reducing wire pulling and rubber detachment hazards, minimizing frequent tensioning maintenance, and ensuring stable long-line conveying operation.</p><p style=\"text-indent:2em\">Carcass quality is hidden in detailed craftsmanship. Shuipo Conveyor Belt strictly controls raw material selection, weaving density, dipping penetration, and tension setting in the carcass production stage. Fabric carcasses have evenly controlled tension to prevent local stress breakage; solid woven carcasses optimize yarn ratios and weaving structures to ensure uniform dipping and stable compliance with flame-retardant indicators; steel cord carcasses strictly control steel wire arrangement and bonding effects to enhance fatigue performance. Every type of carcass is supported by corresponding testing procedures to test key indicators such as tensile strength, bonding strength, tear resistance, and surface resistance, and can only enter the next process after passing.</p><p style=\"text-indent:2em\">When conveyor belts suffer premature damage, the root cause is often not surface rubber wear, but premature carcass breakage, delamination, or tensile deformation. During selection, it is necessary to match the carcass type based on conveying distance, material impact magnitude, inclination angle, environmental temperature and humidity, and explosion-proof requirements: ordinary bulk material conveying can use ply fabric carcasses; underground explosion-proof working conditions prioritize solid woven carcasses; long-distance heavy-duty large capacity calls for steel cord carcasses. Shuipo Conveyor Belt can assist customers in matching suitable carcass solutions based on on-site working conditions, balancing safety, service life, and cost.</p><p style=\"text-indent:2em\">With a stable skeleton, conveying can be long-lasting and reliable. Shuipo Conveyor Belt focuses on the R&D and manufacturing of conveyor belt carcasses and finished conveyor belts, escorting conveying equipment in industries such as mining, ports, power plants, metallurgy, and building materials with stable and reliable carcass technology.</p>",
+   "date": "2026-12-29",
+   "slug": "article-1798528931422",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/b1099628-bb31-4a7f-8284-ffac66f725db.webp",
+   "title": "Conveyor Belt Carcass ｜ The Strength Skeleton of Conveyor Belts, Trust Shuipo Conveyor Belt",
+   "video": "",
+   "excerpt": "The carcass is the tensile skeleton of the conveyor belt, directly determining the belt's load-bearing, tear-resistance, and stability performance. It is mainly divided into three categories: ply fabric carcass, solid woven carcass, and steel cord carcass, adapting to different mining and working conditions. Shuipo Conveyor Belt strictly controls raw materials, weaving, and dipping processes, ensuring stable and reliable carcass indicators, and can match appropriate carcass solutions on demand for mines, underground operations, ports, and other scenarios.",
+   "category": "Industry News",
+   "seoTitle": "Conveyor Belt Carcass Summary ｜ Conveyor Belt Tensile Skeleton - Shuipo Conveyor Belt",
+   "seoKeywords": "conveyor belt carcass, fabric carcass, EP carcass, NN carcass, solid woven carcass, PVG carcass, steel cord carcass, conveyor belt skeleton, mining conveyor belt carcass, conveyor belt tensile core, Shuipo Conveyor Belt",
+   "seoDescription": "The conveyor belt carcass is the core skeleton of the belt, including fabric, solid woven, and steel cord carcasses. Shuipo Conveyor Belt ensures carcass quality, adapting to various mining and industrial conveying conditions."
+  },
+  {
+   "body": "<p style=\"text-indent:2em\">Long-distance transfer of bulk materials has always been a key issue for cost reduction and efficiency improvement in industries such as mining, ports, metallurgy, building materials, electric power, and chemical engineering. With the advantages of continuous transportation, high handling capacity, and adaptability to complex terrains, long-distance conveyor belts have gradually replaced traditional vehicle transfer solutions, becoming the stable and reliable main transportation lines in modern industrial and mining logistics systems.</p><p style=\"text-indent:2em\">Long-distance conveyor belts are adaptable to long-distance, large-span, and high-speed conveying conditions. They can traverse mountains and ridges, cross valleys and bridges, reduce transfer stations, and decrease material spillage, dust, and transfer losses. Compared with truck transportation, they feature lower energy consumption, simple operation and maintenance, and easy automated control, while reducing the safety and environmental pressures brought by road transport, aligning with the development direction of green mines and smart factories.</p><p style=\"text-indent:2em\">In different industrial scenarios, the value of long-distance conveyor belts is clearly realized:</p><ul>\n<li style=\"text-indent:2em\"><strong>Mining sector</strong>: Open-pit mines, underground coal mines, and sand and gravel aggregate bases transport raw coal, ores, and slag, adapting to undulating mountains to ensure continuous and stable production, and serving as the core carrier of mining conveyor solutions;</li>\n<li style=\"text-indent:2em\"><strong>Ports and terminals</strong>: Connecting stockyards and loading/unloading areas to achieve long-distance transfer of materials such as ores, coal, and grain, bridging the loading and unloading processes and improving port turnover efficiency;</li>\n<li style=\"text-indent:2em\"><strong>Electric power and building materials</strong>: Supplying thermal coal for thermal power plants and transporting limestone and clinker to cement plants, ensuring stable material supply and uninterrupted operation of production lines;</li>\n<li style=\"text-indent:2em\"><strong>Metallurgy, chemical engineering, and other industries</strong>: Transporting mineral powder, auxiliary materials, and bulk chemicals to meet the demands of continuous production.</li>\n</ul><p style=\"text-indent:2em\">Long-distance conveying conditions pose rigorous tests on the conveyor belt itself: the entire belt must continuously withstand huge tension and repeated flexing, while also resisting wear, tearing, high temperature, moisture, acid and alkali, oil stains, and other complex environments. Once the conveyor belt fails, the entire production line will stall.</p><p style=\"text-indent:2em\">Deeply rooted in the conveyor belt field, <strong>Shuipo Conveyor Belt</strong> purposefully builds high-performance conveyor belt products tailored to long-distance conveying conditions. The products possess comprehensive properties such as flame retardancy, wear resistance, antistatic, tear resistance, flex resistance, oil resistance, and acid-alkali resistance, stably adapting to long-distance, large-span, high-capacity, and high-speed conveying demands. They provide reliable conveying accessories for projects in mines, ports, power plants, metallurgy, cement, and chemical engineering, while supporting on-demand customization to match the terrain, capacity, and material characteristics of different projects.</p><p style=\"text-indent:2em\">From mining extraction to port distribution, from raw material conveying to plant-area transfer, a stable long-distance conveyor system is the foundation for the efficient operation of industries. Based on working condition requirements and adhering to quality first, Shuipo Conveyor Belt uses reliable conveyor belt products to help major enterprises build safe, efficient, and green long-distance material transportation channels, empowering the steady development of the bulk material transportation industry.</p>",
+   "date": "2026-12-24",
+   "slug": "article-1798091995671",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/616c79da-32ba-4169-9605-dbe7b820fd4b.webp",
+   "title": "Long-Distance Conveyor Belt: Opening Up the Main Artery of Bulk Material Transportation｜Shuipo Conveyor Belt",
+   "video": "",
+   "excerpt": "Long-distance conveyor belts are core equipment for continuous bulk material transportation in industries such as mines, ports, power plants, and building materials. They can transport materials over long distances across various terrains. Compared with vehicle transportation, they feature low energy consumption, reduced dust, and high transfer efficiency. Shuipo Conveyor Belt focuses on long-distance conveying working conditions, developing high-performance conveyor belts with characteristics such as wear resistance, tear resistance, and flame retardancy, supporting customization to provide stable, safe, and green material transportation supporting solutions for various industrial and mining projects.",
+   "category": "Industry News",
+   "seoTitle": "Long-Distance Conveyor Belt_Mining and Port High-Capacity Conveyor Belt Manufacturer - Shuipo Conveyor Belt",
+   "seoKeywords": "long-distance conveyor belt, long-distance conveyor belt long-tail words: mining long-distance conveyor belt, high-capacity conveyor belt, wear-resistant tear-resistant conveyor belt, port long-distance conveyor belt, mining material conveyor belt, long-distance belt conveyor belt, flame-retardant conveyor belt manufacturer, Shuipo Conveyor Belt",
+   "seoDescription": "Shuipo Conveyor Belt professionally supplies long-distance conveyor belts, suitable for long-distance transportation of bulk materials in mines, ports, power plants, building materials, etc. The products are wear-resistant, tear-resistant, flame-retardant, and antistatic, supporting on-demand customization to provide stable and efficient long-distance material transportation supporting solutions."
+  },
+  {
+   "body": "<p style=\"text-indent:2em\">Amidst the industry wave of mine intelligence and the quality-enhancing upgrades of safe production, mining conveyor belts serve as the core equipment of underground transportation systems. Product safety standards, wear resistance, and intelligent integration capabilities have become core considerations for mine project selection. Based on the conveyor belt manufacturing core business and adhering to the development philosophy of safety-first and technology-first, Shandong Shuipo Conveyor Belt continuously provides stable and reliable conveying solutions for major mines.</p><p style=\"text-indent:2em\">Safety is the inviolable bottom line for mining conveyor belts. Shuipo Conveyor Belt strictly follows coal mine safety regulations and relevant mining product standards, with a full range of products passing compliance testing and shipped with certificates. Aiming at complex working conditions such as underground heavy load, long distance, easy tearing, and high friction, the company optimizes rubber formulations and carcass structures, promoting steel cord conveyor belts, flame-retardant and antistatic conveyor belts, and high-wear-resistant special conveyor belts. These products feature excellent tear resistance, impact resistance, and flame retardancy, effectively reducing risks such as belt damage and mistracking, and building a solid defense line for mine safety production.</p><p style=\"text-indent:2em\">Keeping pace with the digital transformation trend of mines, Shuipo Conveyor Belt simultaneously adapts to the demands of intelligent conveying accessories. Its products can be equipped with online monitoring sensing solutions, helping mines achieve early warning of belt wear and tearing hazards, reducing unplanned downtime, and improving mine operational efficiency. Facing differentiated scenarios such as lithium mines, sand and gravel mines, and large open-pit mines, special conveyor belts can be customized on demand to adapt to different materials, transportation distances, and load requirements.</p><p style=\"text-indent:2em\">Currently, the industry is bidding farewell to low-price vicious competition and turning toward full-life-cycle value competition. Relying on the advantages of the local complete industrial chain supporting system, Shuipo Conveyor Belt builds standardized production workshops, strictly controls every production process, and ensures stable product quality and timely delivery. At the same time, stepping out of the pure product supply model, it provides supporting services including pre-sales working condition evaluation, selection suggestions, and after-sales technical follow-up, upgrading from selling a conveyor belt to providing customers with conveying matching solutions tailored to working conditions.</p><p style=\"text-indent:2em\">Green development is also a direction long-term adhered to by Shuipo Conveyor Belt. The enterprise continuously optimizes production processes, strictly controls energy consumption and emissions, explores recycling pathways for waste conveyor belts, and balances production efficiency with environmental protection requirements. With stable product quality, comprehensive safety mark qualifications, and attentive technical services, Shuipo Conveyor Belt products serve multiple mine projects domestically while actively connecting with overseas mine infrastructure orders, steadily expanding domestic and foreign markets.</p><p style=\"text-indent:2em\">The road is long and difficult, but with perseverance, the destination will be reached. In the future, Shandong Shuipo Conveyor Belt will continue to focus on the technology iteration of mining conveyor belts, continuously polish high-end special conveyor belt products, and accompany the vast number of mine customers to move forward steadily with craftsmanship manufacturing and reliable quality, serving as a trustworthy conveyor equipment partner.</p>",
+   "date": "2026-12-23",
+   "slug": "article-1798007370920",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/1e9286c9-3a67-4e62-9925-b906344061a7.webp",
+   "title": "Shuipo Conveyor Belt | Deeply Cultivating the Mining Conveyor Belt Track, Escorting Intelligent and Safe Mine Transportation with Hard-Core Strength",
+   "video": "",
+   "excerpt": "Shandong Shuipo Conveyor Belt closely aligns with the trends of mine intelligence and safety production upgrades, strictly adheres to safety standards for mining products, and focuses on flame-retardant and antistatic, highly wear-resistant, and steel cord conveyor belts. It supports working condition customization and intelligent monitoring integration. Relying on industrial chain advantages, the enterprise strictly controls quality and guarantees delivery, providing full-process supporting services from selection to after-sales. Adhering to green production, it targets domestic and overseas mine markets, committing to becoming a trustworthy conveyor solution partner.",
+   "category": "Industry News",
+   "seoTitle": "Shuipo Conveyor Belt Mining Flame-Retardant Conveyor Belt Steel Cord Conveyor Belt Supply",
+   "seoKeywords": "mining conveyor belt, steel cord conveyor belt, flame-retardant conveyor belt, mining belt, wear-resistant conveyor belt, Shandong conveyor belt manufacturer, Shuipo Conveyor Belt, mine conveyor belt",
+   "seoDescription": "Shandong Shuipo Conveyor Belt focuses on the R&D and production of mining conveyor belts, providing flame-retardant and antistatic, highly wear-resistant, and steel cord conveyor belts. It supports mine working condition customization, adapts to intelligent belt monitoring matching, features complete qualifications and stable supply, and provides pre-sales selection and after-sales technical services, serving domestic and overseas mine projects."
+  },
+  {
+   "slug": "article-1797929096085",
+   "date": "2026-12-22",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/71411299-66ac-435d-8548-6418d6eae059.webp",
+   "video": "",
+   "title": "Crafted with Care, Carrying Far | Shuipo Conveyor Belt, Shandong",
+   "category": "Industry News",
+   "excerpt": "Shuipo Conveyor Belt focuses on mining conveyor belt research and production: flame-retardant, antistatic, wear and tear resistant belts for mining, ports and metallurgy, with custom options and technical service.",
+   "body": "<p>Shuipo Conveyor Belt in Shandong focuses on the research and manufacturing of mining conveyor belts, providing reliable solutions for industrial conveying.</p><p>Our main products are solid woven flame-retardant belts: flame-retardant, antistatic, highly wear and tear resistant, impact resistant and resistant to delamination, suited to complex conditions in coal mines, ports and metallurgy, with stable performance in high-capacity, long-distance conveying and lower downtime risk.</p><p>With our own production system and continuously improved formulations, we offer a full product range with custom options matched to site conditions, quality inspection throughout the process and reliable delivery.</p><p>Professional technical service is included, from selection assessment before purchase to on-site guidance afterwards, with fast response to customer needs.</p><p>Deeply rooted in conveying and holding quality as the bottom line, Shuipo carries our customers' production with stable, reliable belts.</p>",
+   "seoTitle": "Shuipo Conveyor Belt | Mining Flame-Retardant Belt Manufacturer in Shandong",
+   "seoDescription": "Shuipo Conveyor Belt, Shandong: mining flame-retardant antistatic conveyor belts for coal mines, ports and metallurgy, custom options, quality control and technical service.",
+   "seoKeywords": "Shuipo conveyor belt,mining conveyor belt manufacturer,flame retardant belt"
+  },
+  {
+   "body": "<p style=\"text-indent:2em\">As the intelligent transformation of mining accelerates, safety supervision continues to tighten, and green, low-carbon development advances, mining conveyor belts — the core equipment for continuous material conveying — have long since evolved from simple conveying components into integrated solutions that are safe and reliable, intelligently sensed, long-lived and low-maintenance. Liangshan Shuipo Conveyor Belt Co., Ltd. is firmly rooted in the mining flame-retardant conveyor belt sector, keeps pace with industry trends, and, built on R&D, quality as its bottom line and service as its support, supplies stable, safe, high-performance conveying products for mining projects of every kind.</p>\n<p style=\"text-indent:2em\">Safety has always been the first principle of mining conveyor belts. Underground conditions are complex, and flame retardancy, tear resistance, antistatic performance and impact resistance are non-negotiable requirements. The industry continues to tighten product access, on-site sampling and hazard-inspection standards, with a focus on preventing belt breakage, tearing and friction fires. Since its founding, Shuipo has put safety performance first in product development, specializing in core categories such as PVC and PVG solid woven flame-retardant belts and patterned belts. Its products offer high flame retardancy and wear resistance, resist delamination, and deliver stable splice performance in strict compliance with mining industry standards, suiting complex conditions from main underground haulage to steep-incline conveying and reducing conveying-system safety risks at the source. With proprietary solid woven carcass design technology and an optimized warp-and-weft structure, the belts combine high strength with flexibility to meet the demanding requirements of heavy-duty, continuous mining operations.</p>\n<p style=\"text-indent:2em\">Innovation in new materials and processes keeps raising product value. Conventional conveying products commonly suffer from excessive weight, fast wear and high maintenance costs. Shuipo continuously iterates its rubber compounds and carcass materials to build lightweight, high-strength belts that reduce operating energy consumption without compromising safety indicators. Its independently developed patterned belts come in a variety of patterns for inclines of 0–45°, effectively preventing material rollback and improving conveying efficiency. The company also holds a portfolio of patented technologies, including invention patents related to conveyor belt crack repair, backed by a complete factory testing system that rigorously verifies every batch — extending belt service life, reducing change-out downtime, and helping mining customers control total maintenance costs.</p>\n<p style=\"text-indent:2em\">With the rise of smart mines, operating and maintenance models are changing. Online temperature monitoring, tear early-warning, visual inspection and predictive maintenance are gradually becoming standard, replacing traditional manual inspection and reducing unplanned downtime losses. Shuipo keeps pace with smart-mine development: on a foundation of reliable product performance, it supports mines' digital retrofits with conveying products matched to intelligent monitoring systems. The company runs fully automated, intelligent production lines with controllable, traceable processes — full-process control from raw-material intake and forming to finished-goods dispatch — together with a product traceability system that helps mines build digital asset registers for conveying equipment.</p>\n<p style=\"text-indent:2em\">Market demand is steadily restructuring: replacement demand from existing coal mines remains stable, while development of strategic minerals such as lithium and copper is driving growth in long-distance, high-drop and open-pit conveying projects, and demand for specialized, high-reliability belts keeps rising. As a national high-tech enterprise and a specialized, sophisticated SME, Shuipo has the scaled production capacity of 2 million square meters of conveyor belts and 5 million square meters of solid woven carcass per year, with a stable supply chain and ample delivery capability. It has long served major mining groups and is a trusted, quality supplier to the mining sector.</p>\n<p style=\"text-indent:2em\">Green circularity is the industry's long-term direction. Environmental governance, solid-waste reduction and energy saving have become consensus goals in mining. Shuipo uses environmentally friendly raw materials and cleaner production processes to advance low-energy manufacturing, and continues to explore full life-cycle management of conveyor belts — combining environmental responsibility in production with energy efficiency in operation, in line with mines' green-development goals, and taking a differentiated path of quality and technology competition rather than low-price rivalry.</p>\n<p style=\"text-indent:2em\">Looking ahead, the mining conveyor belt industry will keep advancing along four directions: safety and reliability, energy saving and emissions reduction, intelligent operation and maintenance, and new-materials innovation. Shuipo will continue to uphold its philosophy of “craftsmanship in every belt,” keep increasing investment in technology R&D, and continuously enrich its product matrix — providing integrated support for mining conveying systems at home and abroad with high-performance belts, professional technical support and round-the-clock supporting services, and working hand in hand with mining partners to power the high-quality development of smart mines.</p>",
+   "date": "2026-12-21",
+   "slug": "article-1797833267673",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/e60aecc8-9ff8-4146-ac1b-f83007dd2922.png",
+   "title": "Safety as the Foundation, Intelligence as the Upgrade: Shuipo Conveyor Belts Powering Smart Mines with Hard-Core Strength",
+   "video": "",
+   "excerpt": "Shuipo will continue to uphold its philosophy of “craftsmanship in every belt,” keep increasing investment in technology R&D, and continuously enrich its product matrix — providing integrated support for mining conveying systems at home and abroad with high-performance belts, professional technical support and round-the-clock supporting services, and working hand in hand with mining partners to power the high-quality development of smart mines.",
+   "category": "Industry Insights",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "The PVG solid woven flame-retardant conveyor belt is an important category of flame-retardant conveyor belt for mining. Its solid woven carcass is impregnated with flame-retardant material and surfaced with a wear-resistant rubber cover, combining flame-retardant and antistatic safety performance with excellent wear and slip resistance. It is widely used in wet underground coal mine roadways, working faces and main haulage roadways.\n\nCompared with the all-plastic PVC conveyor belt, the PVG belt's rubber surface gives it a higher coefficient of friction, so it is less prone to slipping and better suited to conveying at steeper incline angles in wet environments with heavy water spray. The belt is formed as a single integrated body and does not readily delaminate; its impact and tear resistance are stable, and both mechanical splices and vulcanized splices can be used, making maintenance and replacement convenient.\n\nUnderground mine environments are complex, with high gas and coal dust risks. Genuine PVG conveyor belts are manufactured strictly to mining standards, with flame-retardant and antistatic performance meeting the required specifications and carrying the mining safety certification mark (MA mark). This effectively guards against safety hazards such as static ignition and belt friction fires.\n\nShuipo can supply PVG solid woven flame-retardant conveyor belts in different strength ratings and belt widths, and offers selection advice based on conveying capacity, incline angle, material type and water spray conditions. The whole process, from raw material formulation and carcass weaving to finished-product inspection, is tightly controlled to ensure the belt is wear-resistant, durable and stable in operation, reducing frequent shutdowns for maintenance and providing a safe, reliable solution for conveying in wet areas of the mine.",
+   "date": "2026-12-18",
+   "slug": "article-1797572141277",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/e3437607-5a6b-46be-aaec-6ad4cf0b1eb3_5aeefd25.webp",
+   "title": "PVG Solid Woven Flame-Retardant Conveyor Belt: A Preferred Belt for Wet Mine Conditions",
+   "video": "",
+   "excerpt": "The PVG solid woven flame-retardant conveyor belt features a rubber-surfaced solid woven construction that is flame-retardant, antistatic, wear-resistant and slip-resistant, making it well suited to underground coal mine conveying where water spray, wet conditions and steeper incline angles are present. Shuipo supplies compliant PVG conveyor belts together with belt selection and splice technical support, helping mines keep conveying safe and stable.",
+   "category": "Industry News",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "Flame-retardant conveyor belts for mining fall mainly into **three main categories**: solid woven flame-retardant conveyor belts, steel cord flame-retardant conveyor belts and layered fabric flame-retardant conveyor belts. For underground use, they must meet flame-retardant and antistatic requirements and carry the mining safety certification mark (MA mark).\n\n1. PVC Solid Woven Flame-Retardant Conveyor Belt (All-Plastic Type)\nThe solid woven fiber carcass is impregnated with PVC and plasticized into shape. It is flame-retardant and antistatic, resistant to delamination, and simple to splice, making it suitable for conveying coal and gangue over short to medium distances in dry roadways.\n2. PVG Solid Woven Flame-Retardant Conveyor Belt (Rubber-Surfaced Type)\nThe carcass construction is the same as PVC, with a rubber cover bonded to the surface for greater wear resistance and a higher coefficient of friction, making it suitable for wet underground conditions and steeper incline angles.\n3. Steel Cord Flame-Retardant Conveyor Belt\nHigh-strength steel cords form the load-bearing skeleton, giving high tensile strength and low elongation, suitable for long-distance, high-capacity main haulage trunk lines in mines.\n4. Layered Fabric Core Flame-Retardant Conveyor Belt\nMultiple plies of canvas fabric are bonded together and covered with flame-retardant rubber. It offers good value for money and is mostly used in non-coal mines and surface conveying.\n5. Special Flame-Retardant Conveyor Belts\nFlame-retardant patterned conveyor belts, tear-resistant flame-retardant belts and similar products, customized for special conditions such as steep incline angles and impact from large lumps of material.",
+   "date": "2026-12-18",
+   "slug": "article-1797569417001",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/ce8aa751-6f79-4d5d-8b15-337d3d978b68.png",
+   "title": "Classification of Flame-Retardant Conveyor Belts for Mining",
+   "video": "",
+   "excerpt": "Common types of flame-retardant conveyor belts for mining include PVC and PVG solid woven flame-retardant belts, steel cord flame-retardant belts, layered fabric core flame-retardant belts and special flame-retardant patterned belts. Shuipo can provide belt selection solutions based on underground conditions, including wet or dry environment, conveying capacity and incline angle.",
+   "category": "Product Introduction",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "Steel cord conveyor belts, built around a skeleton of high-strength steel cords, are core equipment for high-capacity conveying systems in mines, ports, power plants and cement plants, and the mainstream choice for ultra-long-distance, ultra-high-capacity lines. Liangshan Shuipo Conveyor Belt Co., Ltd. has specialized in mining conveyor belts for more than twenty years, supplying steel cord conveyor belts alongside solid woven flame-retardant belts to cover the full range of needs, from underground branch lines to surface trunk lines.\n\nStructure determines performance. A steel cord conveyor belt consists of longitudinally arranged high-strength steel cords, core rubber, and top and bottom cover rubber. The steel cords are evenly spaced along the length of the belt and carry almost the entire tensile load; the core rubber fills the gaps between the cords and bonds firmly to them, preventing cord movement and pull-out; and the cover rubber provides wear resistance, impact resistance and aging resistance. Drawing on its in-house integrated structural design capability, Shuipo tunes cord spacing, core rubber formulation and cover rubber thickness to the operating conditions, with tensile strength ratings covering ST630 to ST5400 and above.\n\nThree standout advantages. First, extremely low elongation and stable operation, so long-distance lines need no frequent tension adjustment; second, good troughability, adapting to deep trough angles and wide-span layouts; and third, low weight per unit length and few splices, making the belt especially suitable for trunk conveying over several kilometers, significantly reducing system tension and equipment investment.\n\nShuipo's manufacturing strength. The company is a national high-tech enterprise listed on the Qilu Equity Exchange Center, with a solid woven flame-retardant conveyor belt production line and a combined annual capacity of 12 million square meters of conveyor belts and 5 million square meters of solid woven carcass. Its core technology achieves a tensile strength of up to 3400N/mm, keeps the abrasion index within 120, and delivers flame-retardant performance meeting the requirements of the DIN 22131 propane burning test for main roadways. For conveyor belt maintenance, the company holds patents including \"Steel Cord Conveyor Belt Repair Splice\" and \"Maintenance Device for Longitudinal Cracks in Rubber Conveyor Belts\", bringing splice quality and after-sales maintenance into a single technical system.\n\nSelection and use essentials. Belt selection must calculate the required strength rating from the maximum working tension and safety factor, with the safety factor applied in accordance with the *Coal Mine Safety Regulations* and design codes; cover rubber thickness is determined by the material drop height, lump sharpness and impact intensity. The splice is the weak link: a stepped vulcanized lap splice of one to three steps must be used, with strict control of buffing, cement application, alignment and the vulcanization temperature curve, so that splice strength retention can reach over 80%. In operation, rip detection monitoring and iron removal devices should be installed, exposed or broken steel cords checked regularly, and non-destructive testing carried out where necessary.\n\nApplications and limitations. Steel cord belts suit backbone lines with long distance, high capacity, high belt speed and steep incline angles, but involve higher initial investment; for short-distance, low-capacity applications, solid woven flame-retardant belts offer better value. Shuipo can advise on selecting between the two product types, avoiding the wasted investment that comes from overspecifying.",
+   "date": "2026-12-18",
+   "slug": "article-1797568967239",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/c9fa5790-c826-4ed7-8e79-fd995a8769cc_37976d5b.webp",
+   "title": "Steel Cord Conveyor Belts: The First Choice for Long-Distance, High-Capacity Conveying",
+   "video": "",
+   "excerpt": "Liangshan Shuipo steel cord conveyor belts use high-strength steel cords as the skeleton, offering high strength, low elongation and good troughability for long-distance, high-capacity trunk conveying in mines. They can be customized to operating conditions and are backed by professional belt selection and vulcanized splice technical services, providing stable, reliable support for efficient mine conveying.",
+   "category": "Product Introduction",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "I. Company Overview\nLiangshan Shuipo Conveyor Belt Co., Ltd. (LIANGSHAN SHUIPO CONVEYOR BELT CO., LTD.) is located in Liangshan, Shandong, the birthplace of Water Margin culture. Founded in 2002 with registered capital of CNY 216 million, it is a specialist manufacturer engaged in the R&D, production and sales of flame-retardant conveyor belts for mining. Since its establishment, the company has introduced advanced production equipment from China and abroad and followed a technology strategy of \"independent R&D combined with the introduction and assimilation of external technology.\" With high starting points, high standards and high-quality process requirements, it has continuously benchmarked both the intrinsic quality and the appearance quality of its products against advanced industry levels.\nAfter more than two decades of development, the company has built a combined production capacity of 12 million m² of conveyor belts, 5 million m² of solid woven belt cores and 1 million tonnes of cotton yarn per year. It operates five solid woven flame-retardant conveyor belt production lines, four steel cord conveyor belt production lines and an automated rubber compounding center. Its products are known for \"ultra-high strength, ultra-high wear resistance and ultra-high flame retardancy.\"\n II. Qualifications and Honors\n| Category | Details |\n| Enterprise qualifications | National High-Tech Enterprise, national-level technology-based SME, provincial innovative SME |\n| Credit and listing | Listed company on the Qilu Equity Exchange Center (equity code 100780); 2026 tax credit rating A |\n| Government recognition | Named a Jining Star Enterprise and a Liangshan County Key Enterprise for many consecutive years; recipient of the Industrial Innovation and Development Brand Building Award | Well-known Brand of Shandong Province\n| Customer recognition | Named an \"Excellent Supplier\" by China Coal Group, Shanxi Coking Coal Group, Yangquan Coal Industry Group and other energy enterprises |\n| Technology recognition | Its green, environmentally friendly flame-retardant conveyor belt technology was included in the National Catalogue of Key Low-Carbon Technologies for Promotion in 2018 | Holder of dozens of invention patents.\n III. Core Technologies\n1. Green, environmentally friendly flame-retardant conveyor belt production technology**\nThe belt body does not delaminate as a whole and offers impact resistance and tear resistance, with excellent mechanical splice performance. The belt is thin and light, troughs well, runs smoothly and consumes less energy.\n2. Three key performance indicators\n- High strength: tensile strength of up to 3400 N/mm\n- High wear resistance: abrasion index controlled within 120 (internal company control standard)\n- High flame retardancy: capable of meeting the requirements of the large roadway propane combustion test under the Australian DIN 22131 standard\n3. Independent design technology for solid woven belt cores\nSystematic optimization from belt core material selection and warp and weft configuration to fabric layer structure achieves an overall balance of strength, rigidity, troughability and splice performance.\n4. Independent design technology for patterned conveyor belts\nCapable of producing chevron, cylindrical-stud and other pattern types, with pattern heights of 3mm, 5mm and 10mm for conveying angles of 0-45°, effectively preventing material from sliding back and improving conveying efficiency.\n5. Independent intellectual property\nWith sustained R&D investment in conveyor belt manufacturing and maintenance, the company has obtained multiple patents, including \"a maintenance device for longitudinal cracks in rubber conveyor belts,\" \"a conveyor belt edge trimmer with a waste take-up structure,\" \"a repair splice for steel cord conveyor belts\" and \"a manufacturing method for polyurethane conductive conveyor belts.\"\nIV. Product Portfolio\n| Product series | Key features | Typical applications |\n| PVC solid woven flame-retardant conveyor belt | All-plastic type; flame-retardant and antistatic, no delamination, easy splicing, light weight | Dry underground coal mine conditions; short- to medium-distance conveying at medium capacity |\n| PVG solid woven flame-retardant conveyor belt | Rubber-covered solid woven structure; high friction coefficient and good wear resistance; suitable for wet conditions and somewhat steeper inclines | Underground main haulage roadways, wet working faces, routes with steeper incline angles |\n| Solid woven core flame-retardant conveyor belt | Independently designed solid woven core; high strength, tear resistance and good troughability | Long-distance, high-tension, heavy-duty main conveying lines |\n| Solid woven flame-retardant patterned conveyor belt | Chevron / cylindrical-stud patterns, 3/5/10mm pattern height, suitable for 0-45° | Steep incline upward conveying; prevents material rollback and sliding |\n| Steel cord conveyor belt | Ultra-high strength, suitable for long-distance, high-capacity conveying | Main hoisting in large mines, long-distance trunk lines |\n| Fabric core conveyor belt | General-purpose type with high cost-effectiveness | Non-coal mines, aggregates, building materials, ports |\nThe company's products comply with standards including MT/T 914 and MT/T 317, and its mining products are produced and inspected in accordance with the safety certification mark (MA mark) management requirements for mining products.\nV. Quality Control\nA full-process quality control system runs from raw material intake to finished product dispatch: raw material performance verification, monitoring of belt core weaving, control of paste formulation and plasticization parameters, online inspection of cover rubber thickness, finished-product flame-retardant and antistatic performance testing, and dispatch marking with batch traceability. The company holds \"both intrinsic quality and appearance quality meeting standards\" as its quality baseline, ensuring that every roll of conveyor belt runs reliably under complex underground conditions.\nVI. Markets and Customers\nThe company's products serve coal mines, metal mines, non-metal mines, tunneling projects, port bulk material handling and other sectors, with customers covering major coal-producing regions including Shanxi, Henan and Shandong. In recent years it has continued to participate in procurement projects for large energy enterprises, including the annual conveyor belt procurement of China Coal Mine Construction Group and the consignment stocking and sales of rubber-covered solid woven flame-retardant conveyor belts for Henan Coking Coal Energy, earning customer recognition for stable product quality and responsiveness.\nVII. Corporate Culture\n- Core values: People-oriented, professional and focused, simple and efficient, harmonious and win-win\n- Corporate purpose: To provide customers with better products and services and meet their individual needs\n- Company mission: To carry forward the Shuipo spirit and realize the value of our employees\n- Business philosophy: Safety, efficiency, perseverance, sustainability\n- Company principles: Integrity, loyalty, fairness, justice\nVIII. Service Commitment\n1. Pre-sales selection: Professional advice on conveyor belt type and strength rating based on conveying capacity, belt width, belt speed, incline angle, material characteristics and operating environment.\n2. Custom production: Customization of belt width, strength rating, cover rubber thickness, pattern type and other parameters to meet differentiated needs.\n3. Technical support: Guidance on splicing processes, installation and commissioning advice, and operation and maintenance training.\n4. After-sales response: A rapid-response mechanism to support customers with fault diagnosis, local repairs and spare parts supply.\nIX. Contact Information\n- Address: Hangai Industrial Park, Liangshan County, Shandong Province\n- Tel: 0537-2155666\n- National hotline: 400-082-6668\n- Website: www.shuipogroup.com",
+   "date": "2026-12-18",
+   "slug": "article-1797564320479",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/7a06f477-95ab-4ad0-9ca7-38ba687cb493_7d59faf7.webp",
+   "title": "Company Profile: Liangshan Shuipo Conveyor Belt Co., Ltd.",
+   "video": "",
+   "excerpt": "Located in Liangshan, Shandong, Liangshan Shuipo Conveyor Belt Co., Ltd. was founded in 2002 with registered capital of CNY 216 million and specializes in the R&D and production of flame-retardant conveyor belts for mining. With three solid woven flame-retardant conveyor belt production lines and an annual conveyor belt output of 12 million m², its products are known for ultra-high strength, ultra-high wear resistance and ultra-high flame retardancy, providing reliable conveying solutions for coal mines and non-coal mines.",
+   "category": "Industry News",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "PVC solid woven flame-retardant conveyor belts are commonly used in underground coal mines and other flammable and explosive mining environments. Formed by impregnating an integrally woven belt core with PVC and plasticizing it, their core advantage is flame retardancy and antistatic performance, making them one of the mainstream choices for safe conveying in mines.\n\nGas and coal dust accumulate underground, and safety requirements are stringent; ordinary rubber belts cannot meet fire and explosion protection requirements. A standard PVC mining conveyor belt is formed as a single integrated body that resists delamination, is self-extinguishing after burning, and suppresses static buildup, reducing the risk of static ignition and meeting the requirements of flame-retardant conveyor belt standards for mining. Its compact structure and low elongation make mechanical splicing straightforward and installation and later maintenance easier. It is suitable for conveying coal, gangue and other bulk materials over short to medium distances at medium capacity in gate roads, mining faces and transfer points.\n\nSelection requires a clear distinction between operating conditions: the all-plastic PVC type is better suited to dry environments, generally at incline angles of no more than 16°; for wet, slip-prone conditions, a PVG rubber-covered solid woven belt should be considered for comparison. For large, heavy material or long-distance, ultra-high-tension conveying, a steel cord conveyor belt is more suitable, and a PVC belt should not be chosen blindly. The product's mining safety certification mark (MA mark) and factory test report should also be checked to ensure that flame-retardant and antistatic performance meets the required standards.\n\nAs a manufacturer of mining conveyor belts, we can propose a suitable solution based on belt width, conveying capacity, incline angle and dry or wet environment, balancing safety and stability with cost control to help mining enterprises select belts properly and maintain stable production.",
+   "date": "2026-12-18",
+   "slug": "article-1797563700917",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/cb2eb926-80aa-4e69-ab6a-dfc18d8c9d13_0dc21b1c.webp",
+   "title": "PVC Solid Woven Flame-Retardant Conveyor Belts: How to Choose for Underground Mining",
+   "video": "",
+   "excerpt": "PVC solid woven flame-retardant conveyor belts are widely used in high-risk underground coal mine environments. Their integrally woven belt core is impregnated and plasticized to provide flame retardancy and antistatic performance, resistance to delamination and easy splicing, making them suitable for short- to medium-distance, medium-capacity conveying in dry conditions. Selection must reflect actual operating conditions: wet, steep-incline and heavy-duty applications should be compared against PVG or steel cord conveyor belts, and the mining safety certification mark (MA mark) and test reports should be verified at procurement, so the belt is chosen rationally for the mine's actual conditions, balancing safety and cost-effectiveness.",
+   "category": "Industry News",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "Mining conveyor belts are the lifeline of continuous conveying in mines, and their technological evolution has always advanced in step with mining methods, materials science and safety standards.\n\nEarly belts were mainly cotton, nylon and polyester fabric core conveyor belts. Simple in structure, they met only short-distance, small- to medium-capacity conveying needs. Limited in strength, they had high elongation and were prone to delamination and debonding; their underground flame-retardant and antistatic performance was weak, and faults relied on manual inspection. Solid woven flame-retardant belts later emerged, their integrally woven core effectively remedying delamination defects and establishing the basic safety protection system for underground conveyor belts.\n\nAs high-output, high-efficiency mines were developed, steel cord conveyor belts became the core of main haulage systems. With high-tension galvanized steel cords as the load-bearing skeleton, they offer high tensile strength and low deformation, supporting long-distance, high-capacity conveying. The industry simultaneously overcame technical challenges in vulcanized splicing, tear resistance and flame-retardant formulations, although the drawbacks of heavy steel cord weight and high corrosion risk remain.\n\nThe industry then turned to lightweight, energy-efficient designs, and high-performance fiber conveyor belts such as aramid belts gradually came into use. With higher specific strength, lower weight and no corrosion risk, combined with low-rolling-resistance, wear-resistant rubber compounds, they reduce operating power consumption and balance strength, durability and energy efficiency. Special products such as steep-incline sidewall belts and pipe belts have also continued to expand conveying applications.\n\nSmart mines are driving conveyor belts to upgrade from load-bearing components to sensing carriers. Electromagnetic flaw detection, vision inspection, fiber-optic sensing and other technologies can identify broken wires, tears and splice creep online, enabling predictive maintenance in combination with digital records.\n\nIn the future, mining conveyor belts will continue to develop toward composite new materials, built-in sensing and intelligent full-life-cycle operation and maintenance, balancing safety, reliability and energy efficiency to support the mining industry's transition toward fewer personnel and greater intelligence.",
+   "date": "2026-12-15",
+   "slug": "article-1797299991504",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d7bad3f4-4407-4e91-82ab-6f84b1b3fd9a_1a845914.webp",
+   "title": "The Technological Evolution of Mining Conveyor Belts",
+   "video": "",
+   "excerpt": "Mining conveyor belt technology has developed from early fabric core belts that met basic conveying needs, to steel cord belts supporting long-distance, high-capacity transport in mines, and on to new materials such as aramid fiber for lightweight, energy-efficient designs. With the development of smart mines, conveyor belts now integrate flaw detection, vision and fiber-optic sensing technologies, upgrading from simple load-bearing components to intelligent carriers capable of monitoring and early warning. In the future, they will continue to advance toward new materials, built-in sensing and predictive maintenance.",
+   "category": "Industry News",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "The mine conveying system is the lifeline of mine production, and the conveyor belt is its core component. Whether the belt is selected appropriately directly affects production line stability, operational safety and maintenance costs. Many projects base selection only on conveying capacity and overlook the details of on-site conditions, which easily leads to rapid belt wear, tearing, slipping, fire and premature aging. Sound selection of mine conveyor belts should be grounded in operating parameters, matching each parameter to the right product type rather than relying on experience alone.\n\nFirst, work out the basic conveying parameters; this is the starting point for selection. The first factors are conveying capacity and conveying distance. For short distances and small to medium capacities, fabric core conveyor belts are the preferred choice. For long-distance, steep-incline and heavy-duty conveying, steel cord conveyor belts are the better option: they offer high strength and low elongation, making them well suited to long-distance continuous conveying. Belt speed and belt width also need to be confirmed, with belt width adjusted to the material lump size; large ore lumps require sufficient belt width to reduce impact and prevent material from rolling off or spilling.\n\nNext come the characteristics of the material itself. Material temperature determines the heat-resistance rating: high-temperature clinker and hot ore call for heat-resistant conveyor belts. For hard materials with sharp edges, wear resistance is the priority, so a highly wear-resistant cover rubber should be selected. In underground or enclosed conveying galleries handling coal or other combustible materials, flame-retardant conveyor belts are mandatory, and flame-retardant and antistatic performance must be tested as required by the applicable standards. Material moisture content and corrosive dust also call for weather-resistant compounds with good aging and corrosion resistance.\n\nThen consider the on-site environment. In underground mines, safety comes first, and flame-retardant and antistatic performance are hard requirements. In open-pit mines, belts are exposed to sun and rain over the long term and need weather-resistant compounds to resist UV and ozone aging. In humid roadways, slip resistance and resistance to material build-up matter. At points where large lumps drop onto the belt, a thicker cover rubber can be combined with impact idlers or an impact bed for coordinated protection. Incline angle is another key parameter: steep-incline loading calls for anti-slip patterned belts to prevent material from sliding back.\n\nNext, check the structural and performance requirements. Fabric core conveyor belts have a clear layered structure, offer good value for money and are easy to splice and repair, making them suitable for small and medium-sized mines. Steel cord conveyor belts have high tensile strength and suit long-distance, high-capacity main haulage lines; flame-retardant steel cord belts are widely used in coal mine main transport systems. Where operating conditions impose multiple demands at once, heavy loads combined with flame retardance and wear resistance, for example, the performance requirements must be combined and met together, not satisfied one at a time.\n\nFinally, factor in long-term operation and maintenance. Splicing method, on-site repair capability, spare parts lead time and expected service life all need to be considered. Selection is not about choosing the highest specification available, but about finding the optimal match for the operating conditions: underspecified belts fail frequently and halt production, while over-specification wastes investment.\n\nIn short, selecting mine conveyor belts is a systematic task built on operating parameters. From conveying capacity, material properties and environmental conditions to incline angle and safety standards, every parameter corresponds to a clear product requirement. Precise selection grounded in actual site conditions is what extends belt service life, reduces downtime for maintenance, and keeps the conveying system running efficiently and economically while safeguarding mine production.",
+   "date": "News",
+   "slug": "conveyor-selection",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/b1511af5-1cb1-4cf4-8285-ce49c0e0de9e_03d52fcd.webp",
+   "title": "Selecting Mine Conveyor Belts: Start with Operating Conditions",
+   "excerpt": "Key points for selection discussions, covering conveying distance, belt speed, material characteristics and environmental conditions. This is sample content; please have your technical team review it before publication.",
+   "category": "Selection Guide",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "The continuous mine conveying system is the core channel for material transfer, with the conveyor belt, idlers, pulleys, take-up device and cleaning equipment forming a continuously operating whole. Many mine shutdowns are not caused by defects in the equipment itself, but by inadequate daily inspection and upkeep, allowing small hazards to grow into major problems such as belt tearing, belt mistracking, fire and frame damage. Consistent routine maintenance is key to keeping the conveying line running stably, reducing production costs and upholding the bottom line of operational safety.\n\nThe first priority in daily maintenance is inspecting the conveyor belt itself. During inspection, focus on surface wear, rubber loss, cuts, blistering and delamination, and check the edges for scraping damage. With fabric core belts, watch for separation between layers; with steel cord conveyor belts, check splice locations for cracking or exposed steel cords. Pay attention to belt splices as well: the splice is the weak point of the entire belt, and any sign of debonding or deformation should be marked promptly and scheduled for repair or re-splicing. For flame-retardant conveyor belts, also avoid prolonged impact and friction from sharp materials, which can damage the surface rubber and compromise its protective performance.\n\nNext, continuously monitor the running condition of the conveying line, with belt mistracking prevention as the priority. Mistracking is the most common fault in conveying systems, and sustained mistracking causes edge wear and tearing. In daily operation, observe how well the belt stays centered on the idler sets, and promptly clean material adhering to idlers and pulleys to prevent build-up from causing uneven pulley loading. If slight mistracking is found, make fine adjustments to the training idlers in accordance with standard practice; never pry at the belt with tools while the equipment is running. On steep-incline lines and lines conveying large lumps, inspect even more frequently to prevent material from rolling off or jamming and striking the belt.\n\nIdlers, pulleys and belt cleaners are easily overlooked but critical components. A seized or non-rotating idler continuously rubs and damages the belt and increases running resistance; worn or debonded pulley lagging leads to slipping and belt damage. Belt cleaners must maintain good contact with the belt, worn blades should be replaced promptly, and material adhering to both the carrying side and the return side should be removed in good time, so that carryback is not brought into the return run and accumulated on the frame and idlers, causing continuous wear. Lubricate bearings regularly with grease, and replace idlers that are noisy or sticking as soon as possible rather than letting them run in a faulty state.\n\nSafety provisions and environmental upkeep must not be neglected either. In underground conveying galleries, focus on flame-retardant and antistatic provisions and ensure fire-fighting equipment is in good order. On open-pit mine conveying lines, watch for aging caused by rain and sun exposure, keep drainage clear and prevent frame corrosion. The take-up device must maintain stable tension: excessive tension accelerates belt fatigue failure, while insufficient tension causes slipping and material pile-up. Guard rails, emergency stop switches and pull-cord protection devices on the belt conveyor must be tested regularly to ensure the protective devices are sensitive and reliable.\n\nMaintenance work should also be backed by proper record-keeping, so that inspections are documented and hazards are followed through to closure. Distinguish between daily inspection, periodic servicing and dedicated overhaul: pre-shift inspections focus on obvious abnormalities; weekly and monthly inspections examine splices, bearings, lagging and protective devices in depth; and dedicated overhauls are scheduled according to operating hours, replacing parts that have reached their wear limits in advance. Never wait until the belt breaks or the equipment stops before rushing to repair it, reactive maintenance usually brings higher shutdown losses and greater safety risks.\n\nIn short, maintenance of continuous mine conveying systems is about prevention rather than repair. Establishing a routine inspection and upkeep regime, keeping a close eye on the belt, idlers, pulleys, protective devices and every other link, and eliminating small hazards at the first opportunity will extend the service life of both the belt and the whole machine, reduce spare parts consumption, and prevent conveying safety incidents, keeping the mine conveying system serving production continuously, steadily and safely.",
+   "date": "Industry Insights",
+   "slug": "mine-safety",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/3ace9a98-34bf-4712-bb50-c28d3780c55f_7e5feff9.webp",
+   "title": "Daily Maintenance of Continuous Mine Conveying Systems",
+   "excerpt": "A framework for daily maintenance, from inspection and the condition of pulleys and idlers to belt cleaning devices. Please follow the applicable standards and on-site requirements.",
+   "category": "Safety & Maintenance",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
+  },
+  {
+   "body": "A qualified industrial conveyor belt is made up of two core parts: the **cover rubber** and the **carcass material**. The cover provides protection, wear resistance, temperature resistance and flame retardance, while the carcass material determines the belt's tensile strength, load-carrying capacity and elongation characteristics. Together, they support stable material conveying across a wide range of mining and industrial environments.\n\nThe cover rubber is the surface rubber of the belt, divided into the top cover (carrying side) and the bottom cover (return side). The top cover is in direct contact with the material and suffers the most wear, so different compounds are selected according to operating conditions: highly wear-resistant compounds suit sharp materials such as ore and aggregate; flame-retardant compounds are mostly used underground in coal mines to suppress flame propagation; heat-resistant rubber suits high-temperature clinker and hot mineral materials; and weather-resistant rubber is used in open-air applications to withstand UV, rain and ozone aging. The bottom cover mainly contacts the idlers and pulleys to ensure smooth drive, and generally emphasizes friction and aging resistance. Cover thickness can be adjusted as needed; where impact is heavy and wear is severe, a thicker cover improves service life.\n\nThe carcass material is the load-bearing core of the belt: it carries the tension of the entire belt and is also the key to distinguishing belt types. The two mainstream categories today are fabric core and steel cord.\nA fabric carcass is built from multiple layers of synthetic-fiber canvas, polyester, nylon and similar fabrics laminated together. It is flexible, easy to splice and cost-effective. Nylon fabric has higher elongation, good elasticity and strong impact resistance; polyester fabric offers high strength, low elongation and dimensional stability. Fabric core conveyor belts are mostly used for small to medium capacities over short to medium distances, and are widely applied in mine aggregate, building materials and general bulk material conveying.\n\nA steel cord carcass consists of multiple high-strength galvanized steel cords laid in parallel as the load-bearing core, encapsulated and bonded in rubber. It offers high tensile strength, extremely low elongation and good troughability, making it suitable for long-distance, high-capacity, heavy-duty trunk conveying; main haulage belts in large mines and ports often use this construction. It can also be combined with flame-retardant rubber compound to produce flame-retardant steel cord conveyor belts that meet safety standards in high-risk applications.\n\nBeyond these two mainstream carcasses, there are special structures such as transverse reinforcement layers, which improve rip resistance and prevent sharp materials from puncturing the belt and causing longitudinal tearing; these are often used when conveying large ore lumps.\n\nBetween the cover rubber and the carcass there is also an adhesion layer, whose role is to bond the rubber firmly to the carcass and prevent delamination or debonding during operation. If adhesion quality is poor, even the best cover and carcass will tend to separate and fail prematurely.\n\nWhen selecting a belt, match the combination to the operating conditions: for wear resistance and flame retardance, pair the corresponding rubber compound with a suitable fabric or steel cord carcass; for open-air conveying, prioritize a weather-resistant cover; for high-temperature conditions, match a heat-resistant rubber system. Only when cover performance, carcass strength and on-site conditions are properly matched can a conveyor belt deliver safety, durability and economy together.",
+   "date": "Technology",
+   "slug": "belt-material",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/ca81d4fa-ad48-43b9-823d-254e3a3e050e_6cbbf132.webp",
+   "title": "Conveyor Belt Covers and Carcass Materials: The Basics",
+   "excerpt": "Understand the roles of the cover and the carcass layer in the product structure, and the parameters to verify when selecting a belt.",
+   "category": "Materials Technology",
+   "seoTitle": "",
+   "seoKeywords": "",
+   "seoDescription": ""
   }
+ ],
+ "cases": [
+  {
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
+   "title": "Conveying Solution for a Major Mining Project",
+   "video": "",
+   "customer": "Customer name to be added",
+   "location": "Project location to be added",
+   "description": "Project conditions, scope of supply and shareable results will be added with customer authorization."
+  },
+  {
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp",
+   "title": "Continuous Conveying at a Large Coal Mine",
+   "video": "",
+   "customer": "Customer details to be verified",
+   "location": "Project location to be added",
+   "description": "Verified case information approved for publication will be added here."
+  }
+ ],
+ "pages": {
+  "news": {
+   "intro": "Insights on mine conveying, materials and routine maintenance. Articles are published as reviewed by the company.",
+   "title": "Insights"
+  },
+  "cases": {
+   "intro": "Project cases and application scenarios approved for publication. Only verified information is shown.",
+   "title": "Project Cases"
+  },
+  "contact": {
+   "intro": "Briefly describe your site conditions or procurement needs and our team will follow up.",
+   "title": "Contact our team",
+   "cardText": "Our sales team will get back to you shortly after you submit.",
+   "cardTitle": "Sales inquiries"
+  },
+  "products": {
+   "intro": "Browse continuous mine conveying solutions by product features. Technical parameters and application ranges are subject to official company documentation and site consultation.",
+   "title": "Mining Conveyor Belt Products"
+  },
+  "services": {
+   "intro": "Operating-condition consultation, product technical support and project coordination. Scope is subject to mutual agreement.",
+   "title": "Services"
+  },
+  "credentials": {
+   "intro": "Verified company credentials, test documentation and intellectual property information approved for publication.",
+   "title": "Credentials & Patents"
+  },
+  "applications": {
+   "cards": [
+    {
+     "href": "/products",
+     "title": "Mining Conveyor Belt Products",
+     "action": "Browse products",
+     "eyebrow": "01 / Product Catalog",
+     "description": "Explore products by material, conveying distance, environment and other site conditions."
+    },
+    {
+     "href": "/services",
+     "title": "Operating conditions & selection",
+     "action": "Explore services",
+     "eyebrow": "02 / Service Support",
+     "description": "Prepare your site parameters and discuss selection with our sales and technical teams."
+    },
+    {
+     "href": "/cases",
+     "title": "Application Cases",
+     "action": "View cases",
+     "eyebrow": "03 / Project References",
+     "description": "View published continuous mine conveying projects."
+    }
+   ],
+   "intro": "Key points of contact for mining customers, organized around site conditions, conveying equipment and belt selection. Suitability is subject to site parameters and technical confirmation.",
+   "title": "Continuous Mine Conveying"
+  }
+ },
+ "company": {
+  "logo": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9bb976d8-ce41-4066-90e1-0122939f9130_06949836.webp",
+  "name": "Liangshan Shuipo Conveyor Belt Co., Ltd.",
+  "email": "xiangwei1222@163.com",
+  "intro": "Shuipo has long specialized in mine conveying, supplying conveyor belt products, application-based selection and supporting services to coal mines and mining customers. Our mining conveyor belts are flame-retardant and wear-resistant, antistatic, and resistant to tearing, burning, flex fatigue, oil, acids and alkalis. They are built for long-distance, high-capacity, high-speed conveying in underground and surface coal mines, as well as in metallurgy, ports, cement, chemicals and other industries, with custom solutions available on request.\nThe company is certified to four management systems — quality, environment, occupational health and safety, and intellectual property — and is equipped with comprehensive testing facilities and strong process capability. Shuipo is a National High-Tech Enterprise, a Shandong \"Specialized, Refined, Distinctive and Innovative\" SME and a Jining Gazelle Enterprise, listed on the Qilu Equity Exchange Center (code 100780), with AAA credit rating and Shandong Quality Brand recognition among other honors. We are a long-term, stable supplier to major state-owned groups including Huaneng, Shandong Energy and Jinneng Holding.",
+  "phone": "18766865555",
+  "logoEn": "/logo-en.svg",
+  "tagline": "Every conveyor run, built to withstand demanding conditions",
+  "location": "Hangai Industrial Park, Liangshan County, Shandong, China",
+  "seoTitle": "Liangshan Shuipo Conveyor Belt Co., Ltd. | Mining Flame-Retardant Conveyor Belt Manufacturer",
+  "footerText": "Professional mining conveyor products & services",
+  "englishName": "LIANGSHAN SHUIPO CONVEYOR BELT CO., LTD.",
+  "seoDescription": "Liangshan Shuipo Conveyor Belt Co., Ltd. — manufacturer of flame-retardant mining conveyor belts. Products, applications, credentials and industry insights."
+ },
+ "factory": {
+  "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp",
+  "intro": "Our production floor follows strict process standards, with full control from carcass lay-up, rubber compounding and calendering through to vulcanization.",
+  "title": "Production & Manufacturing",
+  "video": "",
+  "heading": "Inside Our Plant",
+  "description": "Production strictly follows established process standards, with end-to-end control from carcass lay-up, rubber compounding and calendered lamination to vulcanization and forming. Cover thickness, bonding quality and structural stability are precisely controlled, and parameter deviation at every step is kept within tight limits. Standardized production and quality inspection ensure our belts meet their wear-resistance, flame-retardancy and heat-resistance targets, delivering consistent quality for mining, power generation, building materials and other demanding applications.",
+  "galleryImages": [
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/95bdeb5d-9605-47d6-8794-1fd3d32752f0_1a475985.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/9f19fb9f-9a59-4224-a1e4-69ea2a1e785b_571db706.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/ee89a945-4e67-4825-98ab-224add782ba4_b572a7c3.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/42739517-2af4-4672-afcd-b2e23d64f521_07599fb5.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/b425291c-ca34-4243-99a3-54b5acd3b859_b878bc41.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/836884df-44d6-4f6e-a88f-fd791956d1c4_148b849b.webp"
+  ]
+ },
+ "homepage": {
+  "heroImage": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
+  "heroVideo": "",
+  "shortcuts": [
+   {
+    "href": "/services",
+    "title": "Services & Support",
+    "detail": "Site consultation · Technical support · Project coordination"
+   },
+   {
+    "href": "/cases",
+    "title": "Project Cases",
+    "detail": "Verified, authorized case studies"
+   },
+   {
+    "href": "/news",
+    "title": "Insights",
+    "detail": "Mining conveying and product technology"
+   }
+  ],
+  "trustNote": "Company information and cases\nbased on verified information",
+  "heroImages": [
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1f8bed7-95eb-4f73-a717-917c667942c1_23b3364b.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/fedd524c-07ac-49ab-b439-de831a8f7732_0977c324.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/81ba8ea8-ab46-477b-ba8f-19009f7bc97f_0e6557b5.webp",
+   "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/083cdcff-a60d-44a4-ac21-65eecd91ae6a_fc43e209.webp"
+  ],
+  "trustItems": [
+   {
+    "title": "Built around mining",
+    "detail": "Conversations grounded in real operating conditions"
+   },
+   {
+    "title": "Product & technical support",
+    "detail": "Needs assessment · Selection support"
+   },
+   {
+    "title": "A direct line to our team",
+    "detail": "Support for procurement and project needs"
+   }
+  ],
+  "contactText": "Share your site conditions and product needs to start a professional conversation.",
+  "contactTitle": "Have a project in mind?\nTalk to us.",
+  "heroFootnote": "Reliable conveying · Expert manufacturing · Serving mining worldwide",
+  "featuredCount": 2,
+  "featuredTitle": "Featured Products",
+  "heroTitleLine1": "Every conveyor run",
+  "heroTitleLine2": "built to withstand",
+  "shortcutsIntro": "Browse products, services and company information by topic.",
+  "shortcutsTitle": "Quick Links",
+  "heroDescription": "Reliable products and professional support for continuous mining operations.\nWe start by understanding your operating conditions—and keep production moving.",
+  "heroTitleAccent": "demanding conditions"
+ },
+ "products": [
+  {
+   "tag": "Mining",
+   "name": "Chevron Pattern Conveyor Belt",
+   "slug": "product-1798096384750",
+   "spec": "Shuipo chevron pattern conveyor belt: anti-slip, prevents material rollback, suited to steep incline conveying. Multiple patterns available, custom options for mining and industrial conditions.",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/cms/c0d4f25d-f9c0-4083-98da-eae6bef8ea22.webp",
+   "video": "",
+   "english": "CHEVRON PATTERN BELT",
+   "description": "Chevron Pattern Conveyor Belt\nShuipo chevron pattern conveyor belts are available in herringbone, strip and other patterns. The raised pattern grips the load to prevent slipping and rollback, making them ideal for steep incline conveying. The pattern is vulcanized integrally with the base belt for wear resistance and durability. Flame-retardant series are available, with custom options on request. Widely used in mining, aggregate, power plant and grain conveying.\n\nSpecifications (customizable): herringbone, strip and other chevron patterns; belt width, strength grade, cover thickness and length made to your conveyor, with common widths around 500-1600 mm. Flame-retardant series available. Exact specifications are confirmed at quotation.\nApplications: steep incline conveying of bulk materials in mining, aggregate, power plants and grain handling, preventing rollback on the incline.\nSelection tips: start from the incline angle and material size to choose pattern type and height; steeper inclines and rounder material need deeper patterns. Check that belt width, speed and drive power match your conveyor.",
+   "seoTitle": "Chevron Conveyor Belt Manufacturer | Steep Incline Pattern Belt - Shuipo",
+   "seoDescription": "Shuipo is a chevron conveyor belt manufacturer: herringbone and strip patterns prevent rollback on steep inclines for mining, aggregate, power and grain conveying. Custom widths and flame-retardant series available.",
+   "seoKeywords": "chevron conveyor belt manufacturer,steep incline conveyor belt,herringbone pattern belt,Shuipo"
+  },
+  {
+   "tag": "Mining",
+   "name": "Special Flame-Retardant Conveyor Belt",
+   "slug": "product-1797575475858",
+   "spec": "Built on flame-retardant, antistatic performance with added anti-slip, tear-resistant, oil-resistant and heat-resistant properties for complex mine conditions. Custom options available from Shuipo.",
+   "image": "/images-en/product-product-1797575475858.webp",
+   "video": "",
+   "english": "SPECIAL FLAME-RETARDANT & ANTISTATIC",
+   "description": "A custom-developed flame-retardant belt for special operating conditions. On top of core flame-retardant and antistatic performance, it adds tear resistance, oil resistance, acid and alkali resistance, heat resistance and anti-slip performance for steep inclines — solving conveying problems that conventional belts struggle with in complex mine environments.\n\nSpecifications (customizable): on a flame-retardant, antistatic base, add tear resistance, oil resistance, acid and alkali resistance, heat resistance or anti-slip pattern as your duty requires. Width, strength grade and cover compound are made to order; exact indicators follow the agreed specification and test reports.\nApplications: complex mine conditions where conventional belts fall short, such as oily material, sharp lump impact or corrosive environments.\nSelection tips: define the special condition first (oil, chemicals, heat, impact or incline), then combine only the properties you need; customizing to the real pain point beats adding every option.",
+   "seoTitle": "Custom Flame Retardant Conveyor Belt | Antistatic, Oil & Tear Resistant - Shuipo",
+   "seoDescription": "Custom flame retardant conveyor belts from Shuipo: antistatic base with tear, oil, acid/alkali, heat or anti-slip options for complex mining conditions. Made to your specification.",
+   "seoKeywords": "custom flame retardant conveyor belt,antistatic conveyor belt,oil resistant conveyor belt,Shuipo"
+  },
+  {
+   "tag": "Mining",
+   "name": "Layered Fabric Core Flame-Retardant Belt",
+   "slug": "product-1797575085623",
+   "spec": "Multiple layers of flame-retardant canvas fabric form the load-bearing carcass, bonded with flame-retardant rubber compound — a key category of mining flame-retardant belt.",
+   "image": "/images-en/product-product-1797575085623.webp",
+   "video": "",
+   "english": "LAYERED FABRIC CORE FLAME-RETARDANT",
+   "description": "Built on a multi-ply flame-retardant canvas carcass, this belt is flame-retardant, antistatic and cost-effective, widely used for surface and non-coal mine bulk conveying. Shuipo provides specification selection and technical support.\n\nSpecifications (customizable): multi-ply flame-retardant canvas carcass, with ply count and strength grade matched to capacity and distance. Width, cover thickness and length to order; common widths around 500-2200 mm, exact specification confirmed at quotation.\nApplications: surface bulk conveying, non-coal mines, aggregate and building materials where flame retardancy is required but underground main-haulage duty is not; a cost-effective option.\nSelection tips: choose ply count and strength from distance and tension, not width alone; add cover thickness where loading impact is high. For underground main haulage, consider solid woven or steel cord construction instead.",
+   "seoTitle": "Multi Ply Flame Retardant Conveyor Belt | Fabric Core Mining Belt - Shuipo",
+   "seoDescription": "Multi ply flame retardant conveyor belts with a layered canvas fabric core: antistatic and cost-effective for surface and non-coal mine bulk conveying. Custom widths and ply counts from Shuipo.",
+   "seoKeywords": "multi ply flame retardant conveyor belt,fabric core conveyor belt,EP conveyor belt,Shuipo"
+  },
+  {
+   "tag": "Mining",
+   "name": "PVC Solid Woven Conveyor Belt",
+   "slug": "product-1797574424577",
+   "spec": "A dedicated belt for underground coal mines: an integrally woven fiber carcass impregnated and plasticized with PVC, so the entire belt body is plastic — the classic all-plastic flame-retardant belt.",
+   "image": "/images-en/product-product-1797574424577.webp",
+   "video": "",
+   "english": "PVC SOLID WOVEN ALL-PLASTIC",
+   "description": "Shuipo supplies PVC solid woven flame-retardant belts in multiple strength grades and belt widths. Quality is controlled end to end, from carcass weaving and paste formulation to finished-belt flame-retardancy testing. We help select the right specification for your conditions and provide splicing guidance for safe, stable, low-cost underground conveying.\n\nSpecifications (customizable): integrally woven fiber carcass impregnated and plasticized with PVC, in multiple strength grades and widths; common widths around 650-1600 mm and solid woven strength grades in the 680-2000 N/mm range, matched to your duty and confirmed at quotation.\nApplications: underground coal mine roadways and working faces; flame-retardant, antistatic, light belt body and easy splicing for short to medium underground conveying.\nSelection tips: pick the strength grade from distance, capacity and incline. For wet conditions, steeper inclines or heavy wear, compare our PVG rubber-covered solid woven belt. Send width, strength, length and splice preference for a quotation.",
+   "seoTitle": "PVC Solid Woven Flame Retardant Conveyor Belt for Coal Mines - Shuipo",
+   "seoDescription": "PVC solid woven flame retardant conveyor belts for underground coal mines: antistatic, multiple strength grades and widths, easy splicing, with selection and splicing support from Shuipo.",
+   "seoKeywords": "PVC solid woven flame retardant conveyor belt,PVC conveyor belt coal mine,Shuipo"
+  },
+  {
+   "tag": "Mining",
+   "name": "PVG Flame-Retardant Conveyor Belt",
+   "slug": "product-1797572349173",
+   "spec": "An integrally woven carcass impregnated with flame-retardant material and finished with a wear-resistant rubber cover — combining flame-retardant, antistatic safety with excellent wear and anti-slip performance for wet underground roadways, working faces and main haulage roads.",
+   "image": "/images-en/product-product-1797572349173.webp",
+   "video": "",
+   "english": "PVG SOLID WOVEN FLAME-RETARDANT",
+   "description": "The rubber-faced solid woven structure is flame-retardant and antistatic, wear-resistant and anti-slip, suited to wet, water-sprayed underground conditions and steeper inclines. Shuipo supplies compliant PVG belts with selection and splicing support for safe, stable mine conveying.\n\nSpecifications (customizable): integrally woven carcass impregnated with flame-retardant material and finished with a wear-resistant rubber cover. Multiple strength grades and widths; common widths around 650-1600 mm, cover thickness matched to wear, exact specification confirmed at quotation.\nApplications: wet underground coal mine roadways, working faces and main haulage roads, including steeper inclines and heavier wear.\nSelection tips: versus PVC all-plastic belts, the PVG rubber cover grips and wears better in wet, steep conditions. Choose strength grade from distance and capacity, cover thickness from wear, and send width, strength, length and duty details for pricing.",
+   "seoTitle": "PVG Flame Retardant Conveyor Belt Supplier | Rubber Covered Solid Woven - Shuipo",
+   "seoDescription": "PVG flame retardant conveyor belt supplier: rubber-covered solid woven belt, antistatic and wear-resistant for wet underground coal mine roadways and main haulage. Custom grades and widths from Shuipo.",
+   "seoKeywords": "PVG flame retardant conveyor belt supplier,PVG conveyor belt,solid woven belt,Shuipo"
+  },
+  {
+   "tag": "Mining",
+   "name": "Flame-Retardant Wear-Resistant Belt",
+   "slug": "flame-retardant",
+   "spec": "For high-load, continuous conveying",
+   "image": "/images-en/product-flame-retardant.webp",
+   "english": "FLAME-RETARDANT & WEAR-RESISTANT",
+   "description": "A multi-ply high-strength fabric carcass with a flame-retardant, wear-resistant rubber cover gives excellent tear and impact resistance. Flame retardancy meets standard, wear performance is outstanding and operation is smooth and stable. Suitable for coal, sand and aggregate conveying in mining, power, building materials and chemical plants — safe, durable, and proven to extend replacement intervals while keeping production running reliably.\n\nSpecifications (customizable): multi-ply high-strength fabric carcass with flame-retardant, wear-resistant rubber cover. Width, strength grade, cover thickness and length made to your duty; common widths around 500-2200 mm. Exact specification and flame-retardancy test reports are confirmed at quotation.\nApplications: high-load continuous conveying of coal, sand and aggregate in mining, power, building materials and chemical plants.\nSelection tips: first confirm underground or surface use, then flame-retardant grade and construction: steel cord for long-distance heavy duty, solid woven for underground main haulage, multi-ply fabric to control cost on surface duty.",
+   "seoTitle": "Flame Retardant Conveyor Belt Manufacturer in China - Shuipo",
+   "seoDescription": "Shuipo is a flame retardant conveyor belt manufacturer in China for mining and coal conveying: multi-ply fabric carcass, wear-resistant cover, custom widths and strength grades, test reports available on request.",
+   "seoKeywords": "flame retardant conveyor belt manufacturer China,mining conveyor belt manufacturer,Shuipo"
+  },
+  {
+   "tag": "Long-Distance",
+   "name": "Steel Cord Conveyor Belt",
+   "slug": "steel-cord-belt",
+   "spec": "Long-distance · High-strength · Stable operation",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d1ef71b5-9125-4696-a2bd-3652bc7a4b7f_a695f0e0.webp",
+   "english": "STEEL CORD BELT",
+   "description": "The flame-retardant steel cord belt uses high-strength steel cords as its load-bearing carcass with a dedicated flame-retardant rubber formulation; both cover and bonding layers meet flame-retardancy safety requirements. High tensile strength, low elongation and strong impact and tear resistance support long conveying distances and large capacities with stable, reliable operation. Ideal for heavy-duty underground coal mine and thermal power plant service where fire protection matters, it effectively suppresses flame spread, keeps conveying safe and durable, and reduces downtime for maintenance.\n\nSpecifications (customizable): high-strength steel cord carcass in ST strength grades, with width, top and bottom cover thickness and length made to your conveyor design. Flame-retardant type covers and bonding layers meet flame-retardancy requirements; exact grade and specification confirmed at quotation.\nApplications: long-distance, high-capacity, heavy-duty conveying: underground main haulage, power plant coal handling, ports and long mine galleries.\nSelection tips: calculate tension from distance, capacity and lift to choose the ST grade; set cover thickness by impact and wear. Splicing is usually vulcanized. Send width, ST grade, length and duty parameters for pricing.",
+   "seoTitle": "Steel Cord Conveyor Belt Manufacturer | ST Grade Long Distance Belt - Shuipo",
+   "seoDescription": "Steel cord conveyor belt manufacturer: ST grades for long-distance, high-capacity conveying in underground mines, power plants and ports. Flame-retardant type available, custom width and cover thickness from Shuipo.",
+   "seoKeywords": "steel cord conveyor belt manufacturer,ST steel cord belt,long distance conveyor belt,Shuipo"
+  },
+  {
+   "tag": "Custom Solutions",
+   "name": "Heat- & Weather-Resistant Belt",
+   "slug": "heat-weather-resistant",
+   "spec": "For varied materials and environmental conditions",
+   "image": "/images-en/product-heat-weather-resistant.webp",
+   "english": "HEAT & WEATHER RESISTANT",
+   "description": "Made with a special heat-resistant rubber formulation and a high-strength fabric carcass, this belt offers outstanding high-temperature performance together with resistance to aging, UV and ozone. It runs stably over the long term with hot materials and in open-air environments without cracking, hardening or chunking — ideal for cement clinker, hot ore and outdoor stockyards, where it extends service life and cuts replacement and maintenance costs.\n\nSpecifications (customizable): special heat-resistant rubber compound on a high-strength fabric carcass, heat grade matched to material temperature. Width, strength grade, cover thickness and length to order; exact temperature rating follows the agreed specification and test data.\nApplications: hot materials such as cement clinker, hot ore and sinter, plus outdoor stockyards where weather resistance matters.\nSelection tips: confirm peak material temperature and exposure time before choosing the heat grade, and leave margin. For long outdoor service, also weigh aging and UV resistance. Send material, temperature, width and length for pricing.",
+   "seoTitle": "Heat Resistant Conveyor Belt Manufacturer | High Temperature Belt - Shuipo",
+   "seoDescription": "Heat resistant conveyor belt manufacturer for cement clinker, hot ore and outdoor stockyards: heat, aging and UV resistant compounds, custom heat grades, widths and cover thickness from Shuipo.",
+   "seoKeywords": "heat resistant conveyor belt manufacturer,high temperature conveyor belt,weather resistant belt,Shuipo"
+  }
+ ],
+ "services": [
+  {
+   "text": "Start the conversation around conveying distance, material properties, operating environment and site constraints.",
+   "title": "Operating Conditions & Selection",
+   "number": "01"
+  },
+  {
+   "text": "Product information, specification guidance and technical discussions; scope to be agreed by both parties.",
+   "title": "Product & Technical Support",
+   "number": "02"
+  },
+  {
+   "text": "A point of contact for requirements, documentation and delivery coordination with procurement and project teams.",
+   "title": "Project Coordination",
+   "number": "03"
+  }
+ ],
+ "credentials": [
+  {
+   "code": "",
+   "type": "Certificate",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/56d07bec-0e03-4557-8c37-b3414caef13e_b0602b8e.webp",
+   "title": "Company Certificate",
+   "category": "company"
+  },
+  {
+   "code": "Certificate name / number to be added",
+   "type": "Certificate",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/a29f624c-edb8-4027-8201-ae2a45f7c2f8_d5673d3f.webp",
+   "title": "Company Certificate",
+   "category": "company"
+  },
+  {
+   "code": "Testing body / report details to be added",
+   "type": "Test Report",
+   "title": "Product Test Report",
+   "category": "test-reports"
+  },
+  {
+   "code": "",
+   "type": "Certification",
+   "image": "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/2d81be13-ba33-4948-b1d7-94f2de717e44_f82e9ae2.webp",
+   "title": "Quality Management System Certificate",
+   "category": "quality-system"
+  }
+ ]
 }

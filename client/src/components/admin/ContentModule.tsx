@@ -33,6 +33,9 @@ const fieldSets: Record<ContentKey, Field[]> = {
     { key: "description", label: "产品介绍", type: "textarea", placeholder: "介绍产品用途、工况与主要特点", required: true },
     { key: "image", label: "产品图片", type: "image", placeholder: "选择本地图片上传" },
     { key: "video", label: "产品视频（可选）", type: "video", placeholder: "选择视频上传" },
+    { key: "seoTitle", label: "SEO 标题", placeholder: "留空则使用产品名称", group: "搜索引擎优化（SEO）", groupHint: "下面三项决定这个产品在百度、Google 等搜索引擎结果里显示的标题和简介，不填也能正常发布。", hint: "包含核心关键词，如：钢丝绳芯输送带厂家" },
+    { key: "seoDescription", label: "SEO 描述", type: "textarea", placeholder: "留空则使用产品特点", hint: "建议 80-160 字，概括产品用途并包含关键词" },
+    { key: "seoKeywords", label: "SEO 关键词", placeholder: "例如：钢丝绳芯输送带,长距离输送带", hint: "用逗号分隔，建议填 3-6 个与产品相关的词" },
   ],
   cases: [
     { key: "title", label: "案例标题", placeholder: "请输入项目或案例名称", required: true },

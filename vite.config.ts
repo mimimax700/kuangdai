@@ -21,7 +21,7 @@ function escapeHtml(text: string): string {
 }
 
 type Lang = "zh" | "en";
-type RouteMeta = { route: string; title: string; description: string; keywords: string; lastmod?: string; priority: string };
+type RouteMeta = { route: string; title: string; description: string; keywords: string; lastmod?: string; priority: string; product?: { name: string; description: string; image: string } };
 
 // 百度/搜狗/360/神马仍参考 keywords 标签；自然融入核心词，不堆砌。
 const KEYWORDS_ZH = "矿用输送带,阻燃输送带,钢丝绳芯输送带,PVC输送带,PVG输送带,煤矿输送带,输送带厂家,梁山水泊胶带";
@@ -68,10 +68,11 @@ function routeMetas(lang: Lang): RouteMeta[] {
   for (const product of seed.products ?? []) {
     metas.push({
       route: `/products/${product.slug}`,
-      title: `${product.name}${sep}${company}`,
-      description: product.description ?? product.spec ?? "",
-      keywords: lang === "en" ? `${product.name},mining conveyor belt,flame retardant conveyor belt,Shuipo` : `${product.name},矿用输送带,阻燃输送带,输送带厂家,梁山水泊胶带`,
+      title: product.seoTitle?.trim() || `${product.name}${sep}${company}`,
+      description: product.seoDescription?.trim() || product.spec || product.description || "",
+      keywords: product.seoKeywords?.trim() || (lang === "en" ? `${product.name},mining conveyor belt,flame retardant conveyor belt,Shuipo` : `${product.name},矿用输送带,阻燃输送带,输送带厂家,梁山水泊胶带`),
       priority: "0.8",
+      product: { name: product.name, description: product.seoDescription?.trim() || product.spec || "", image: product.image ?? "" },
     });
   }
   page("/applications/mining-conveyor", "applications", "0.7");
@@ -144,7 +145,7 @@ const EN_JSON_LD = JSON.stringify({
 
 function faqJsonLd(lang: Lang, meta: RouteMeta): string {
   if (!meta.route.startsWith("/products/")) return "";
-  const name = meta.title.split(lang === "en" ? " | " : "｜")[0];
+  const name = meta.product?.name ?? meta.title.split(lang === "en" ? " | " : "｜")[0];
   const qa = lang === "en" ? [
     [`What information is needed for a quotation of ${name}?`, "Please send belt width, tensile strength, total length, cover thickness if applicable, splice preference and a short description of the duty: material, incline, moisture and loading conditions. We will reply with a recommendation and pricing."],
     [`Can ${name} be customized?`, "Yes. Width, strength grade, cover thickness and length can be produced to your conveyor's requirements. Confirm the exact specification with our team before ordering."],
@@ -185,6 +186,14 @@ function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${description}$2`);
   const faq = faqJsonLd(lang, meta);
   if (faq) html = html.replace("</head>", `${faq}\n  </head>`);
+  if (meta.product) {
+    const img = meta.product.image.startsWith("/") ? `${SITE_ORIGIN}${meta.product.image}` : meta.product.image;
+    const ld = { "@context": "https://schema.org", "@type": "Product", name: meta.product.name,
+      description: meta.product.description, ...(img ? { image: img } : {}), url,
+      brand: { "@type": "Brand", name: lang === "en" ? "SHUIPO" : "水泊胶带" },
+      manufacturer: { "@type": "Organization", name: lang === "en" ? COMPANY_EN : COMPANY_ZH, url: SITE_ORIGIN } };
+    html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
+  }
   const verify = verificationTags();
   if (verify) html = html.replace("</head>", `${verify}\n  </head>`);
   if (lang === "en") {

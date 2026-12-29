@@ -100,6 +100,8 @@ describe("internal links point at real routes", () => {
       "/factory", "/about", "/contact", "/applications/mining-conveyor", "/logo-en.svg",
       ...productSlugs.map((s) => `/products/${s}`),
       ...newsSlugs.map((s) => `/news/${s}`),
+      ...productSlugs.map((s) => `/en/products/${s}`),
+      ...newsSlugs.map((s) => `/en/news/${s}`),
     ]);
     const dead = new Set<string>();
     for (const path of routes.filter((r) => r !== "/admin")) {

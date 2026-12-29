@@ -16,7 +16,7 @@ export const company = {
   seoDescription: "梁山水泊胶带股份有限公司——矿用阻燃输送带制造商，产品中心、行业应用、资质专利与行业资讯。",
 };
 
-export type ProductItem = { slug: string; name: string; english: string; spec: string; description: string; image: string; tag: string; video?: string };
+export type ProductItem = { slug: string; name: string; english: string; spec: string; description: string; image: string; tag: string; video?: string; seoTitle?: string; seoDescription?: string; seoKeywords?: string };
 export const products: ProductItem[] = [
   { slug: "flame-retardant", name: "阻燃耐磨输送带", english: "FLAME-RETARDANT", spec: "适配高负荷连续输送场景", description: "面向煤矿及矿山复杂工况的产品展示位。实际阻燃等级、性能参数与检测报告以企业真实资料为准。", image: "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/d4f0d530-070f-4a1d-801e-180a64ebc650_877794c6.webp", tag: "矿山输送" },
   { slug: "steel-cord-belt", name: "钢丝绳芯输送带", english: "STEEL CORD BELT", spec: "长距离 · 高强度 · 稳定运行", description: "展示高强力输送产品的结构特点与应用范围；具体技术规格待企业资料确认。", image: "https://qajucspmxnbitsfvnpzy.supabase.co/storage/v1/object/public/kuangdai-media/migrated/bc0cb3c1-154e-4190-9ee5-58a8fd12144d_4ced32de.webp", tag: "长距离输送" },

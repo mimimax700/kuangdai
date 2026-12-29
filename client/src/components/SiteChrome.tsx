@@ -36,7 +36,7 @@ export function SiteHeader({ company }: { company: CompanyBrand }) {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const closeMenus = () => { setMobileOpen(false); setOpenMenu(null); };
   const brand = <>
-    {company.logo || language === "en" ? <img className="brand-logo-image" src={language === "en" ? company.logoEn || "/logo-en.svg" : company.logo} alt="" /> : <span className="brand-mark" aria-hidden="true"><span>K</span><i /></span>}
+    {company.logo || language === "en" ? <img className="brand-logo-image" src={language === "en" ? company.logoEn || "/logo-en.svg" : company.logo} alt={company.name} /> : <span className="brand-mark" aria-hidden="true"><span>K</span><i /></span>}
     <span className="brand-copy"><b>{company.name}</b><small>{language === "en" ? "MINING CONVEYOR SYSTEMS" : company.englishName || "MINING CONVEYOR SYSTEMS"}</small></span>
   </>;
 
@@ -64,7 +64,7 @@ export function SiteHeader({ company }: { company: CompanyBrand }) {
 export function SiteFooter({ company }: { company: CompanyBrand }) {
   const { language } = useLanguage();
   return <TranslateTree><footer className="site-footer">
-    <Link className="footer-brand" href="/">{company.logo || language === "en" ? <img className="brand-logo-image footer-logo-image" src={language === "en" ? company.logoEn || "/logo-en.svg" : company.logo} alt="" /> : <span className="brand-mark" aria-hidden="true"><span>K</span><i /></span>}<span><b>{company.name}</b><small>{language === "en" ? "MINING CONVEYOR SYSTEMS" : company.englishName || "MINING CONVEYOR SYSTEMS"}</small></span></Link>
+    <Link className="footer-brand" href="/">{company.logo || language === "en" ? <img className="brand-logo-image footer-logo-image" src={language === "en" ? company.logoEn || "/logo-en.svg" : company.logo} alt={company.name} /> : <span className="brand-mark" aria-hidden="true"><span>K</span><i /></span>}<span><b>{company.name}</b><small>{language === "en" ? "MINING CONVEYOR SYSTEMS" : company.englishName || "MINING CONVEYOR SYSTEMS"}</small></span></Link>
     <p>{company.footerText || "专业矿山输送产品与服务"}</p>
     <div className="footer-bottom"><span>© 2026 {company.name}</span><Link href="/#top">返回顶部 ↑</Link><span>DESIGNED FOR INDUSTRY</span></div>
   </footer></TranslateTree>;

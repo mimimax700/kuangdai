@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Award, Building2, Factory, FileCheck2, Mail, M
 import { Link, useRoute } from "wouter";
 import { type CredentialItem, type SiteContent } from "@/data/siteContent";
 import { productSlug } from "@/lib/contentRoutes";
+import { applySeo } from "@/lib/seo";
 import { CREDENTIAL_CATEGORIES, credentialCategoryBySlug, groupCredentials, type CredentialCategorySlug } from "@/lib/credentials";
 import NotFound from "@/pages/NotFound";
 import { TranslateTree, useLanguage } from "@/i18n";
@@ -90,9 +91,13 @@ export function ProductDetailPage() {
   const company = site.company ?? defaultSiteContent.company;
   const products = site.products?.length ? site.products : defaultSiteContent.products;
   const product = products.find((item, index) => productSlug(item, index) === params?.slug);
+  useEffect(() => {
+    if (!product) return;
+    applySeo({ title: product.seoTitle?.trim() || product.name, description: product.seoDescription?.trim() || product.spec, keywords: product.seoKeywords?.trim() ?? "" });
+  }, [product]);
   if (!product && isLoading) return <PageFrame company={company} eyebrow="PRODUCT DETAIL" title="正在加载…" intro=""><section className="content-page-section" /></PageFrame>;
   if (!product) return <NotFound />;
-  return <PageFrame company={company} eyebrow={product.tag || "PRODUCT DETAIL"} title={product.name} intro={product.spec}><section className="product-detail-layout">{(product.image || product.video) && <div className="product-detail-media">{product.image && <img src={product.image} alt={language === "en" ? `${product.name} product image` : `${product.name}产品图片`} />}{product.video && <video src={product.video} controls preload="metadata" playsInline aria-label={language === "en" ? `${product.name} product video` : `${product.name}产品视频`} />}</div>}<div><p className="product-detail-english">{product.english}</p><p>{product.description}</p><Link className="button button-orange" href="/contact">咨询产品详情 <ArrowUpRight size={16} /></Link></div></section><Link className="content-page-back bottom-back" href="/products"><ArrowLeft size={15} /> 返回产品列表</Link></PageFrame>;
+  return <PageFrame company={company} eyebrow={product.tag || "PRODUCT DETAIL"} title={product.name} intro={product.spec}><section className="product-detail-layout">{(product.image || product.video) && <div className="product-detail-media">{product.image && <img src={product.image} alt={language === "en" ? `${product.name} - Shuipo mining conveyor belt` : `${product.name} - 水泊胶带矿用输送带`} />}{product.video && <video src={product.video} controls preload="metadata" playsInline aria-label={language === "en" ? `${product.name} product video` : `${product.name}产品视频`} />}</div>}<div><p className="product-detail-english">{product.english}</p><p>{product.description}</p><Link className="button button-orange" href="/contact">咨询产品详情 <ArrowUpRight size={16} /></Link></div></section><Link className="content-page-back bottom-back" href="/products"><ArrowLeft size={15} /> 返回产品列表</Link></PageFrame>;
 }
 
 export function SimplePage({ kind }: { kind: Extract<Kind, "factory" | "about" | "contact"> }) {
