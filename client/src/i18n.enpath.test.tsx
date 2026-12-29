@@ -6,7 +6,7 @@ import App from "./App";
 // 回归：用户本地存了中文偏好（site-language=zh）时打开 /en/，
 // 页面必须仍然是英文——URL 优先于本地偏好。直接模拟浏览器地址栏。
 function renderAt(pathname: string, stored: string | null) {
-  const location = { hash: "", pathname, search: "", href: `https://kuangdai.duckdns.org${pathname}` };
+  const location = { hash: "", pathname, search: "", href: `https://shuipobelt.com${pathname}` };
   vi.stubGlobal("window", {
     localStorage: {
       getItem: (key: string) => (key === "site-language" ? stored : null),

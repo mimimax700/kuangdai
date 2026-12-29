@@ -5,6 +5,8 @@
 // （管理员身份由本函数校验 kuangdai_admin_me RPC，不依赖 Supabase Auth JWT）。
 
 const ALLOWED_ORIGINS = new Set([
+  "https://shuipobelt.com",
+  "https://www.shuipobelt.com",
   "https://kuangdai.duckdns.org",
   "http://localhost:3000",
   "http://localhost:4173",

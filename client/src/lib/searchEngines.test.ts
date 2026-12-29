@@ -25,7 +25,7 @@ describe("中国搜索引擎收录预置", () => {
     for (const ua of ["Baiduspider", "Sogou web spider", "360Spider", "YisouSpider"]) {
       expect(robots).toContain(ua);
     }
-    expect(robots).toContain("Sitemap: https://kuangdai.duckdns.org/sitemap.xml");
+    expect(robots).toContain("Sitemap: https://shuipobelt.com/sitemap.xml");
     expect(robots).toContain("Disallow: /admin");
   });
 
@@ -42,7 +42,7 @@ describe("中国搜索引擎收录预置", () => {
     for (const loc of locs) {
       const pair = loc.includes("/en/")
         ? loc.replace("/en/", "/")
-        : loc.replace("https://kuangdai.duckdns.org/", "https://kuangdai.duckdns.org/en/");
+        : loc.replace("https://shuipobelt.com/", "https://shuipobelt.com/en/");
       expect(set.has(pair)).toBe(true);
     }
     // alternates 与 loc 同源同规范

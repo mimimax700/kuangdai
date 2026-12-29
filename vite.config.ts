@@ -12,7 +12,7 @@ import { defineConfig, type Plugin } from "vite";
 // 英文版独立 URL 在 /en/* 下（en/<route>/index.html），中英页面互加
 // hreflang（zh-CN / en / x-default→中文），sitemap 含双语 URL 与
 // xhtml:link alternates，构建时一并生成并回写 client/public/sitemap.xml。
-const SITE_ORIGIN = "https://kuangdai.duckdns.org";
+const SITE_ORIGIN = "https://shuipobelt.com";
 const COMPANY_ZH = "梁山水泊胶带股份有限公司";
 const COMPANY_EN = "Liangshan Shuipo Conveyor Belt Co., Ltd.";
 

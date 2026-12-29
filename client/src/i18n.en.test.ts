@@ -10,7 +10,7 @@ describe("English site content", () => {
   });
 
   it("keeps the full catalog", () => {
-    expect(seedContentEn.products).toHaveLength(7);
+    expect(seedContentEn.products).toHaveLength(seedContent.products.length);
     expect(seedContentEn.news).toHaveLength(seedContent.news.length);
     expect(seedContentEn.company.name).toContain("Liangshan Shuipo");
   });

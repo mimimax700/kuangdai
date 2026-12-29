@@ -1,7 +1,7 @@
 // IndexNow 主动推送（必应/Yandex 等，免账号）：key 文件已在站点根目录。
 // 用法（部署上线后运行）：node scripts/indexnow-push.mjs
 // 从线上 sitemap.xml 读取全部 URL 一次推送；200/202 为成功。
-const HOST = "kuangdai.duckdns.org";
+const HOST = "shuipobelt.com";
 const KEY = "494b713ea585790b03e3660a68f62297";
 const sitemap = await (await fetch(`https://${HOST}/sitemap.xml`)).text();
 const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

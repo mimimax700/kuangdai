@@ -21,8 +21,8 @@ function Router() {
     // 先剥掉再统一补一个，避免 canonical 出现双斜杠 //。
     const clean = location.replace(/\/+$/, "");
     const bare = clean === "" ? "/" : `${clean}/`;
-    const zhUrl = `https://kuangdai.duckdns.org${bare}`;
-    const enUrl = `https://kuangdai.duckdns.org/en${bare}`;
+    const zhUrl = `https://shuipobelt.com${bare}`;
+    const enUrl = `https://shuipobelt.com/en${bare}`;
     const current = isEnglishPath(window.location.pathname) ? enUrl : zhUrl;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", current);
     document.querySelector('meta[property="og:url"]')?.setAttribute("content", current);

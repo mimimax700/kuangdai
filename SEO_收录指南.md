@@ -1,6 +1,6 @@
 # 三个网站搜索引擎收录指南（从易到难，百度最后）
 
-站点：水泊胶带 kuangdai.duckdns.org / 字间 zijian.duckdns.org / 雾岛图鉴 mistatlas.duckdns.org
+站点：水泊胶带 shuipobelt.com（原 kuangdai.duckdns.org，2026-12-29 换域名） / 字间 zijian.duckdns.org / 雾岛图鉴 mistatlas.duckdns.org
 每个站都要在各平台单独添加、单独验证。密码/验证码不要发聊天，自己在平台登录。
 
 ## 第 1 步（免账号，已预置，部署后自动）：必应 IndexNow
