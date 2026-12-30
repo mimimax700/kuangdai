@@ -162,6 +162,50 @@ function faqJsonLd(lang: Lang, meta: RouteMeta): string {
   return `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
 }
 
+
+// 静态正文（noscript）：SPA 正文靠 JS 渲染，不执行 JS 的爬虫
+// （豆包 Bytespider 等 AI 爬虫）只能读到空壳。每条预渲染路由
+// 注入与该页对应的 h1/简介/产品列表/联系方式/内链，正常浏览器
+// 不显示 noscript，不影响渲染。
+const seedCache: Partial<Record<Lang, any>> = {};
+function loadSeed(lang: Lang): any {
+  if (!seedCache[lang]) {
+    const file = lang === "en" ? "seedContentEn.json" : "seedContent.json";
+    seedCache[lang] = JSON.parse(fs.readFileSync(path.resolve(import.meta.dirname, "client/src/data", file), "utf8"));
+  }
+  return seedCache[lang];
+}
+function staticNoscript(lang: Lang, meta: RouteMeta): string {
+  const seed = loadSeed(lang);
+  const en = lang === "en";
+  const prefix = en ? "/en" : "";
+  const heading = meta.title.split(en ? " | " : "｜")[0];
+  const intro = (seed.company?.intro ?? "").split("\n")[0];
+  const desc = meta.description && meta.description !== intro ? `<p>${escapeHtml(meta.description)}</p>` : "";
+  const products = (seed.products ?? []).map((p: any) =>
+    `        <li><a href="${SITE_ORIGIN}${prefix}/products/${p.slug}/">${escapeHtml(p.name)}</a></li>`).join("\n");
+  const nav = en
+    ? [["/", "Home"], ["/products/", "Products"], ["/news/", "News"], ["/about/", "About Us"], ["/contact/", "Contact"]]
+    : [["/", "首页"], ["/products/", "产品中心"], ["/news/", "行业资讯"], ["/about/", "关于我们"], ["/contact/", "联系我们"]];
+  const links = nav.map(([r, label]) => `        <a href="${SITE_ORIGIN}${prefix}${r}">${label}</a>`).join("\n");
+  const contact = en
+    ? `Address: Hangai Industrial Park, Liangshan, Shandong, China; Phone: <a href="tel:18766865555">18766865555</a>; Email: <a href="mailto:xiangwei1222@163.com">xiangwei1222@163.com</a>`
+    : `地址：山东省梁山韩垓工业园；电话：<a href="tel:18766865555">18766865555</a>；邮箱：<a href="mailto:xiangwei1222@163.com">xiangwei1222@163.com</a>`;
+  return `<noscript>
+      <h1>${escapeHtml(heading)}</h1>
+      ${desc}
+      <p>${escapeHtml(intro)}</p>
+      <h2>${en ? "Products" : "主营产品"}</h2>
+      <ul>
+${products}
+      </ul>
+      <p>${contact}</p>
+      <nav>
+${links}
+      </nav>
+    </noscript>`;
+}
+
 function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
   const url = pageUrl(lang, meta.route);
   const zhUrl = pageUrl("zh", meta.route);
@@ -201,6 +245,8 @@ function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
       .replace(/(<meta property="og:site_name" content=")[^"]*(")/, `$1${COMPANY_EN}$2`)
       .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${EN_JSON_LD}</script>`);
   }
+  // 模板自带中文 noscript，按路由/语言替换为本页静态正文。
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, staticNoscript(lang, meta));
   return html;
 }
 
