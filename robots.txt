@@ -1,4 +1,24 @@
-User-agent: *
+User-agent: Bytespider
+Allow: /
+Disallow: /admin
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: DeepSeekBot
+Allow: /
+Disallow: /admin
+
+User-agent: QwenBot
 Allow: /
 Disallow: /admin
 
@@ -15,6 +35,10 @@ Allow: /
 Disallow: /admin
 
 User-agent: YisouSpider
+Allow: /
+Disallow: /admin
+
+User-agent: *
 Allow: /
 Disallow: /admin
 
