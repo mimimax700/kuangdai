@@ -232,10 +232,11 @@ function renderPage(template: string, lang: Lang, meta: RouteMeta): string {
   if (faq) html = html.replace("</head>", `${faq}\n  </head>`);
   if (meta.product) {
     const img = meta.product.image.startsWith("/") ? `${SITE_ORIGIN}${meta.product.image}` : meta.product.image;
-    const ld = { "@context": "https://schema.org", "@type": "Product", name: meta.product.name,
-      description: meta.product.description, ...(img ? { image: img } : {}), url,
-      brand: { "@type": "Brand", name: lang === "en" ? "SHUIPO" : "水泊胶带" },
-      manufacturer: { "@type": "Organization", name: lang === "en" ? COMPANY_EN : COMPANY_ZH, url: SITE_ORIGIN } };
+    // 胶带按规格询价、无公开价也无评价，Product 标记缺 offers/review 会被
+    // Google 报严重错误（2026-12-30 GSC）。用 Thing 保留真实信息，不编价格评价；
+    // 将来有真实公开价或评价时再换回 Product + offers/aggregateRating。
+    const ld = { "@context": "https://schema.org", "@type": "Thing", name: meta.product.name,
+      description: meta.product.description, ...(img ? { image: img } : {}), url };
     html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld)}</script>\n  </head>`);
   }
   const verify = verificationTags();
